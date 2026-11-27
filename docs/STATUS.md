@@ -91,7 +91,7 @@ The report includes the exact buggy and fixed commits and the local run path.
 
 Run bash scripts/verify_all.sh from the workspace after setting up the local
 image and a locked uv environment. It runs the default and sandbox suites,
-then checks 20 one-line changes against targeted tests in a temporary copy.
+then checks one-line changes against targeted tests in a temporary copy.
 The checks cover both coverage tie-break keys, changed-file ties, the all-order
 random average, ranking-file hashes, the pipeline's outcome-read boundary,
 manifest locks and the sandbox's mount allowlist.
@@ -202,3 +202,41 @@ serial test harness passed all 115 deterministic manifest tests and caught
 both duplicate-ID mutations. The harness used a process-local lock test double
 and omitted the Hypothesis property test. The final WSL verifier exercised
 native locking and the Hypothesis property test.
+
+## Phase 2 preparation
+
+The pasted Phase 2 spec is saved as [TASK2.md](../TASK2.md). Typer is absent
+from both `pyproject.toml` and `uv.lock`. The CLI phases depend on the
+locked Typer setup described in the handoff.
+
+The manifest audit confirmed that `8193b1b` implements the explicitly
+approved tightening of accepted records and duplicate checks.
+[Manifest audit](decision-log.md#phase-0-review-of-the-accepted-manifest)
+
+The fixture exclusion is relative to `tests/conftest.py` and
+preserves pytest's default recursion exclusions, including `.hypothesis`.
+The verifier preserves source symlinks while copying a dirty snapshot and
+rejects linked snapshot inputs before mutation. A Docker listing timeout
+produces a failed container check and a final verdict.
+
+The latest verifier adds checks for snapshot links, the Docker listing
+timeout, capability drop, the privilege restriction, the PID cap, accepted
+reverse-patch success, duplicate JSON keys, and the bootstrap upper bound.
+The ranking, metric, and record tests now also check concrete receipt
+contents, duplicate orders with the correct set of IDs, and specific
+validation errors.
+
+The local Windows suite passed 70 tests. Seven tests skipped and four live
+Docker tests were deselected. All nine added mutations were caught, including
+two manifest checks run with the serial lock test double. The native WSL run
+passed 193 default tests, all four live Docker tests, and all 29 mutation
+checks. Git cleanliness was the sole failing check before committing.
+
+The defensive review identified open runner risks. Attached Docker output
+has no host-side capture cap, and scratch storage and exported artifacts
+have no byte cap. Repository inspection and mounting also use separate
+pathname operations that assume a stable checkout. Additional mutation
+coverage remains for the pull policy, swap and root filesystem flags,
+environment and endpoint isolation, mount recursion, artifact and path
+validation, deadline handling, and cleanup failures. Phase 0 remains open
+pending this work.
