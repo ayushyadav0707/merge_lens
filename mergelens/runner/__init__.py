@@ -80,6 +80,15 @@ class SandboxResult:
     stderr: str
 
 
+@dataclass(frozen=True)
+class DockerDaemonInfo:
+    version: str
+    data_root: Path
+    cpus: int
+    memory_bytes: int
+    operating_system: str
+
+
 def _execute(argv: list[str], *, timeout: float) -> subprocess.CompletedProcess[str]:
     """Use an empty client config and a daemon on the same filesystem."""
     host = os.environ.get("DOCKER_HOST") or _DEFAULT_DOCKER_HOST
@@ -214,6 +223,29 @@ class SandboxRunner:
             return self._execute(["docker", *args], timeout=timeout)
         except OSError as error:
             raise SandboxError(f"Docker unavailable: {error}") from error
+
+    def docker_version(self) -> str:
+        """Report the local Docker client version without contacting the daemon."""
+        result = self._docker("--version", timeout=5)
+        version = result.stdout.strip()
+        if result.returncode or not version:
+            raise SandboxError("Docker client version unavailable")
+        return version
+
+    def daemon_info(self) -> DockerDaemonInfo:
+        """Query readiness metadata using the same local daemon as the sandbox."""
+        format_string = "{{.ServerVersion}}\t{{.DockerRootDir}}\t{{.NCPU}}\t{{.MemTotal}}\t{{.OperatingSystem}}"
+        result = self._docker("info", "--format", format_string, timeout=5)
+        if result.returncode:
+            raise SandboxError("Docker daemon info unavailable")
+        try:
+            version, root, cpus, memory, system = result.stdout.strip().split("\t")
+            data_root = Path(root)
+            if not version or not data_root.is_absolute() or not system:
+                raise ValueError("incomplete Docker daemon info")
+            return DockerDaemonInfo(version, data_root, int(cpus), int(memory), system)
+        except ValueError as error:
+            raise SandboxError("invalid Docker daemon info") from error
 
     def image_id(self) -> str:
         result = self._docker("image", "inspect", "--format", "{{.Id}}", IMAGE)

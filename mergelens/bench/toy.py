@@ -11,10 +11,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from mergelens.analysis import describe_reverse_change
+from mergelens.bench.adapters import ToyAdapter
 from mergelens.bench.collection import CollectionError, collect_fixed, collect_observations
 from mergelens.bench.labelling import Baseline, calibrate, classify, label_reversed, stage_label_checkout
 from mergelens.bench.records import RunRecord, TestRecord, append_record
-from mergelens.bench.reproduce import CaseIdentity, git_environment, reproduce, write_case
+from mergelens.bench.reproduce import CaseIdentity, git_environment, reproduce
 from mergelens.evalkit import Metrics, mean_metrics, score_order
 from mergelens.features import RankingTest
 from mergelens.features.stored import save_benchmark_inputs
@@ -254,6 +255,9 @@ def run_case(runner: SandboxRunner, case: PreparedCase, run_id: str) -> CaseOutc
 
 
 def run_benchmark(runner: SandboxRunner) -> Path:
+    from mergelens.bench.manifest import append_case
+
+    adapter = ToyAdapter()
     image_id = runner.image_id()
     scope = ["--no-optional-locks", "--git-dir=.git", "--work-tree=."]
     env = git_environment()
@@ -274,14 +278,8 @@ def run_benchmark(runner: SandboxRunner) -> Path:
     for spec in toy_cases():
         case = create_case(spec, directory / spec.case_id, revision, image_id, lock_hash)
         outcome = run_case(runner, case, run_id)
-        baseline = outcome.baseline
-        write_case(
-            directory / "cases.jsonl", case.identity, outcome.applied, exclusion=outcome.exclusion,
-            stable=len(baseline.stable) if baseline else None,
-            flaky=len(baseline.flaky) if baseline else None,
-            baseline_failing=len(baseline.baseline_failing) if baseline else None,
-            preexisting=sum(record.preexisting for record in outcome.records) if baseline else None,
-        )
+        record, _ = adapter.adapt(outcome)
+        append_case(directory / "cases.jsonl", record)
         history = case.directory / "tests.jsonl"
         # Preserve diagnostic history for cases excluded before input publication.
         if not history.exists():

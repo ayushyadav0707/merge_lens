@@ -6,6 +6,10 @@ import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from mergelens.bench.manifest import CaseRecord
 
 
 @dataclass(frozen=True)
@@ -60,6 +64,25 @@ def reproduce(fixed: Path, fix_patch: Path, destination: Path) -> Reproduction:
     return Reproduction(True, "")
 
 
+def case_record(
+    identity: CaseIdentity,
+    applied: bool | None,
+    *,
+    exclusion: str | None = None,
+    stable: int | None = None,
+    flaky: int | None = None,
+    baseline_failing: int | None = None,
+    preexisting: int | None = None,
+) -> "CaseRecord":
+    from mergelens.bench.manifest import CaseRecord
+
+    return CaseRecord(
+        **asdict(identity), reverse_patch_applies=applied, stable_count=stable, flaky_count=flaky,
+        baseline_failing_count=baseline_failing, preexisting_count=preexisting,
+        status="excluded" if exclusion else "accepted", exclusion_reason=exclusion,
+    )
+
+
 def write_case(
     manifest: Path,
     identity: CaseIdentity,
@@ -71,10 +94,9 @@ def write_case(
     baseline_failing: int | None = None,
     preexisting: int | None = None,
 ) -> None:
-    from mergelens.bench.manifest import CaseRecord, append_case
+    from mergelens.bench.manifest import append_case
 
-    append_case(manifest, CaseRecord(
-        **asdict(identity), reverse_patch_applies=applied, stable_count=stable, flaky_count=flaky,
-        baseline_failing_count=baseline_failing, preexisting_count=preexisting,
-        status="excluded" if exclusion else "accepted", exclusion_reason=exclusion,
+    append_case(manifest, case_record(
+        identity, applied, exclusion=exclusion, stable=stable, flaky=flaky,
+        baseline_failing=baseline_failing, preexisting=preexisting,
     ))

@@ -322,4 +322,26 @@ provisional metrics. Markdown labels each table TOY DATA.
 The Markdown snapshot and JSON schema tests passed. The export also
 preserved the source artifact hashes for a completed 12-case run. Both
 new verifier mutations were caught by the snapshot. The report CLI
-smoke test skipped in portable testing because Typer was unavailable.
+smoke test skipped because Typer was unavailable. The Phase 2 WSL verifier passed
+264 default tests, four live sandbox tests, and all 61 mutation checks. Its two
+Typer smoke tests skipped.
+
+## Phase 3. Host preflight and toy adapter
+
+Run `bash scripts/preflight.sh` in Ubuntu with `uv` and `docker` on PATH.
+It reports the Docker client and local daemon, usable CPU count, RAM, free
+space on the repository filesystem and Docker data root, and uv's local and
+catalog Python versions. The outbound check makes one bounded TCP connection
+without a download. The thresholds and their rationale are in
+[decision-log.md](decision-log.md).
+
+The WSL preflight returned `READY` on 27 November 2026. It found 16 usable CPUs,
+7.41 GiB RAM, 949.07 GiB free at both storage paths, Docker 29.1.3, and
+installed CPython 3.12.16 and 3.14.4. The TCP connection succeeded.
+
+The benchmark uses `ToyAdapter` to produce the validated case record from
+observed outcomes and return the existing patch for reverse application. The
+[readiness checklist](next-steps-real-cases.md) covers approvals, unverified
+future dataset formats, the planned install timebox, toy costs, and the 21-day
+gate. Dataset and project selection, the brief or substitute, and gate criteria
+still require the user's decisions.

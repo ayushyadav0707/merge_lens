@@ -130,3 +130,19 @@ What would change this decision: a later step finds a schema hole
 - Evidence — The toy archive records both case commits, the MergeLens revision, the metrics, and confidence intervals. Rendering that data is enough to produce both report formats.
 - Alternatives considered — Overwrite the original benchmark report or rerun the benchmark for each export.
 - What would change this decision — A versioned report source for other datasets with its own commit and metric provenance requirements.
+
+### Phase 3 host preflight thresholds
+
+- Date — 27 November 2026
+- Decision — Require a reachable local Docker daemon, at least 2 usable CPUs on both sides, 6 GiB of host RAM and 4 GiB for the daemon. Require 5 GiB free on the repository filesystem, 10 GiB free on Docker's data root, and an installed CPython 3.12 or newer listed by uv offline. Report inaccessible daemon storage as unknown and return NOT READY. Probe one IPv4 TCP connection to `1.1.1.1:443` with a three-second timeout.
+- Evidence — The runner limits a case to 2 CPUs and 4 GiB of memory. The host RAM floor adds 2 GiB for the OS and tools. The repository floor provides space for checkouts and archived attempts. The larger Docker floor provides headroom for image layers and build caches. Both free-space checks are screening floors and can refer to the same filesystem. The toy archive used 12.80 MiB for 12 cases. The project's Python minimum is 3.12. The TCP probe uses a numeric address to avoid DNS lookups and measures one route without fetching content.
+- Alternatives considered — Infer daemon capacity from host totals or assume inaccessible Docker storage has sufficient free space.
+- What would change this decision — Measured image, checkout and scratch costs in an approved pilot, or an approved network policy that uses a different probe endpoint.
+
+### Phase 3 install timebox and adapter evidence
+
+- Date — 27 November 2026
+- Decision — Plan a 15-minute per-case dependency install cap for the pilot and retain the separate 30-minute sandbox case cap. Use the existing exclusion schema and preserve logs. Build the manifest row from observed outcomes and return the existing fix patch for reverse application.
+- Evidence — The Workflow caps the gate at day 21. Ten capped installs would consume at most 2.5 hours of elapsed install time. The toy run took about 8.32 seconds per case with a prebuilt image and gives no install timing. The accepted manifest schema requires a successful reverse patch and observed counts for accepted cases.
+- Alternatives considered — Set one unlimited install window or create placeholder accepted rows before reproduction.
+- What would change this decision — Measured real-case install costs or an approved manifest schema for unattempted cases.
