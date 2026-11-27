@@ -74,6 +74,8 @@ class CaseRecord:
             type(self.reverse_patch_applies) is not bool
         ):
             raise ValueError("reverse_patch_applies must be a boolean")
+        if not excluded and self.reverse_patch_applies is False:
+            raise ValueError("reverse_patch_applies must be true for an accepted case")
 
         for name in ("stable_count", "flaky_count", "baseline_failing_count", "preexisting_count"):
             value = getattr(self, name)
@@ -87,20 +89,37 @@ def _reject_json_constant(constant: str) -> None:
     raise ValueError(f"invalid JSON constant {constant!r}")
 
 
+def _unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        fields[key] = value
+    return fields
+
+
 def _read_records(manifest: BinaryIO) -> Iterator[CaseRecord]:
+    seen_case_ids: set[str] = set()
     for line_number, line in enumerate(manifest, start=1):
         try:
-            fields = json.loads(line.decode("utf-8"), parse_constant=_reject_json_constant)
+            fields = json.loads(
+                line.decode("utf-8"),
+                object_pairs_hook=_unique_json_object,
+                parse_constant=_reject_json_constant,
+            )
             if not isinstance(fields, dict):
                 raise ValueError("expected a JSON object")
             record = CaseRecord(**fields)
+            if record.case_id in seen_case_ids:
+                raise ValueError(f"duplicate case_id: {record.case_id!r}")
+            seen_case_ids.add(record.case_id)
         except (TypeError, ValueError, RecursionError) as error:
             raise ValueError(f"line {line_number}: {error}") from error
         yield record
 
 
 def read_manifest(path: str | Path) -> list[CaseRecord]:
-    """Read and validate every manifest line in file order."""
+    """Read unique, validated cases in manifest order."""
     with Path(path).open("rb") as manifest:
         flock(manifest.fileno(), LOCK_SH)
         return list(_read_records(manifest))

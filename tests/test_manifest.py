@@ -80,6 +80,11 @@ def test_accepted_case_refuses_an_exclusion_reason():
         make_case(exclusion_reason=EXPECTED_REASONS[0])
 
 
+def test_accepted_case_requires_successful_reverse_patch():
+    with pytest.raises(ValueError, match="reverse_patch_applies.*accepted"):
+        make_case(reverse_patch_applies=False)
+
+
 @pytest.mark.parametrize("status", ["pending", "ACCEPTED", 1])
 def test_rejects_unknown_status(status):
     with pytest.raises(ValueError, match="status"):
@@ -157,7 +162,10 @@ def test_jsonl_round_trip_uses_stable_tdd_field_order(tmp_path):
 def test_append_keeps_existing_bytes_and_rejects_duplicate_id(tmp_path):
     path = tmp_path / "manifest.jsonl"
     first = make_case()
-    second = make_case(case_id="case-2", reverse_patch_applies=False)
+    second = make_case(
+        case_id="case-2", status="excluded", reverse_patch_applies=False,
+        exclusion_reason="patch did not apply",
+    )
     append_case(path, first)
     first_line = path.read_bytes()
 
@@ -190,6 +198,9 @@ def test_append_preserves_valid_last_line_without_newline(tmp_path):
         (b"", ""),
         (b"\xff", ""),
         (b"[]", "object"),
+        (json.dumps(VALID_CASE | {"reverse_patch_applies": False}).encode(), "reverse_patch_applies"),
+        (b'{"case_id": "case-1",' + json.dumps(VALID_CASE).encode()[1:], "duplicate JSON key.*case_id"),
+        (rb'{"case\u005fid": "overridden",' + json.dumps(VALID_CASE).encode()[1:], "duplicate JSON key.*case_id"),
         (json.dumps(VALID_CASE | {"stable_count": True}).encode(), "stable_count"),
         (json.dumps(VALID_CASE | {"extra": 1}).encode(), "extra"),
         (json.dumps({k: v for k, v in VALID_CASE.items() if k != "source"}).encode(), "source"),
@@ -208,13 +219,31 @@ def test_invalid_line_reports_its_number_and_prevents_append(tmp_path, bad_line,
     assert path.read_bytes() == original
 
 
+def test_duplicate_existing_case_id_reports_its_line_and_rejects_append(tmp_path):
+    path = tmp_path / "manifest.jsonl"
+    rows = [
+        VALID_CASE,
+        VALID_CASE | {"case_id": "case-2"},
+        VALID_CASE | {"project": "another project"},
+    ]
+    original = "".join(json.dumps(row) + "\n" for row in rows).encode("utf-8")
+    path.write_bytes(original)
+
+    detail = r"line 3: duplicate case_id: 'case-1'"
+    with pytest.raises(ValueError, match=detail):
+        read_manifest(path)
+    with pytest.raises(ValueError, match=detail):
+        append_case(path, make_case(case_id="case-3"))
+    assert path.read_bytes() == original
+
+
 @st.composite
 def valid_cases(draw):
     strings = st.text(min_size=1)
     status = draw(st.sampled_from(("accepted", "excluded")))
     fields = {field: draw(strings) for field in IDENTITY_FIELDS}
     other_values = dict.fromkeys(ENVIRONMENT_FIELDS, strings) | {
-        "reverse_patch_applies": st.booleans()
+        "reverse_patch_applies": st.booleans() if status == "excluded" else st.just(True)
     } | dict.fromkeys(COUNT_FIELDS, st.integers(min_value=0))
     for field, strategy in other_values.items():
         fields[field] = draw(st.none() | strategy if status == "excluded" else strategy)
