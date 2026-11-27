@@ -3,9 +3,10 @@
 import json
 import math
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, fields
 from datetime import datetime, timedelta
+from io import BytesIO
 from pathlib import Path
 from types import MappingProxyType
 from typing import BinaryIO, TypeVar
@@ -166,7 +167,7 @@ def _identity(record: Record) -> tuple[str, ...]:
     return tuple(getattr(record, name) for name in _KEYS[type(record)])
 
 
-def _object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+def unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
     result = dict(pairs)
     if len(result) != len(pairs):
         raise ValueError("duplicate JSON object key")
@@ -177,7 +178,7 @@ def _records(file: BinaryIO, record_type: type[Record]) -> Iterator[Record]:
     seen = set()
     for line_number, line in enumerate(file, 1):
         try:
-            value = json.loads(line.decode("utf-8"), object_pairs_hook=_object)
+            value = json.loads(line.decode("utf-8"), object_pairs_hook=unique_json_object)
             if not isinstance(value, dict):
                 raise ValueError("expected a JSON object")
             record = record_type(**value)
@@ -200,16 +201,41 @@ def read_records(path: Path, record_type: type[Record]) -> list[Record]:
         return list(_records(file, record_type))
 
 
-def append_record(path: Path, record: Record) -> None:
-    from fcntl import LOCK_EX, flock
+def parse_record_snapshot(contents: bytes, record_type: type[Record]) -> list[Record]:
+    """Parse a completed JSONL artifact from its verified bytes."""
+    if record_type not in _KEYS:
+        raise TypeError("unsupported record type")
+    return list(_records(BytesIO(contents), record_type))
 
+
+def _record_line(record: Record) -> bytes:
     if type(record) not in _KEYS:
         raise TypeError("unsupported record type")
     value = {}
     for field in fields(record):
         item = getattr(record, field.name)
         value[field.name] = dict(item) if isinstance(item, Mapping) else item
-    line = (json.dumps(value, allow_nan=False, separators=(",", ":")) + "\n").encode()
+    return (json.dumps(value, allow_nan=False, separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def encode_record_snapshot(records: Iterable[Record]) -> bytes:
+    """Encode records for a new JSONL artifact with a single writer."""
+    seen = set()
+    lines = []
+    for record in records:
+        line = _record_line(record)
+        identity = _identity(record)
+        if identity in seen:
+            raise ValueError(f"duplicate record key: {identity!r}")
+        seen.add(identity)
+        lines.append(line)
+    return b"".join(lines)
+
+
+def append_record(path: Path, record: Record) -> None:
+    from fcntl import LOCK_EX, flock
+
+    line = _record_line(record)
     with path.open("a+b") as file:
         flock(file.fileno(), LOCK_EX)
         file.seek(0)

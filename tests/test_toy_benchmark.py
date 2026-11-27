@@ -1,5 +1,6 @@
 import builtins
 import csv
+import hashlib
 import io
 import json
 import os
@@ -148,6 +149,12 @@ def test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths(tm
         def run(self, command, repo, output, **kwargs):
             nonlocal allowed
             if output == changed:
+                stored = json.loads((case.directory / "rank-inputs.json").read_text())
+                assert stored["base_commit"] == case.identity.fixed_commit
+                coverage = case.directory / "observations" / "coverage" / "coverage.json"
+                history = case.directory / "tests.jsonl"
+                assert stored["coverage_sha256"] == hashlib.sha256(coverage.read_bytes()).hexdigest()
+                assert stored["test_history_sha256"] == hashlib.sha256(history.read_bytes()).hexdigest()
                 for setting in ("A", "B"):
                     path = case.directory / "ordering" / setting / "features.jsonl"
                     saved_features[path] = path.read_bytes()

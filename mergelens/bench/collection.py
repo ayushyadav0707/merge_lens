@@ -2,6 +2,7 @@
 
 import json
 import math
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Literal
@@ -29,11 +30,19 @@ class FixedCollection:
 
 def _read_json(path: Path) -> dict:
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
+        contents = path.read_bytes()
+    except OSError as error:
         raise CollectionError("suite unstable", f"missing or invalid result {path.name}: {error}") from error
+    return _parse_json(contents, path.name)
+
+
+def _parse_json(contents: bytes, filename: str) -> dict:
+    try:
+        payload = json.loads(contents.decode("utf-8"))
+    except (ValueError, RecursionError) as error:
+        raise CollectionError("suite unstable", f"missing or invalid result {filename}: {error}") from error
     if not isinstance(payload, dict):
-        raise CollectionError("suite unstable", f"expected an object in {path.name}")
+        raise CollectionError("suite unstable", f"expected an object in {filename}")
     return payload
 
 
@@ -108,11 +117,23 @@ def collect_observations(
     return observations
 
 
-def _coverage(path: Path, observations: dict[str, Observation]) -> dict[str, dict[str, frozenset[int]]]:
-    files = _read_json(path).get("files")
+def read_coverage_contexts(path: Path, test_ids: Iterable[str]) -> dict[str, dict[str, frozenset[int]]]:
+    """Read a saved coverage.py JSON export by pytest test ID."""
+    return _coverage_contexts(_read_json(path), test_ids)
+
+
+def parse_coverage_contexts(
+    contents: bytes, test_ids: Iterable[str],
+) -> dict[str, dict[str, frozenset[int]]]:
+    """Parse the same coverage.py bytes that the stored-input reader verified."""
+    return _coverage_contexts(_parse_json(contents, "coverage.json"), test_ids)
+
+
+def _coverage_contexts(payload: dict, test_ids: Iterable[str]) -> dict[str, dict[str, frozenset[int]]]:
+    files = payload.get("files")
     if not isinstance(files, dict):
         raise CollectionError("suite unstable", "invalid coverage file table")
-    lines: dict[str, dict[str, set[int]]] = {test: {} for test in observations}
+    lines: dict[str, dict[str, set[int]]] = {test: {} for test in test_ids}
     for filename, data in files.items():
         relative = PurePosixPath(filename)
         if relative.is_absolute():
@@ -131,7 +152,7 @@ def _coverage(path: Path, observations: dict[str, Observation]) -> dict[str, dic
                 if not isinstance(context, str):
                     raise CollectionError("suite unstable", f"invalid context name for {filename}")
                 test, _, phase = context.rpartition("|")
-                if test in observations and phase in {"setup", "run", "teardown"}:
+                if test in lines and phase in {"setup", "run", "teardown"}:
                     lines[test].setdefault(relative.as_posix(), set()).add(int(number))
     return {test: {file: frozenset(numbers) for file, numbers in paths.items()} for test, paths in lines.items()}
 
@@ -147,4 +168,4 @@ def collect_fixed(runner: SandboxRunner, repository: Path, output: Path) -> Fixe
         repository, exported, artifacts=["coverage.json"], inputs={".coverage": raw / ".coverage"},
     )
     _execution_ok(result, {0})
-    return FixedCollection(observations, _coverage(exported / "coverage.json", observations))
+    return FixedCollection(observations, read_coverage_contexts(exported / "coverage.json", observations))

@@ -17,6 +17,7 @@ from mergelens.bench.records import RunRecord, TestRecord, append_record
 from mergelens.bench.reproduce import CaseIdentity, git_environment, reproduce, write_case
 from mergelens.evalkit import Metrics, mean_metrics, score_order
 from mergelens.features import RankingTest
+from mergelens.features.stored import save_benchmark_inputs
 from mergelens.rankers import reveal_after_rank, save_rankings
 from mergelens.report.toy import write_report
 from mergelens.runner import CASE_TIMEOUT, SandboxError, SandboxRunner
@@ -213,6 +214,7 @@ def run_case(runner: SandboxRunner, case: PreparedCase, run_id: str) -> CaseOutc
         if not baseline.stable:
             raise CollectionError("suite unstable", "the case has no stable tests")
         records = calibrate(baseline, collection.observations)
+        save_benchmark_inputs(directory, case.identity.fixed_commit, records)
         change = describe_reverse_change(case.fixed, case.patch.read_text(encoding="utf-8"))
         signals = {
             record.test_id: RankingTest(record, collection.lines[record.test_id])
@@ -280,8 +282,11 @@ def run_benchmark(runner: SandboxRunner) -> Path:
             baseline_failing=len(baseline.baseline_failing) if baseline else None,
             preexisting=sum(record.preexisting for record in outcome.records) if baseline else None,
         )
-        for record in outcome.records:
-            append_record(case.directory / "tests.jsonl", record)
+        history = case.directory / "tests.jsonl"
+        # Preserve diagnostic history for cases excluded before input publication.
+        if not history.exists():
+            for record in outcome.records:
+                append_record(history, record)
         outcomes.append(outcome)
     write_report(
         directory, run_id, revision, image_id, outcomes, dirty=dirty, k=TOP_K, budget_s=BUDGET_S,
