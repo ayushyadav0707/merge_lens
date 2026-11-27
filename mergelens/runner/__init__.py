@@ -1,9 +1,11 @@
 """Execute project code in the offline Docker sandbox."""
 
+import base64
+import binascii
 import json
 import os
 import re
-import shutil
+import selectors
 import stat
 import subprocess
 import time
@@ -17,12 +19,47 @@ from tempfile import TemporaryDirectory
 IMAGE = "mergelens-base:py311"
 CONTAINER_LABEL = "org.mergelens.sandbox=1"
 CASE_TIMEOUT = 30 * 60
+MAX_CAPTURE_BYTES = 2 * 1024**2
+MAX_ARTIFACT_BYTES = 1024**2
+MAX_CHECKOUT_BYTES = 64 * 1024**2
+MAX_CHECKOUT_ENTRIES = 8192
+SCRATCH_BYTES = 64 * 1024**2
 _DOCKER_TIMEOUT = 30
 _CLIENT_CACHE = Path(__file__).resolve().parents[2] / ".pytest_cache"
 _DEFAULT_DOCKER_HOST = "unix:///var/run/docker.sock"
 _ALLOWLIST = {"pytest", "coverage", "python", "git"}
 _ARTIFACT = re.compile(r"[A-Za-z0-9_.-]+")
 _MODULE = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*")
+_PYTHON = "/usr/local/bin/python"
+_COPY_INPUTS = """
+from pathlib import Path
+from shutil import copyfile
+import sys
+
+for name in sys.argv[1:]:
+    copyfile(Path("/inputs") / name, Path("/scratch") / name)
+"""
+_EXPORT_ARTIFACT = """
+from base64 import b64encode
+import os
+import stat
+import sys
+
+name, last = sys.argv[1:]
+limit = int(last)
+try:
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+except FileNotFoundError:
+    sys.exit(0)
+with os.fdopen(fd, "rb") as stream:
+    metadata = os.fstat(stream.fileno())
+    if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+        sys.exit("artifact must be a regular single-link file")
+    contents = stream.read(limit + 1)
+    if len(contents) > limit:
+        sys.exit("artifact exceeds remaining export budget")
+print(b64encode(contents).decode("ascii"))
+"""
 
 
 class SandboxStatus(Enum):
@@ -54,37 +91,116 @@ def _execute(argv: list[str], *, timeout: float) -> subprocess.CompletedProcess[
     _CLIENT_CACHE.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=_CLIENT_CACHE, prefix="docker-client-") as config:
         env.update(DOCKER_CONFIG=config, DOCKER_HOST=host)
-        return subprocess.run(argv, timeout=timeout, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, env=env)
+        return _bounded_command(argv, timeout=timeout, env=env)
 
 
-def _check_repository(repository: Path) -> None:
+def _bounded_command(argv: list[str], *, timeout: float, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, env=env) as process:
+        buffers = (bytearray(), bytearray())
+        remaining_bytes = MAX_CAPTURE_BYTES
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ, buffers[0])
+                selector.register(process.stderr, selectors.EVENT_READ, buffers[1])
+                while selector.get_map():
+                    events = selector.select(_remaining(deadline))
+                    if not events:
+                        raise subprocess.TimeoutExpired(argv, timeout)
+                    for key, _ in events:
+                        chunk = os.read(key.fd, min(65536, remaining_bytes + 1))
+                        if not chunk:
+                            selector.unregister(key.fileobj)
+                            continue
+                        if len(chunk) > remaining_bytes:
+                            raise SandboxError(f"Docker client output exceeds {MAX_CAPTURE_BYTES} bytes")
+                        remaining_bytes -= len(chunk)
+                        key.data.extend(chunk)
+            code = process.wait(timeout=_remaining(deadline))
+        except BaseException:
+            process.kill()
+            raise
+    return subprocess.CompletedProcess(
+        argv, code, *(buffer.decode("utf-8", errors="replace") for buffer in buffers),
+    )
+
+
+def _remaining(deadline: float) -> float:
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise subprocess.TimeoutExpired("sandbox operation", 0)
+    return remaining
+
+
+def _stage_repository(repository: Path, destination: Path) -> None:
+    """Copy through directory descriptors before exposing a private read-only snapshot."""
+    if os.name != "posix":
+        raise SandboxError("sandbox staging requires POSIX directory descriptors")
+
     def unreadable(error: OSError) -> None:
         raise error
 
     try:
-        for directory, subdirectories, files in os.walk(repository, onerror=unreadable):
+        destination.mkdir(mode=0o755)
+        destination.chmod(0o755)
+        walked = False
+        bytes_left = MAX_CHECKOUT_BYTES
+        entries_left = MAX_CHECKOUT_ENTRIES
+        for directory, subdirectories, files, descriptor in os.fwalk(
+            repository, onerror=unreadable, follow_symlinks=False,
+        ):
+            walked = True
+            parent = destination / Path(directory).relative_to(repository)
             for name in (*subdirectories, *files):
-                path = Path(directory) / name
-                mode = path.lstat().st_mode
-                if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode) or stat.S_ISLNK(mode)):
-                    raise SandboxError(f"repository contains a special file: {path.relative_to(repository)}")
+                if entries_left == 0:
+                    raise SandboxError("repository exceeds the snapshot entry budget")
+                entries_left -= 1
+                target = parent / name
+                metadata = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+                mode = metadata.st_mode
+                if stat.S_ISLNK(mode):
+                    target.symlink_to(os.readlink(name, dir_fd=descriptor))
+                elif stat.S_ISDIR(mode):
+                    target.mkdir()
+                    target.chmod(0o755)
+                elif stat.S_ISREG(mode):
+                    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                    with os.fdopen(os.open(name, flags, dir_fd=descriptor), "rb") as source:
+                        current = os.fstat(source.fileno())
+                        if not stat.S_ISREG(current.st_mode) or not os.path.samestat(metadata, current):
+                            raise SandboxError(f"repository entry changed during staging: {target.name}")
+                        with target.open("xb") as output:
+                            while chunk := source.read(min(65536, bytes_left + 1)):
+                                if len(chunk) > bytes_left:
+                                    raise SandboxError("repository exceeds the snapshot byte budget")
+                                bytes_left -= len(chunk)
+                                output.write(chunk)
+                    target.chmod((mode & 0o777) | 0o444)
+                else:
+                    raise SandboxError(f"repository contains a special file: {target.relative_to(destination)}")
+        if not walked:
+            raise SandboxError("repository root changed during staging")
     except OSError as error:
-        raise SandboxError(f"could not inspect the repository mount: {error}") from error
+        raise SandboxError(f"could not stage the repository mount: {error}") from error
 
 
-def _copy_artifact(source: Path, destination: Path) -> None:
-    """Copy a regular, single-link result without following container-created links."""
-    metadata = source.lstat()
-    if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
-        raise SandboxError(f"artifact {source.name!r} is not a regular single-link file")
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    with os.fdopen(os.open(source, flags), "rb") as stream:
-        metadata = os.fstat(stream.fileno())
-        if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
-            raise SandboxError(f"artifact {source.name!r} is not a regular single-link file")
-        with destination.open("xb") as output:
-            shutil.copyfileobj(stream, output)
+def _stage_inputs(inputs: Mapping[str, Path], destination: Path) -> None:
+    destination.mkdir()
+    destination.chmod(0o755)
+    remaining = MAX_ARTIFACT_BYTES
+    for name, source in inputs.items():
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(source, flags), "rb") as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise SandboxError(f"sandbox input {name!r} must be a regular file")
+            contents = stream.read(remaining + 1)
+        if len(contents) > remaining:
+            raise SandboxError("sandbox inputs exceed the transfer budget")
+        remaining -= len(contents)
+        target = destination / name
+        target.write_bytes(contents)
+        target.chmod(0o644)
 
 
 class SandboxRunner:
@@ -154,30 +270,30 @@ class SandboxRunner:
         if any(char in str(path) for path in (repository, output_dir) for char in (",", '"')):
             raise ValueError("Docker bind paths cannot contain commas or quotes")
         deadline = time.monotonic() + timeout_s
-        _check_repository(repository)
         output_dir.mkdir(parents=True)
 
-        with TemporaryDirectory(dir=output_dir, prefix="scratch-") as directory:
-            scratch = Path(directory)
-            # The container UID can write across both rootful and rootless bind mounts.
-            scratch.chmod(0o1777)
-            for name, source in inputs.items():
-                target = scratch / name
-                shutil.copyfile(source, target)
-                target.chmod(0o644)
-            result = self._run_container(command, repository, scratch, deadline, image)
-            for name in artifacts:
-                source = scratch / name
-                if source.exists() or source.is_symlink():
-                    _copy_artifact(source, output_dir / name)
+        with TemporaryDirectory(dir=output_dir, prefix="staged-") as directory:
+            staging = Path(directory)
+            checkout = staging / "repo"
+            _stage_repository(repository, checkout)
+            input_dir = staging / "inputs"
+            if inputs:
+                _stage_inputs(inputs, input_dir)
+            result, exports = self._run_container(command, checkout, input_dir, inputs, artifacts, deadline, image)
+            for name, contents in exports.items():
+                with (output_dir / name).open("xb") as output:
+                    output.write(contents)
         return result
 
-    def _run_container(self, command, repository, scratch, deadline, image) -> SandboxResult:
+    def _run_container(self, command, repository, input_dir, inputs, artifacts, deadline, image):
         name = f"mergelens-{uuid.uuid4().hex}"
-        created = False
-        creating = False
+        binds = ["--mount", f"type=bind,src={repository},dst=/repo,readonly,bind-recursive=disabled"]
+        if inputs:
+            binds.extend(("--mount", f"type=bind,src={input_dir},dst=/inputs,readonly,bind-recursive=disabled"))
+        attempted_create = False
         try:
-            creating = True
+            create_timeout = min(_DOCKER_TIMEOUT, _remaining(deadline))
+            attempted_create = True
             result = self._docker(
                 "create", "--name", name, "--label", CONTAINER_LABEL, "--pull", "never",
                 "--network", "none", "--cpus", "2", "--memory", "4g", "--memory-swap", "4g",
@@ -185,53 +301,83 @@ class SandboxRunner:
                 "--security-opt", "no-new-privileges", "--pids-limit", "256",
                 "--log-driver", "local", "--log-opt", "max-size=2m", "--log-opt", "max-file=1",
                 "--log-opt", "compress=false",
-                "--mount", f"type=bind,src={repository},dst=/repo,readonly,bind-recursive=disabled",
-                "--mount", f"type=bind,src={scratch},dst=/scratch,bind-recursive=disabled",
+                *binds,
+                "--tmpfs", f"/scratch:rw,noexec,nosuid,nodev,size={SCRATCH_BYTES},nr_inodes=4096,mode=1777",
                 "--workdir", "/repo",
                 "--env", "HOME=/scratch", "--env", "TMPDIR=/scratch",
                 "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "COVERAGE_FILE=/scratch/.coverage",
-                "--entrypoint", command[0], image, *command[1:],
-                timeout=min(_DOCKER_TIMEOUT, max(0.001, deadline - time.monotonic())),
+                "--entrypoint", _PYTHON, image, "-I", "-c", "import signal; signal.pause()",
+                timeout=create_timeout,
             )
-            creating = False
             if result.returncode:
                 raise SandboxError(f"Docker create failed: {result.stderr.strip()}")
-            created = True
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                return SandboxResult(SandboxStatus.TIMEOUT, None, "", "")
-            result = self._docker("start", "--attach", name, timeout=remaining)
-            return self._finished_result(name, result)
+            start = self._docker("start", name, timeout=min(_DOCKER_TIMEOUT, _remaining(deadline)))
+            if start.returncode:
+                raise SandboxError(f"Docker start failed: {start.stderr.strip()}")
+            if inputs:
+                loaded = self._docker(
+                    "exec", "--workdir", "/inputs", name, _PYTHON, "-I", "-c", _COPY_INPUTS, *inputs,
+                    timeout=min(_DOCKER_TIMEOUT, _remaining(deadline)),
+                )
+                if loaded.returncode:
+                    raise SandboxError(f"could not load sandbox inputs: {loaded.stderr.strip()}")
+            result = self._docker("exec", "--workdir", "/repo", name, *command, timeout=_remaining(deadline))
+            finished = self._finished_result(name, result, deadline)
+            exports = self._export_artifacts(name, artifacts, deadline) if finished.status is SandboxStatus.COMPLETED else {}
+            return finished, exports
         except subprocess.TimeoutExpired:
-            return SandboxResult(SandboxStatus.TIMEOUT, None, "", "")
-        except SandboxError:
-            creating = False
-            raise
+            return SandboxResult(SandboxStatus.TIMEOUT, None, "", ""), {}
         finally:
-            if created or creating:
-                cleanup = self._docker("rm", "--force", name)
+            if attempted_create:
+                try:
+                    cleanup = self._docker("rm", "--force", "--volumes", name)
+                except subprocess.TimeoutExpired as error:
+                    raise SandboxError(f"Docker cleanup timed out for {name}") from error
                 if cleanup.returncode and "No such container" not in cleanup.stderr:
                     raise SandboxError(f"Docker cleanup failed for {name}: {cleanup.stderr.strip()}")
 
-    def _finished_result(self, name: str, result: subprocess.CompletedProcess[str]) -> SandboxResult:
-        inspect = self._docker("inspect", "--format", "{{json .State}}", name)
+    def _finished_result(self, name: str, result: subprocess.CompletedProcess[str], deadline: float) -> SandboxResult:
+        inspect = self._docker(
+            "inspect", "--format", "{{json .State}}", name, timeout=min(_DOCKER_TIMEOUT, _remaining(deadline)),
+        )
         if inspect.returncode:
             details = result.stderr.strip() or inspect.stderr.strip()
             raise SandboxError(f"Docker inspect failed: {details}")
         try:
             state = json.loads(inspect.stdout)
             status = state["Status"]
-            exit_code = state["ExitCode"]
             oom = state["OOMKilled"]
             error = state["Error"]
             started_at = state["StartedAt"]
-            if type(exit_code) is not int or type(oom) is not bool or not isinstance(started_at, str):
+            if type(oom) is not bool or not isinstance(started_at, str):
                 raise ValueError("invalid container state fields")
         except (KeyError, TypeError, ValueError) as problem:
             raise SandboxError("Docker inspect returned invalid container state") from problem
-        if (status != "exited" or error or not started_at or started_at.startswith("0001-01-01")
-                or result.returncode not in (0, exit_code)):
+        if (status != "running" and not (status == "exited" and oom)) or error or (
+            not started_at or started_at.startswith("0001-01-01")
+        ):
             details = result.stderr.strip() or error or f"container status {status!r}"
-            raise SandboxError(f"Docker start failed: {details}")
+            raise SandboxError(f"Docker execution failed: {details}")
         outcome = SandboxStatus.OUT_OF_MEMORY if oom else SandboxStatus.COMPLETED
-        return SandboxResult(outcome, exit_code, result.stdout, result.stderr)
+        return SandboxResult(outcome, result.returncode, result.stdout, result.stderr)
+
+    def _export_artifacts(self, name: str, artifacts: Sequence[str], deadline: float) -> dict[str, bytes]:
+        exports = {}
+        remaining = MAX_ARTIFACT_BYTES
+        for artifact in artifacts:
+            result = self._docker(
+                "exec", "--workdir", "/scratch", name, _PYTHON, "-I", "-c",
+                _EXPORT_ARTIFACT, artifact, str(remaining), timeout=min(_DOCKER_TIMEOUT, _remaining(deadline)),
+            )
+            if result.returncode:
+                raise SandboxError(f"could not export artifact {artifact!r}: {result.stderr.strip()}")
+            if result.stdout:
+                try:
+                    contents = base64.b64decode(result.stdout.strip(), validate=True)
+                except (binascii.Error, ValueError) as error:
+                    raise SandboxError(f"invalid export for artifact {artifact!r}") from error
+                if len(contents) > remaining:
+                    raise SandboxError(f"artifact {artifact!r} exceeds the remaining export budget")
+                remaining -= len(contents)
+                exports[artifact] = contents
+        return exports

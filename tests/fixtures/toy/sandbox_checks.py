@@ -28,6 +28,9 @@ def test_contract():
         Path("/repo/read-only-canary.txt").write_text("blocked")
     assert error.value.errno == errno.EROFS
     Path("/scratch/probe.txt").write_text("writable")
+    scratch = os.statvfs("/scratch")
+    assert scratch.f_blocks * scratch.f_frsize == 64 * 1024**2
+    assert scratch.f_files == 4096
     cgroup = Path("/sys/fs/cgroup")
     if (cgroup / "memory.max").exists():
         assert (cgroup / "memory.max").read_text().strip() == str(4 * 1024**3)
