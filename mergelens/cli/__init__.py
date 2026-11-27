@@ -1,4 +1,4 @@
-"""Typer front end and formatting for the stored-data ranking command."""
+"""Typer front end for ranking and toy reports."""
 
 import json
 from pathlib import Path
@@ -38,7 +38,7 @@ def create_app():
 
     @app.callback()
     def cli() -> None:
-        """MergeLens test ranking tools."""
+        """MergeLens test ranking and reporting tools."""
 
     @app.command("rank")
     def rank_command(
@@ -57,6 +57,21 @@ def create_app():
             typer.echo(str(error), err=True)
             raise typer.Exit(code=2) from error
         typer.echo(output, nl=False)
+
+    @app.command("report")
+    def report_command(
+        run_id: str = typer.Option(..., "--run-id", help="ID of a completed toy benchmark run."),
+    ) -> None:
+        """Write a fresh Markdown and JSON report for a saved toy run."""
+        from mergelens.bench.toy import RUNS
+        from mergelens.report.toy import ReportError, write_saved_report
+
+        try:
+            directory = write_saved_report(run_id, runs_dir=RUNS, reports_dir=RUNS.with_name("toy-reports"))
+        except ReportError as error:
+            typer.echo(str(error), err=True)
+            raise typer.Exit(code=2) from error
+        typer.echo(str(directory))
 
     return app
 

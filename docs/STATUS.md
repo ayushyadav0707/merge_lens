@@ -302,3 +302,24 @@ combinations ranked successfully.
 Regression checks cover moved refs, modified inputs, missing provenance, and
 publication before changed tests run. Typer remains unavailable in the offline
 cache. The installed CLI needs a locked Typer dependency and native verification.
+
+## Phase 2. Export reports from a saved toy run
+
+With Typer locked and installed offline, run from the repository root.
+
+    uv run --offline --locked mergelens report --run-id RUN_ID
+
+Use the benchmark run ID under `tests/fixtures/.pytest_cache/toy-runs/`.
+The command reads the completed run's `run.jsonl` and `report.json` and
+writes `REPORT.md` and `report.json` under
+`tests/fixtures/.pytest_cache/toy-reports/<new ID>/`. Each export gets a
+fresh ID and records its source run ID. The benchmark writer and the
+export command share the rendering code. Both outputs include the exact
+MergeLens commit and the fixed and buggy commits for every case, the
+settings, rankers, intervals, exclusions, limitations, and the four
+provisional metrics. Markdown labels each table TOY DATA.
+
+The Markdown snapshot and JSON schema tests passed. The export also
+preserved the source artifact hashes for a completed 12-case run. Both
+new verifier mutations were caught by the snapshot. The report CLI
+smoke test skipped in portable testing because Typer was unavailable.

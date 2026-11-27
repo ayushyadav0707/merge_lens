@@ -122,3 +122,11 @@ What would change this decision: a later step finds a schema hole
 - Evidence — Moving the saved case's Git HEAD allowed the original implementation to accept unchanged coverage for the wrong base. The older coverage and test history files contain no collection revision or digest binding.
 - Alternatives considered — Infer the base from the current Git ref, read case manifests that also describe changed outcomes, or attach provenance to older runs after collection.
 - What would change this decision — A producer-supplied provenance format with equivalent revision and content binding. The checks rely on the benchmark producer and a trusted local archive.
+
+### Phase 2 report export provenance
+
+- Date — 27 November 2026
+- Decision — Give each report export a new ID, record the source run ID, and reuse the completed benchmark's saved report and run record. Label the fixed coverage commit as base and the buggy commit targeted by the reverse patch as head.
+- Evidence — The toy archive records both case commits, the MergeLens revision, the metrics, and confidence intervals. Rendering that data is enough to produce both report formats.
+- Alternatives considered — Overwrite the original benchmark report or rerun the benchmark for each export.
+- What would change this decision — A versioned report source for other datasets with its own commit and metric provenance requirements.
