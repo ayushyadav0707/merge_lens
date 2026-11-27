@@ -1,0 +1,10 @@
+diff --git a/toy_math.py b/toy_math.py
+--- a/toy_math.py
++++ b/toy_math.py
+@@ -1,5 +1,5 @@
+ def add_tax(amount):
+-    return amount + 1
++    return amount + 2
+ 
+ 
+ def double(amount):

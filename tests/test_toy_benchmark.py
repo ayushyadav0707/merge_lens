@@ -1,0 +1,207 @@
+import builtins
+import csv
+import io
+import json
+import os
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+from mergelens.bench.reproduce import reproduce
+from mergelens.bench.toy import create_case, run_case, toy_cases
+from mergelens.report.toy import write_report
+from mergelens.runner import SandboxResult, SandboxRunner, SandboxStatus
+
+
+REVISION = "a" * 40
+IMAGE_ID = "sha256:" + "b" * 64
+LOCK_HASH = "c" * 64
+
+
+def test_generator_has_twelve_cases_and_varies_known_failure_positions():
+    cases = toy_cases()
+    assert cases == toy_cases()
+    assert cases != toy_cases(seed=3)
+    assert len({case.case_id for case in cases}) == 12
+    assert len({case.module for case in cases}) >= 3
+    assert len({(case.module, case.function) for case in cases}) == 12
+    assert {case.test_id for case in cases} == set(cases[0].preexisting_tests)
+    assert {case.add_probe for case in cases} == {True, False}
+
+
+def test_generator_records_exact_reproducible_git_commits(tmp_path):
+    spec = toy_cases()[0]
+    first = create_case(spec, tmp_path / "first", REVISION, IMAGE_ID, LOCK_HASH)
+    second = create_case(spec, tmp_path / "second", REVISION, IMAGE_ID, LOCK_HASH)
+    assert len(first.identity.fixed_commit) == len(first.identity.buggy_commit) == 40
+    assert first.identity.fixed_commit != first.identity.buggy_commit
+    assert first.identity.fixed_commit == second.identity.fixed_commit
+    assert first.identity.buggy_commit == second.identity.buggy_commit
+    assert first.patch.read_bytes() == second.patch.read_bytes()
+    assert reproduce(first.fixed, first.patch, tmp_path / "reversed").applied
+
+
+class ScriptedRunner:
+    """Supply fixture observations to test orchestration without executing project code."""
+
+    def __init__(self, case, *, positive=True):
+        self.case = case
+        self.positive = positive
+        self.calls = []
+
+    def run(self, command, repo, output, *, artifacts, **kwargs):
+        self.calls.append(output.name)
+        output.mkdir(parents=True)
+        spec = self.case.spec
+        fixed_nodes = list(spec.preexisting_tests) + ([spec.probe_id] if spec.add_probe else [])
+        if command[0] == "coverage":
+            files = {}
+            for file_index in range(4):
+                module = f"toy{file_index}"
+                contexts = {
+                    str(2 + 4 * slot): [f"test_{module}.py::test_op{slot}|run"]
+                    for slot in range(3)
+                }
+                if spec.add_probe and module == spec.module:
+                    line = str(2 + 4 * int(spec.function[-1]))
+                    contexts[line].append(spec.probe_id + "|run")
+                files[module + ".py"] = {"contexts": contexts}
+            (output / "coverage.json").write_text(json.dumps({"files": files}))
+            return SandboxResult(SandboxStatus.COMPLETED, 0, "", "")
+        changed = repo.name == "label-input"
+        failures = set()
+        if changed:
+            ranking = self.case.directory / "ordering"
+            assert all(
+                (ranking / setting / name).is_file()
+                for setting in ("A", "B")
+                for name in ("rankings.jsonl", "random-orders.json", "features.jsonl")
+            )
+            assert spec.buggy_expression in (repo / f"{spec.module}.py").read_text()
+            if self.positive:
+                failures = {spec.test_id, spec.probe_id}
+        reports = {
+            node: [["setup", "passed", 0.001], ["call", "failed" if node in failures else "passed", 0.003],
+                   ["teardown", "passed", 0.001]]
+            for node in fixed_nodes
+        }
+        (output / "tests.json").write_text(json.dumps({"collected": fixed_nodes, "reports": reports}))
+        if ".coverage" in artifacts:
+            (output / ".coverage").write_bytes(b"simulated")
+        return SandboxResult(SandboxStatus.COMPLETED, int(bool(failures)), "", "")
+
+
+def test_toy_pipeline_persists_rankings_before_changed_run_and_reports(tmp_path):
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    runner = ScriptedRunner(case)
+    outcome = run_case(runner, case, "run")
+    assert runner.calls == ["baseline-1", "baseline-2", "baseline-3", "fixed-tests", "coverage", "changed-tests"]
+    assert outcome.exclusion is None
+    assert outcome.label_counts == {"A": 1, "B": 2}
+    assert outcome.metrics["A"]["coverage-based"].apfd == pytest.approx(1 - 0.5 / 12)
+    orders = json.loads((case.directory / "ordering" / "A" / "random-orders.json").read_text())
+    assert len(orders) == 1_000
+    n = len(orders[0])
+    random_scores = [1 - Fraction(order.index(spec.test_id) + 1, n) + Fraction(1, 2 * n) for order in orders]
+    expected = sum(random_scores) / len(orders)
+    assert expected != random_scores[0]
+    assert outcome.metrics["A"]["random"].apfd == expected
+    assert set(outcome.metrics["A"]) == {"random", "changed-file", "coverage-based"}
+    assert json.loads((case.directory / "labels.json").read_text())["A"][spec.test_id]
+    report_dir = tmp_path / "report"
+    report_dir.mkdir()
+    write_report(report_dir, "run", REVISION, IMAGE_ID, [outcome], dirty=False, k=3, budget_s=0.01, bootstrap_seed=953)
+    report = (report_dir / "REPORT.md").read_text()
+    assert "TOY DATA" in report
+    assert "Setting A" in report and "Setting B" in report
+    assert case.identity.fixed_commit in report and case.identity.buggy_commit in report
+    assert (report_dir / "results.csv").is_file()
+
+
+def test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths(tmp_path, monkeypatch):
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    labels = case.directory / "labels.json"
+    changed = case.directory / "observations" / "changed-tests"
+    changed.mkdir(parents=True)
+    labels.write_text('{"A": {"stale": true}}')
+    (changed / "tests.json").write_text('{"collected": ["stale"], "reports": {}}')
+    (changed / "execution.json").write_text('{"status": "stale"}')
+    allowed = False
+    saved_features = {}
+
+    def deny_outcome_reads(opener):
+        def checked(file, *args, **kwargs):
+            if not allowed and not isinstance(file, int):
+                path = Path(os.fsdecode(file)).resolve()
+                if path == labels or path.is_relative_to(changed):
+                    pytest.fail(f"opened a changed outcome before rankings were saved: {path.name}")
+            return opener(file, *args, **kwargs)
+        return checked
+
+    for module in (builtins, io, os):
+        monkeypatch.setattr(module, "open", deny_outcome_reads(module.open))
+
+    class OutcomeProbeRunner(ScriptedRunner):
+        def run(self, command, repo, output, **kwargs):
+            nonlocal allowed
+            if output == changed:
+                for setting in ("A", "B"):
+                    path = case.directory / "ordering" / setting / "features.jsonl"
+                    saved_features[path] = path.read_bytes()
+                    ids = list(spec.preexisting_tests)
+                    if setting == "B":
+                        ids.append(spec.probe_id)
+                    expected = []
+                    for test_id in sorted(ids):
+                        matches = test_id.startswith(f"test_{spec.module}.py::") or test_id == spec.probe_id
+                        expected.append({
+                            "case_id": spec.case_id, "setting": setting, "test_id": test_id,
+                            "path_match": matches, "import_match": matches,
+                            "covered_changed_lines": int(test_id in (spec.test_id, spec.probe_id)),
+                            "label": None,
+                        })
+                    assert [json.loads(row) for row in saved_features[path].splitlines()] == expected
+                labels.unlink()
+                (changed / "tests.json").unlink()
+                (changed / "execution.json").unlink()
+                changed.rmdir()
+                allowed = True
+            return super().run(command, repo, output, **kwargs)
+
+    outcome = run_case(OutcomeProbeRunner(case), case, "run")
+    assert outcome.exclusion is None and outcome.label_counts == {"A": 1, "B": 2}
+    assert len(saved_features) == 2
+    assert all(path.read_bytes() == data for path, data in saved_features.items())
+
+
+def test_zero_positive_case_keeps_undefined_rows_for_both_settings(tmp_path):
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    outcome = run_case(ScriptedRunner(case, positive=False), case, "run")
+    assert outcome.exclusion == "no failing test"
+    assert outcome.label_counts == {"A": 0, "B": 0}
+    write_report(tmp_path, "run", REVISION, IMAGE_ID, [outcome], dirty=False,
+                 k=3, budget_s=0.01, bootstrap_seed=953)
+    with (tmp_path / "results.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 6
+    assert {row["setting"] for row in rows} == {"A", "B"}
+    assert all(row["positives"] == "0" and not row["apfd"] for row in rows)
+    report = json.loads((tmp_path / "report.json").read_text())
+    assert report["zero_positive_cases"] == {"A": 1, "B": 1}
+    assert report["summaries"]["A"]["random"]["apfd"] is None
+    assert report["paired_apfd"] == {"A": [], "B": []}
+
+
+@pytest.mark.sandbox
+def test_live_toy_pipeline_reproduces_one_regression(tmp_path):
+    runner = SandboxRunner()
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, runner.image_id(), LOCK_HASH)
+    outcome = run_case(runner, case, "docker-test")
+    assert outcome.exclusion is None, outcome.details
+    assert outcome.label_counts == {"A": 1, "B": 2}
+    assert outcome.metrics["A"]["coverage-based"].recall_at_k == 1

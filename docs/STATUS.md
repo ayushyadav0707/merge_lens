@@ -1,0 +1,200 @@
+# Prototype status
+
+## Step 2. Sandbox runner and seed fixture
+
+The runner builds a Docker CLI argument list from four allowed command forms, creates
+an offline container, applies 2 CPU and 4 GiB limits, mounts the fixture read-only
+and copies regular output files from scratch. The runner disables nested bind
+mounts, rejects special files in the checkout and uses an empty Docker client
+configuration. Docker startup failures surface separately from project exit codes.
+The seed fixture has two tests and a fix patch for one arithmetic regression.
+
+Run in Ubuntu with the required tools already available.
+
+    docker build -t mergelens-base:py311 mergelens/runner
+    uv run --offline --locked pytest
+    uv run --offline --locked pytest -m sandbox
+
+See BLOCKERS.md for the live Docker and git restrictions in the implementation session.
+
+## Step 3. Reverse-patch reproduction
+
+The reproducer checks and applies the reverse patch in a disposable copy of the
+toy fixed tree. A failed patch leaves no buggy checkout and can be recorded as
+patch did not apply through the existing CaseRecord writer.
+
+## Step 4. Analysis, collection and records
+
+Analysis extracts fixed-side changed lines and enclosing AST functions, and resolves
+imports within the fixture. Collection runs pytest-cov and coverage.py in separate
+sandbox invocations. It joins coverage contexts to exact pytest node IDs and sums
+pytest phase durations. TestRecord, FeatureRow, RankingResult and RunRecord validate
+their fields and append to locked JSONL streams with unique record keys.
+
+## Step 5. Baseline classification and labels
+
+Three fixed runs classify tests. Setting A uses stable tests from byte-identical
+test modules in the buggy revision. Setting B uses all stable tests. For labelling,
+a separate evaluation checkout overlays the fixed test modules on reversed source.
+Failure in any pytest phase on the reversed source is a positive label.
+
+## Step 6. Baselines and leakage check
+
+Random generates 1,000 seeded permutations per case and setting. Changed-file
+uses path and transitive import matches and breaks ties by test ID. Coverage-based
+counts covered changed lines and follows the TDD's duration-then-ID tie-break.
+The guard checks each setting's complete, saved rankings, features and random
+samples against the requested run and case before the changed-observation
+callback can run.
+
+## Step 7. Evaluation
+
+APFD uses the one-based position of the first positive and the TDD half-test
+correction. Confidence intervals are 95% percentile intervals from 10,000
+case-level resamples. Paired Wilcoxon uses midranks and drops zero differences.
+APFD and the 1,000-order random APFD mean stay exact through the comparison.
+Reports serialize APFD as a decimal number.
+
+The following toy definitions are provisional.
+
+- **PROVISIONAL Recall@K** divides the positives in the first K tests by all positives.
+- **PROVISIONAL recall at time budget** divides the positives whose tests finish
+  by the budget in rank order by all positives.
+- **PROVISIONAL time to first failure** sums durations through the first positive.
+- **PROVISIONAL missed-failure rate** is one minus Recall@K at the stated K.
+
+A setting with zero positives has undefined metrics. Its result rows retain a
+positive count of zero and blank metric values. It contributes to the report's
+zero-positive count. Metric and comparison denominators use defined values.
+A zero-positive Setting B keeps the existing case exclusion of no failing test.
+
+## Step 8. Toy benchmark
+
+Run bash scripts/run_toy_benchmark.sh after building the local image. Seed 773
+selects 12 distinct regressions across four Python modules and 12 failing-test
+positions. The runner records fixed observations, produces rankings before
+changed labels, and evaluates both settings. Every invocation gets a distinct
+run directory under tests/fixtures/.pytest_cache/toy-runs, with exact commits,
+logs, the case and run manifests, rankings, labels, results.csv and reports.
+
+### TOY DATA results
+
+The Docker benchmark is blocked in this session. The automated integration
+test uses simulated sandbox observations to exercise the pipeline and report
+writer. Its numerical assertions are test fixtures.
+
+The [TOY DATA case inventory](TOY-RESULTS.md) lists each exact buggy and fixed
+commit. All 12 reverse patches applied in disposable checkouts. The designed
+failure positions come from the generator. Measured coverage, changed outcomes,
+ranker scores and timing metrics are pending the Docker run.
+
+## Verification
+
+Run bash scripts/verify_all.sh from the workspace after setting up the local
+image and a locked uv environment. It runs the default and sandbox suites,
+then checks 20 one-line changes against targeted tests in a temporary copy.
+The checks cover both coverage tie-break keys, changed-file ties, the all-order
+random average, ranking-file hashes, the pipeline's outcome-read boundary,
+manifest locks and the sandbox's mount allowlist.
+It also checks Docker for leftover MergeLens containers and checks Git status.
+A clean workspace supplies the mutation copy from Git HEAD.
+
+Ubuntu and Git Bash startup were blocked in this session. The verifier body ran
+with bundled Windows Python 3.12 and cached pytest. Its
+[captured output](verify-all-output.txt) includes the outcomes and the final
+verification line. The accepted manifest suite encountered a Linux-native
+Hypothesis dependency on that runtime. Two new tests for POSIX manifest and
+record locks skipped. All four sandbox tests encountered unavailable Docker.
+
+No new commits could be written because staging was denied at .git/index.lock.
+The red and green test runs took place in the working copy. See
+[BLOCKERS.md](BLOCKERS.md) for the CLI, network and Git details.
+
+## Known weaknesses and open questions
+
+- The latest user-reported WSL run passed isolation, timeout, out-of-memory
+  behavior and the one-case pipeline. The expanded isolation test in this
+  follow-up still needs WSL. The tool records the local image ID. The base tag
+  and apt packages can change between builds.
+- The special-file preflight assumes the host checkout stays stable between
+  inspection and mount. The Docker client uses the default local Unix socket
+  or an explicitly set local Unix DOCKER_HOST.
+- Static import links miss dynamic loading. Binary and rename-only patches are
+  outside the toy parser. Test provenance uses whole-file equality, and the
+  evaluation overlay copies test modules. Shared fixtures, changed helpers and
+  co-located source and tests need explicit handling before real cases.
+- Docker resource flags limit container CPU, memory and time. Host scratch
+  size, copied artifacts and captured output have no application-level byte cap.
+- Fixed durations come from one coverage run. Time-based measurements and
+  duration tie-breaks can shift when the same case is run again.
+- The provisional metrics, cut-offs, seed derivation and statistics choices
+  are recorded in [decision-log.md](decision-log.md). The locked NumPy and SciPy
+  addition and comparison against SciPy remain pending.
+- Real case IDs, environment pins, dataset provenance and the gate decision
+  criteria require the inputs in [next-steps-real-cases.md](next-steps-real-cases.md).
+
+## Observed verification result
+
+The fallback run reported 50 passing tests, two POSIX skips and one collection
+error in the default suite. The sandbox suite encountered the same collection
+error and four Docker startup failures. Nine of ten mutations were caught.
+The duplicate-case-ID test could not collect under Windows. The container
+listing and Git cleanliness checks also failed. The final result was
+NOT VERIFIED.
+
+## WSL review and follow-up
+
+The WSL review reported 163 passing default tests, 10 caught mutations and a
+clean container listing. The four live tests initially failed at Docker start.
+The reported worktree changes also failed the cleanliness check.
+
+The follow-up disables compression for the one-file local log driver and reads
+the Docker state after start. The live isolation fixture now sets synthetic host
+environment and proxy values, checks the standard Docker socket paths and
+requires EROFS on a writable canary file in the mounted checkout. The remaining
+review fixes cover exact paired APFD, ranking receipt provenance, tests for the
+changed-file tie-break and all-order random mean, and visible zero-positive rows.
+[Docker logging options](https://docs.docker.com/engine/logging/drivers/local/) ·
+[Docker proxy configuration](https://docs.docker.com/engine/cli/proxy/) ·
+[Docker recursive binds](https://docs.docker.com/engine/storage/bind-mounts/#recursive-mounts)
+
+The focused follow-up suite passed 44 tests. The Windows fallback verifier
+reported 63 passing tests and two POSIX skips. Eleven of twelve mutations were
+caught, including both new checks. The accepted manifest suite and duplicate-ID
+mutation could not load the Linux-native Hypothesis extension. WSL startup
+still returns access denied, so the live Docker checks and container listing are
+pending for that fallback. Its final result was NOT VERIFIED. [Captured follow-up output](verify-review-output.txt)
+
+## Latest WSL verification and test updates
+
+The user reported 176 default tests, all four live Docker tests and all 12
+then-current mutation checks passing in WSL. The container listing was empty.
+The Git cleanliness check was the sole failure.
+
+The receipt guard now uses the same canonical path as ranking persistence.
+The strengthened tests distinguish both coverage sort keys, check a byte
+change that preserves the meaning of a ranking file, and exercise contention
+against independently acquired shared and exclusive manifest locks. A separate
+test requires two independent readers to share the lock. The pipeline test plants stale data at its actual output paths and checks the
+serialized fixed-state feature rows before changed outcomes are collected.
+The sandbox tests check exactly two caller-specified mounts and inspect the
+live mount table for nested mounts and mounted socket files.
+
+The follow-up Windows run passed 66 tests and skipped five platform-specific
+tests. Seven targeted mutations were caught, including the extra mount, file
+hash, early outcome read and both coverage tie-break keys. WSL startup remains
+blocked here. The real symlink regression, manifest lock contention and updated
+live Docker checks still need WSL.
+
+Approved Step 1 validation now requires a successful reverse patch for accepted
+records and rejects repeated JSON keys and duplicate saved case IDs with line
+numbers. Appending to a manifest with any of these errors preserves its
+existing bytes. The append round-trip uses an excluded case to exercise a
+failed reverse patch. The compatibility review found no saved case manifests
+in this checkout. Manifests stored elsewhere may require correction if they
+contain records the new rules reject.
+
+Five regressions reproduced the validation gaps. After the update, the Windows
+serial test harness passed all 115 deterministic manifest tests and caught
+both duplicate-ID mutations. The harness used a process-local lock test double
+and omitted the Hypothesis property test. Those checks still need WSL.

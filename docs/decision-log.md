@@ -1,3 +1,4 @@
+
 # Decision log
 
 Date: 27 Nov 2026
@@ -5,3 +6,87 @@ Decision: accept manifest step 1
 Evidence: 111 tests pass; red run before code; sabotaging the duplicate-id check failed 1 test; sabotaging the bool check failed 6 tests
 Alternatives considered: accept on agent summary alone
 What would change this decision: a later step finds a schema hole
+
+## Toy prototype decisions
+
+### Runtime and environment
+
+- Date — 27 November 2026
+- Decision — Use the local Python 3.11 Docker image and record its exact image ID and the SHA-256 of the Python dependency pins. Apply the fixed 4 GiB limit throughout. Record OOM as suite unstable with the precise runner status in the log.
+- Evidence — TDD §§7–8 specify isolation and the existing manifest has no OOM exclusion reason. The user requested a fixed limit and a local python:3.11-slim build.
+- Alternatives considered — Increase the memory limit for a retry or add a manifest reason. Record the mutable Docker tag alone.
+- What would change this decision — An approved revision to the resource limit or manifest. A pinned base digest and OS package snapshot would make image rebuilds more reproducible.
+
+### Fixed-side features and record formats
+
+- Date — 27 November 2026
+- Decision — Map changed lines in fixed-file coordinates. Anchor deletion-only hunks to a surviving hunk line when possible. Use local static imports and report unsupported binary or rename-only patches. Use strictly validated JSONL, with unique compound keys and nullable pre-rank labels. Record a null plan hash for the unfrozen toy run.
+- Evidence — Coverage is collected on the fixed revision. The toy changes use textual diffs, and the user limited runtime to the standard library apart from optional statistics packages.
+- Alternatives considered — Infer lines from the buggy tree, add a Parquet dependency, or assign a plan hash before a plan exists.
+- What would change this decision — A real-case patch format that requires wider Git support, an approved schema, or an authorized frozen plan.
+
+### Test identity and baselines
+
+- Date — 27 November 2026
+- Decision — Use exact pytest node IDs, including parameter suffixes. Classify three passes as stable, mixed outcomes or presence as flaky, and consistent non-passing observations as baseline-failing. Sum setup, call, and teardown duration during the fixed coverage run. Use byte-identical test modules as conservative Setting A provenance and overlay fixed test modules when evaluating Setting B.
+- Evidence — The TDD excludes unstable tests and includes all stable fixed tests in Setting B. A full reverse patch can remove a newly added test module.
+- Alternatives considered — Treat unchanged test names as sufficient, use suite-wide times, or omit newly added tests after reversal.
+- What would change this decision — Evidence of shared helpers, fixture changes, co-located code and tests, or a specified finer-grained provenance or timing policy.
+
+### Baselines and leakage
+
+- Date — 27 November 2026
+- Decision — Give changed-file one point for a test-module name match and one for a transitive static import match. Derive random seeds by case and setting, and save all 1,000 permutations before changed execution. Hash saved features and rankings and verify them before collecting outcomes.
+- Evidence — TDD §6.2 specifies the signals, random sample count and tie-breakers. The Workflow requires saved rankings before changed outcomes.
+- Alternatives considered — Give path and import signals different weights, store only one random order, or gate by execution order alone.
+- What would change this decision — Evidence that fixed-state import resolution misses a documented signal or an approved comparison design calls for different scores.
+
+### Toy evaluation
+
+- Date — 27 November 2026
+- Decision — Use K = 3 and a 0.01 second budget for this toy run. Apply the four user-supplied provisional definitions. Report undefined metrics for a setting with zero positives and exclude a case with zero Setting B positives under no failing test. Use a two-sided 95% percentile interval from 10,000 case resamples. Use two-sided paired Wilcoxon with midranks, omit zero differences, and report p = 1 when all paired differences are zero. Use the exact conditional sign distribution through 50 nonzero pairs and a continuity-corrected normal approximation above that.
+- Evidence — The TDD defines single-fault APFD, bootstrap sample count and the paired comparison. No authorized brief definitions or cutoff values were available. uv and the package network were blocked.
+- Alternatives considered — Treat no positives as zero recall, bootstrap individual tests, or defer the statistics entirely for SciPy.
+- What would change this decision — Approved real-case metric definitions and cutoffs or successful validation against the locked statistics environment.
+
+### Verification in this session
+
+- Date — 27 November 2026
+- Decision — Run portable host tests with bundled Python 3.12 and cached pytest. Exercise benchmark orchestration with scripted observations and generate actual toy Git commit pairs with Git. Preserve the live Docker checks as a separate marked suite.
+- Evidence — WSL startup, Docker CLI, package resolution and Git staging are blocked as described in BLOCKERS.md.
+- Alternatives considered — Treat simulated observations as a measured benchmark or attempt to loosen the environment restrictions.
+- What would change this decision — A workspace with runnable Ubuntu, uv and Docker, the local image, and Git write access.
+
+### WSL sandbox review
+
+- Date — 27 November 2026
+- Decision — Use uncompressed one-file Docker logging and Docker container state for startup and exit classification. Isolate the Docker client configuration and allow the default local socket or an explicit Unix DOCKER_HOST. Disable nested binds and reject special files before mounting the checkout.
+- Evidence — The WSL review reproduced a Docker 29.1.3 startup failure and identified how client proxy settings and nested binds can cross the intended boundary.
+- Alternatives considered — Inherit client settings and blank individual proxy variables. Depend on kernel-specific recursive read-only behavior.
+- What would change this decision — An authorized local deployment requiring additional context or mount support, with separate isolation tests.
+- Sources — [Logging options](https://docs.docker.com/engine/logging/drivers/local/) · [Proxy configuration](https://docs.docker.com/engine/cli/proxy/) · [Recursive binds](https://docs.docker.com/engine/storage/bind-mounts/#recursive-mounts)
+
+### Review corrections to evaluation and sequencing
+
+- Date — 27 November 2026
+- Decision — Retain rational APFD values through the random mean and paired Wilcoxon. Keep zero-positive rows visible even when the case has the no failing test exclusion. Check both saved ranking sets, their location, run and case identities, and their full orderings before revealing outcomes.
+- Evidence — The review found mathematically equal APFD differences assigned different Wilcoxon ranks, missing score rows for a zero-positive case, and incomplete ranking receipts accepted by the guard.
+- Alternatives considered — Round float differences to a chosen precision. Report zero-positive cases only in the manifest. Check a single completion marker before revealing outcomes.
+- What would change this decision — An approved scoring design with continuous inputs or an artifact schema that provides equivalent provenance checks.
+- Source — [SciPy Wilcoxon documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html)
+
+### Receipt paths, coverage ties and metric definition
+
+- Date — 27 November 2026
+- Decision — Resolve the supplied receipt directory in both save and reveal. Follow the requested TDD duration-then-ID rule for coverage ranks. Keep Recall@K provisional.
+- Evidence — Lexically different paths can resolve to the same ranking directory. The TDD gives a coverage-specific tie-break, while the PRD gives a general ID-only rule. The project brief is needed to confirm its final Recall@K definition.
+- Alternatives considered — Require the caller to canonicalize paths, apply the PRD's general tie-break to coverage, or freeze the provisional metric definition.
+- What would change this decision — An approved change to the coverage contract or a supplied brief and authorization to adopt its metric definition.
+
+### Approved Step 1 manifest validation
+
+- Date — 27 November 2026
+- Decision — Require true reverse-patch success for accepted cases. Reject repeated JSON keys and case IDs while scanning the manifest, with line-numbered errors for reads and appends.
+- Evidence — The review found three malformed record types accepted by the previous reader. The user approved rejecting each type after finding no saved case manifests in this checkout. The append fixture now records the failed patch as an exclusion.
+- Alternatives considered — Permit contradictory historical records or silently recover duplicates.
+- What would change this decision — Evidence of an external manifest that needs a separately approved repair procedure.

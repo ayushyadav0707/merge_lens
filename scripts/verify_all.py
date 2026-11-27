@@ -1,0 +1,201 @@
+"""Run suites, isolated one-line mutations, and post-run cleanup checks."""
+
+import io
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+from dataclasses import dataclass
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from mergelens.runner import SandboxError, SandboxRunner
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNNER = "mergelens/runner/__init__.py"
+RUNNER_TEST = "tests/test_runner.py::test_docker_create_limits_and_copies_outputs"
+GIT = ["git", "--no-optional-locks", "--git-dir=.git", "--work-tree=."]
+
+
+@dataclass(frozen=True)
+class Mutation:
+    name: str
+    file: str
+    original: str
+    replacement: str
+    test: str
+
+
+MUTATIONS = (
+    Mutation("network flag", RUNNER, '"--network", "none"', '"--network", "bridge"', RUNNER_TEST),
+    Mutation("memory limit", RUNNER, '"--memory", "4g"', '"--memory", "8g"', RUNNER_TEST),
+    Mutation("CPU limit", RUNNER, '"--cpus", "2"', '"--cpus", "3"', RUNNER_TEST),
+    Mutation("non-root user", RUNNER, '"--user", "10001:10001"', '"--user", "0:0"', RUNNER_TEST),
+    Mutation("read-only mount", RUNNER, 'dst=/repo,readonly,bind-recursive=disabled"', 'dst=/repo,bind-recursive=disabled"', RUNNER_TEST),
+    Mutation("extra mount", RUNNER,
+             '"--workdir", "/repo",', '"--tmpfs", "/probe", "--workdir", "/repo",', RUNNER_TEST),
+    Mutation("allowlist check", RUNNER, "or command[0] not in _ALLOWLIST", "or False",
+             "tests/test_runner.py::test_refuses_disallowed_command_before_docker[command1]"),
+    Mutation("duplicate case_id check", "mergelens/bench/manifest.py",
+             "if existing.case_id == case.case_id:", "if False:",
+             "tests/test_manifest.py::test_append_keeps_existing_bytes_and_rejects_duplicate_id"),
+    Mutation("duplicate saved case_id", "mergelens/bench/manifest.py",
+             "if record.case_id in seen_case_ids:", "if False:",
+             "tests/test_manifest.py::test_duplicate_existing_case_id_reports_its_line_and_rejects_append"),
+    Mutation("manifest read lock", "mergelens/bench/manifest.py",
+             "flock(manifest.fileno(), LOCK_SH)", "pass",
+             "tests/test_manifest_locking.py::test_manifest_respects_an_independently_held_file_lock[read]"),
+    Mutation("manifest shared reader", "mergelens/bench/manifest.py",
+             "flock(manifest.fileno(), LOCK_SH)", "flock(manifest.fileno(), LOCK_EX)",
+             "tests/test_manifest_locking.py::test_manifest_read_can_share_an_independently_held_lock"),
+    Mutation("manifest append lock", "mergelens/bench/manifest.py",
+             "flock(manifest.fileno(), LOCK_EX)", "pass",
+             "tests/test_manifest_locking.py::test_manifest_respects_an_independently_held_file_lock[append]"),
+    Mutation("leakage guard", "mergelens/rankers/__init__.py",
+             "if not ready:", "if False:", "tests/test_rankers.py::test_leakage_guard_blocks_changed_outcomes_when_ranking_file_missing"),
+    Mutation("ranking file hash", "mergelens/rankers/__init__.py",
+             " or _digest(path) != digest", "",
+             "tests/test_rankers.py::test_leakage_guard_detects_modified_saved_file"),
+    Mutation("pre-ranking outcome read", "mergelens/bench/toy.py",
+             '        receipt = save_rankings(', '        (directory / "labels.json").read_bytes()\n        receipt = save_rankings(',
+             "tests/test_toy_benchmark.py::test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths"),
+    Mutation("APFD formula", "mergelens/evalkit/__init__.py",
+             "return 1 - Fraction(first, n) + Fraction(1, 2 * n)", "return 1 - Fraction(first, n)",
+             "tests/test_evalkit.py::test_apfd_uses_first_positive_position_and_half_test_correction"),
+    Mutation("tie-break rule", "mergelens/rankers/__init__.py",
+             "(-entry[1], times[entry[0]], entry[0])", "(-entry[1], times[entry[0]])",
+             "tests/test_rankers.py::test_coverage_ties_break_by_duration_then_identifier"),
+    Mutation("coverage duration tie-break", "mergelens/rankers/__init__.py",
+             "(-entry[1], times[entry[0]], entry[0])", "(-entry[1], entry[0])",
+             "tests/test_rankers.py::test_coverage_ties_break_by_duration_then_identifier"),
+    Mutation("changed-file tie-break", "mergelens/rankers/__init__.py",
+             "(-entry[1], entry[0])", "(-entry[1],)",
+             "tests/test_rankers.py::test_changed_file_ties_break_by_identifier"),
+    Mutation("random average", "mergelens/bench/toy.py",
+             "receipt.random_orders[setting] if", "receipt.random_orders[setting][:1] if",
+             "tests/test_toy_benchmark.py::test_toy_pipeline_persists_rankings_before_changed_run_and_reports"),
+)
+
+
+def _run(argv, *, cwd=ROOT, env=None) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(argv, cwd=cwd, env=env, capture_output=True, check=False)
+    except OSError as error:
+        return subprocess.CompletedProcess(argv, 127, b"", str(error).encode())
+
+
+def _output(result: subprocess.CompletedProcess) -> str:
+    return (result.stdout + result.stderr).decode("utf-8", errors="replace").replace("\r\n", "\n").strip()
+
+
+def _pytest(worktree: Path, cache: Path, *options: str) -> subprocess.CompletedProcess:
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["HYPOTHESIS_STORAGE_DIRECTORY"] = str(cache.parent / "hypothesis")
+    argv = [
+        sys.executable, "-B", "-m", "pytest", "-q", "--color=no", "-p", "no:cacheprovider",
+        "--basetemp", str(cache), *options,
+    ]
+    return _run(argv, cwd=worktree, env=env)
+
+
+def _snapshot(destination: Path, dirty: bool) -> None:
+    if dirty:
+        # Assess current edits without overwriting them. The clean-tree check still fails.
+        destination.mkdir()
+        for name in ("mergelens", "tests"):
+            shutil.copytree(
+                ROOT / name, destination / name,
+                ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".hypothesis"),
+            )
+        for name in ("pyproject.toml", "pytest.ini"):
+            shutil.copyfile(ROOT / name, destination / name)
+        return
+    archive = _run([*GIT, "archive", "--format=tar", "HEAD"])
+    if archive.returncode:
+        raise RuntimeError(_output(archive))
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as snapshot:
+        snapshot.extractall(destination, filter="data")
+
+
+def _mutate(worktree: Path, cache: Path, mutation: Mutation) -> tuple[bool, str]:
+    path = worktree / mutation.file
+    original = path.read_bytes()
+    before, after = mutation.original.encode(), mutation.replacement.encode()
+    if original.count(before) != 1:
+        return False, "expected a single mutation site"
+    try:
+        path.write_bytes(original.replace(before, after, 1))
+        result = _pytest(worktree, cache, "--tb=line", "-x", mutation.test)
+    finally:
+        path.write_bytes(original)
+    output = _output(result)
+    expected = f"FAILED {mutation.test}"
+    if result.returncode == 1 and any(line.startswith(expected) for line in output.splitlines()):
+        return True, "target test failed"
+    excerpt = next(
+        (line for line in output.splitlines() if "Error:" in line or line.startswith("ERROR:")),
+        output.splitlines()[-1] if output else "no test output",
+    )
+    return False, f"target did not detect mutation (pytest exit {result.returncode}, {excerpt})"
+
+
+def main() -> int:
+    failures = []
+
+    def check(label: str, passed: bool, detail: str = "") -> None:
+        print(f"{'PASS' if passed else 'FAIL'} {label}" + (f" — {detail}" if detail else ""), flush=True)
+        if not passed:
+            failures.append(label)
+
+    start = _run([*GIT, "status", "--porcelain"])
+    dirty = bool(start.returncode or start.stdout)
+    if dirty:
+        print("Mutation checks use a temporary copy of the current workspace because git is dirty.", flush=True)
+    cache = ROOT / ".pytest_cache"
+    cache.mkdir(exist_ok=True)
+    try:
+        with TemporaryDirectory(dir=cache, prefix="verification-") as directory:
+            scratch = Path(directory)
+            for name, options in (("default test suite", ()), ("sandbox test suite", ("-m", "sandbox"))):
+                suite = _pytest(ROOT, scratch / name.replace(" ", "-"), "--tb=short", "--continue-on-collection-errors", *options)
+                output = _output(suite)
+                if output:
+                    print(output, flush=True)
+                check(name, suite.returncode == 0, f"pytest exit {suite.returncode}")
+
+            tree = scratch / "snapshot"
+            try:
+                _snapshot(tree, dirty)
+            except (OSError, RuntimeError, tarfile.TarError) as error:
+                for mutation in MUTATIONS:
+                    check(mutation.name, False, f"temporary snapshot unavailable: {error}")
+            else:
+                for index, mutation in enumerate(MUTATIONS):
+                    try:
+                        passed, detail = _mutate(tree, scratch / f"m{index}", mutation)
+                    except OSError as error:
+                        passed, detail = False, str(error)
+                    check(mutation.name, passed, detail)
+    except OSError as error:
+        check("temporary copy cleanup", False, str(error))
+
+    try:
+        leftovers = SandboxRunner().list_containers()
+    except SandboxError as error:
+        check("no leftover MergeLens containers", False, str(error))
+    else:
+        check("no leftover MergeLens containers", not leftovers, ", ".join(leftovers))
+    end = _run([*GIT, "status", "--porcelain"])
+    check("git status clean", end.returncode == 0 and not end.stdout,
+          _output(end) if end.returncode else "workspace has changes" if end.stdout else "")
+    if failures:
+        print("NOT VERIFIED — " + ", ".join(failures), flush=True)
+        return 1
+    print("VERIFIED", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

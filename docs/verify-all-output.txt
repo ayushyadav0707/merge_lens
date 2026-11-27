@@ -1,0 +1,338 @@
+Mutation checks use a temporary copy of the current workspace because git is dirty.
+............................s...s...................                     [100%]
+
+=================================== ERRORS ====================================
+
+___________________ ERROR collecting tests/test_manifest.py ___________________
+
+ImportError while importing test module '\\wsl.localhost\Ubuntu\home\ayush_yadav\mergelens\tests\test_manifest.py'.
+
+Hint: make sure your test modules/packages have valid Python names.
+
+Traceback:
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_manifest.py:7: in <module>
+
+    from hypothesis import given, strategies as st
+
+.venv\lib\python3.12\site-packages\hypothesis\__init__.py:20: in <module>
+
+    from hypothesis._settings import HealthCheck, Phase, Verbosity, settings
+
+.venv\lib\python3.12\site-packages\hypothesis\_settings.py:35: in <module>
+
+    from hypothesis.internal.conjecture.providers import AVAILABLE_PROVIDERS
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\conjecture\providers.py:37: in <module>
+
+    from hypothesis.internal.conjecture.choice import (
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\conjecture\choice.py:23: in <module>
+
+    from hypothesis.internal.conjecture.floats import float_to_lex, lex_to_float
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\conjecture\floats.py:13: in <module>
+
+    from hypothesis.internal.floats import float_to_int, int_to_float
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\floats.py:16: in <module>
+
+    from hypothesis._native.internal.floats import (
+
+E   ModuleNotFoundError: No module named 'hypothesis._native'
+
+=========================== short test summary info ===========================
+
+ERROR tests/test_manifest.py
+
+50 passed, 2 skipped, 4 deselected, 1 error in 68.72s (0:01:08)
+FAIL default test suite � pytest exit 1
+FFFF                                                                     [100%]
+
+=================================== ERRORS ====================================
+
+___________________ ERROR collecting tests/test_manifest.py ___________________
+
+ImportError while importing test module '\\wsl.localhost\Ubuntu\home\ayush_yadav\mergelens\tests\test_manifest.py'.
+
+Hint: make sure your test modules/packages have valid Python names.
+
+Traceback:
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_manifest.py:7: in <module>
+
+    from hypothesis import given, strategies as st
+
+.venv\lib\python3.12\site-packages\hypothesis\__init__.py:20: in <module>
+
+    from hypothesis._settings import HealthCheck, Phase, Verbosity, settings
+
+.venv\lib\python3.12\site-packages\hypothesis\_settings.py:35: in <module>
+
+    from hypothesis.internal.conjecture.providers import AVAILABLE_PROVIDERS
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\conjecture\providers.py:37: in <module>
+
+    from hypothesis.internal.conjecture.choice import (
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\conjecture\choice.py:23: in <module>
+
+    from hypothesis.internal.conjecture.floats import float_to_lex, lex_to_float
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\conjecture\floats.py:13: in <module>
+
+    from hypothesis.internal.floats import float_to_int, int_to_float
+
+.venv\lib\python3.12\site-packages\hypothesis\internal\floats.py:16: in <module>
+
+    from hypothesis._native.internal.floats import (
+
+E   ModuleNotFoundError: No module named 'hypothesis._native'
+
+================================== FAILURES ===================================
+
+_________________________ test_live_sandbox_contract __________________________
+
+mergelens\runner\__init__.py:70: in _docker
+
+    return self._execute(["docker", *args], timeout=timeout)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:44: in _execute
+
+    return subprocess.run(argv, timeout=timeout, capture_output=True, text=True,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:548: in run
+
+    with Popen(*popenargs, **kwargs) as process:
+
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1026: in __init__
+
+    self._execute_child(args, executable, preexec_fn, close_fds,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1538: in _execute_child
+
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+
+
+The above exception was the direct cause of the following exception:
+
+tests\test_runner.py:109: in test_live_sandbox_contract
+
+    result = SandboxRunner().run(
+
+mergelens\runner\__init__.py:127: in run
+
+    result = self._run_container(command, repository, scratch, deadline, image)
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:140: in _run_container
+
+    result = self._docker(
+
+mergelens\runner\__init__.py:72: in _docker
+
+    raise SandboxError(f"Docker unavailable: {error}") from error
+
+E   mergelens.runner.SandboxError: Docker unavailable: [WinError 2] The system cannot find the file specified
+
+______________________________ test_live_timeout ______________________________
+
+mergelens\runner\__init__.py:70: in _docker
+
+    return self._execute(["docker", *args], timeout=timeout)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:44: in _execute
+
+    return subprocess.run(argv, timeout=timeout, capture_output=True, text=True,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:548: in run
+
+    with Popen(*popenargs, **kwargs) as process:
+
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1026: in __init__
+
+    self._execute_child(args, executable, preexec_fn, close_fds,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1538: in _execute_child
+
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+
+
+The above exception was the direct cause of the following exception:
+
+tests\test_runner.py:120: in test_live_timeout
+
+    result = SandboxRunner().run(
+
+mergelens\runner\__init__.py:127: in run
+
+    result = self._run_container(command, repository, scratch, deadline, image)
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:140: in _run_container
+
+    result = self._docker(
+
+mergelens\runner\__init__.py:72: in _docker
+
+    raise SandboxError(f"Docker unavailable: {error}") from error
+
+E   mergelens.runner.SandboxError: Docker unavailable: [WinError 2] The system cannot find the file specified
+
+___________________________ test_live_out_of_memory ___________________________
+
+mergelens\runner\__init__.py:70: in _docker
+
+    return self._execute(["docker", *args], timeout=timeout)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:44: in _execute
+
+    return subprocess.run(argv, timeout=timeout, capture_output=True, text=True,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:548: in run
+
+    with Popen(*popenargs, **kwargs) as process:
+
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1026: in __init__
+
+    self._execute_child(args, executable, preexec_fn, close_fds,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1538: in _execute_child
+
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+
+
+The above exception was the direct cause of the following exception:
+
+tests\test_runner.py:130: in test_live_out_of_memory
+
+    result = SandboxRunner().run(
+
+mergelens\runner\__init__.py:127: in run
+
+    result = self._run_container(command, repository, scratch, deadline, image)
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:140: in _run_container
+
+    result = self._docker(
+
+mergelens\runner\__init__.py:72: in _docker
+
+    raise SandboxError(f"Docker unavailable: {error}") from error
+
+E   mergelens.runner.SandboxError: Docker unavailable: [WinError 2] The system cannot find the file specified
+
+______________ test_live_toy_pipeline_reproduces_one_regression _______________
+
+mergelens\runner\__init__.py:70: in _docker
+
+    return self._execute(["docker", *args], timeout=timeout)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:44: in _execute
+
+    return subprocess.run(argv, timeout=timeout, capture_output=True, text=True,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:548: in run
+
+    with Popen(*popenargs, **kwargs) as process:
+
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1026: in __init__
+
+    self._execute_child(args, executable, preexec_fn, close_fds,
+
+C:\Users\Ayush Yadav\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py:1538: in _execute_child
+
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+
+
+The above exception was the direct cause of the following exception:
+
+tests\test_toy_benchmark.py:113: in test_live_toy_pipeline_reproduces_one_regression
+
+    case = create_case(spec, tmp_path / "case", REVISION, runner.image_id(), LOCK_HASH)
+
+                                                          ^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:75: in image_id
+
+    result = self._docker("image", "inspect", "--format", "{{.Id}}", IMAGE)
+
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mergelens\runner\__init__.py:72: in _docker
+
+    raise SandboxError(f"Docker unavailable: {error}") from error
+
+E   mergelens.runner.SandboxError: Docker unavailable: [WinError 2] The system cannot find the file specified
+
+=========================== short test summary info ===========================
+
+FAILED tests/test_runner.py::test_live_sandbox_contract - mergelens.runner.Sa...
+
+FAILED tests/test_runner.py::test_live_timeout - mergelens.runner.SandboxErro...
+
+FAILED tests/test_runner.py::test_live_out_of_memory - mergelens.runner.Sandb...
+
+FAILED tests/test_toy_benchmark.py::test_live_toy_pipeline_reproduces_one_regression
+
+ERROR tests/test_manifest.py
+
+4 failed, 52 deselected, 1 error in 27.62s
+FAIL sandbox test suite � pytest exit 1
+PASS network flag � target test failed
+PASS memory limit � target test failed
+PASS CPU limit � target test failed
+PASS non-root user � target test failed
+PASS read-only mount � target test failed
+PASS allowlist check � target test failed
+FAIL duplicate case_id check � target did not detect mutation (pytest exit 4, E   ModuleNotFoundError: No module named 'hypothesis._native')
+PASS leakage guard � target test failed
+PASS APFD formula � target test failed
+PASS tie-break rule � target test failed
+FAIL no leftover MergeLens containers � [WinError 2] The system cannot find the file specified
+FAIL git status clean � workspace has changes
+NOT VERIFIED � default test suite, sandbox test suite, duplicate case_id check, no leftover MergeLens containers, git status clean
