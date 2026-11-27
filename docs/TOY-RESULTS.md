@@ -1,8 +1,8 @@
-# TOY DATA case inventory
+# TOY DATA benchmark results
 
-Seed 773 generated 12 local toy cases from the prototype working copy at MergeLens HEAD 4f90072113536bc0104d542afaba631ba4ba4848. The working copy included uncommitted implementation changes.
+Run `6fc97be3d24f4803a2a133e6688258c3` completed in WSL on 27 November 2026 in about 100 seconds. The workspace was clean at MergeLens commit `7d0917981760f9f379cee2258eaa67015d29a6d1`. The sandbox used image `sha256:a40a822fe84d2938303c7c7c54b51a56952e281e4b09cee492ce0a70b74dac36`. The case generator, random baseline, and bootstrap used seeds 773, 417, and 953 respectively.
 
-All 12 reverse patches applied in disposable checkouts. The failing-test position is the designed position in lexicographic order among the pre-existing tests. It comes from the generator.
+All 12 generated cases were accepted, and all reverse patches applied. Each case had one positive in Setting A. Six cases had one positive in Setting B and six had two. The inventory's designed failure position is the lexicographic position among the pre-existing tests.
 
 | Case | Changed function | Designed failure position | Buggy commit | Fixed commit | Reverse patch |
 | --- | --- | ---: | --- | --- | --- |
@@ -19,13 +19,21 @@ All 12 reverse patches applied in disposable checkouts. The failing-test positio
 | toy-11 | toy2.op1 | 8 | d3e84ddefbf0bfd538ec4a9ee66eb2ddbb85e111 | a33769dea8715ddbbe8427be4ecca2781d4ad84b | Applied |
 | toy-12 | toy0.op2 | 3 | bafc490abd9f743d01eb1ff8b3ea410c6106c82a | e3e9d05df2d240a5021deafba13b17c822bc26ae | Applied |
 
-## Evaluation status
+## Evaluation
 
-Docker execution is blocked. Coverage, measured labels, rankings and metrics for these 12 cases are pending.
+Setting A uses stable, unchanged pre-existing tests. Setting B uses all stable tests on the fixed revision. Each metric is a mean across 12 cases. APFD intervals use 10,000 bootstrap resamples. The random baseline averages 1,000 saved permutations per case and setting.
 
-| Setting | Eligible tests | Rankers | Measurements |
-| --- | --- | --- | --- |
-| A | Stable, unchanged pre-existing tests | Random, changed-file, coverage-based | Pending |
-| B | All stable fixed tests | Random, changed-file, coverage-based | Pending |
+| Setting | Ranker | APFD (95% CI) | Recall@3 | Recall at 10 ms | Time to first failure (ms) | Missed-failure rate at 3 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| A | Random | 0.50238 [0.49738, 0.50736] | 0.25258 | 0.93025 | 5.24 | 0.74742 |
+| A | Changed-file | 0.87500 [0.84028, 0.91667] | 1.00000 | 1.00000 | 1.66 | 0.00000 |
+| A | Coverage-based | 0.95833 [0.95833, 0.95833] | 1.00000 | 1.00000 | 0.69 | 0.00000 |
+| B | Random | 0.58972 [0.54086, 0.63798] | 0.23796 | 0.81925 | 5.23 | 0.76204 |
+| B | Changed-file | 0.91132 [0.87553, 0.94658] | 0.91667 | 1.00000 | 2.63 | 0.08333 |
+| B | Coverage-based | 0.95994 [0.95913, 0.96074] | 1.00000 | 1.00000 | 1.94 | 0.00000 |
 
-The benchmark command in STATUS.md writes the measured results table and report after a successful run.
+The four metrics after APFD use the provisional definitions in the prototype status. [Metric definitions](STATUS.md#step-7-evaluation)
+
+Coverage-based ranking put a failing test first in every case under both settings. The paired APFD comparison with changed-file gave a two-sided Wilcoxon p-value of 0.0078125 in Setting A and 0.0625 in Setting B, with eight and five nonzero differences respectively. These results describe the generated toy cases and their measured timings.
+
+All 72 score rows, 30 bootstrap intervals, and six paired comparisons were recomputed from the saved rankings, labels, and test durations. The raw report and CSV are in this checkout's ignored run directory under `tests/fixtures/.pytest_cache/toy-runs/6fc97be3d24f4803a2a133e6688258c3`. Running `bash scripts/run_toy_benchmark.sh` produces a new run directory.

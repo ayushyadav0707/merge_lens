@@ -79,14 +79,13 @@ logs, the case and run manifests, rankings, labels, results.csv and reports.
 
 ### TOY DATA results
 
-The Docker benchmark is blocked in this session. The automated integration
-test uses simulated sandbox observations to exercise the pipeline and report
-writer. Its numerical assertions are test fixtures.
-
-The [TOY DATA case inventory](TOY-RESULTS.md) lists each exact buggy and fixed
-commit. All 12 reverse patches applied in disposable checkouts. The designed
-failure positions come from the generator. Measured coverage, changed outcomes,
-ranker scores and timing metrics are pending the Docker run.
+The full WSL Docker benchmark completed at clean commit `7d09179`. All 12
+toy cases were accepted and scored in both settings. Coverage-based ranking
+put a failing test first in every case and achieved mean APFD of 0.95833 in
+Setting A and 0.95994 in Setting B. Recomputing the scores from saved artifacts
+matched all 72 score rows, 30 bootstrap intervals, and six paired comparisons.
+The report includes the exact buggy and fixed commits and the local run path.
+[TOY DATA results](TOY-RESULTS.md)
 
 ## Verification
 
@@ -99,22 +98,26 @@ manifest locks and the sandbox's mount allowlist.
 It also checks Docker for leftover MergeLens containers and checks Git status.
 A clean workspace supplies the mutation copy from Git HEAD.
 
-Ubuntu and Git Bash startup were blocked in this session. The verifier body ran
+The user's final WSL run at `7d09179` reported `VERIFIED` with 188 default
+tests, four live Docker tests, all 20 mutation checks, a clean worktree, and
+no leftover MergeLens containers.
+
+Ubuntu and Git Bash startup were blocked during initial implementation. The verifier body ran
 with bundled Windows Python 3.12 and cached pytest. Its
 [captured output](verify-all-output.txt) includes the outcomes and the final
 verification line. The accepted manifest suite encountered a Linux-native
 Hypothesis dependency on that runtime. Two new tests for POSIX manifest and
 record locks skipped. All four sandbox tests encountered unavailable Docker.
 
-No new commits could be written because staging was denied at .git/index.lock.
-The red and green test runs took place in the working copy. See
+The initial session could not stage changes at `.git/index.lock`. Red and green
+test runs took place in the working copy before the user committed Step 1 at
+`8193b1b` and the prototype at `7d09179`. See
 [BLOCKERS.md](BLOCKERS.md) for the CLI, network and Git details.
 
 ## Known weaknesses and open questions
 
-- The latest user-reported WSL run passed isolation, timeout, out-of-memory
-  behavior and the one-case pipeline. The expanded isolation test in this
-  follow-up still needs WSL. The tool records the local image ID. The base tag
+- The WSL verifier passed isolation, timeout, out-of-memory handling, and
+  the one-case pipeline. The tool records the local image ID. The base tag
   and apt packages can change between builds.
 - The special-file preflight assumes the host checkout stays stable between
   inspection and mount. The Docker client uses the default local Unix socket
@@ -165,10 +168,10 @@ mutation could not load the Linux-native Hypothesis extension. WSL startup
 still returns access denied, so the live Docker checks and container listing are
 pending for that fallback. Its final result was NOT VERIFIED. [Captured follow-up output](verify-review-output.txt)
 
-## Latest WSL verification and test updates
+## Earlier WSL verification and test updates
 
-The user reported 176 default tests, all four live Docker tests and all 12
-then-current mutation checks passing in WSL. The container listing was empty.
+An earlier WSL run passed 176 default tests, all four live Docker tests and all 12
+then-current mutation checks. The container listing was empty.
 The Git cleanliness check was the sole failure.
 
 The receipt guard now uses the same canonical path as ranking persistence.
@@ -182,9 +185,9 @@ live mount table for nested mounts and mounted socket files.
 
 The follow-up Windows run passed 66 tests and skipped five platform-specific
 tests. Seven targeted mutations were caught, including the extra mount, file
-hash, early outcome read and both coverage tie-break keys. WSL startup remains
-blocked here. The real symlink regression, manifest lock contention and updated
-live Docker checks still need WSL.
+hash, early outcome read and both coverage tie-break keys. The final WSL
+verifier passed the symlink regression, manifest lock tests, and updated
+live Docker checks.
 
 Approved Step 1 validation now requires a successful reverse patch for accepted
 records and rejects repeated JSON keys and duplicate saved case IDs with line
@@ -197,4 +200,5 @@ contain records the new rules reject.
 Five regressions reproduced the validation gaps. After the update, the Windows
 serial test harness passed all 115 deterministic manifest tests and caught
 both duplicate-ID mutations. The harness used a process-local lock test double
-and omitted the Hypothesis property test. Those checks still need WSL.
+and omitted the Hypothesis property test. The final WSL verifier exercised
+native locking and the Hypothesis property test.
