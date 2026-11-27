@@ -1,1 +1,71 @@
-"""Command-line interfaces for ranking and benchmarking."""
+"""Typer front end and formatting for the stored-data ranking command."""
+
+import json
+from pathlib import Path
+
+from mergelens.rank import RankError, RankReport, rank_repository
+
+_ADVISORY = "Ranking is advisory. No tests are skipped. Unselected tests are not marked safe."
+
+
+def format_rank(report: RankReport, output_format: str) -> str:
+    if output_format == "json":
+        payload = {
+            "base": report.base_commit,
+            "head": report.head_commit,
+            "ranker": report.ranker,
+            "advisory": _ADVISORY,
+            "tests": [
+                {"test_id": test_id, "score": score, "reasons": reasons}
+                for test_id, score, reasons in report.tests
+            ],
+        }
+        return json.dumps(payload, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
+    if output_format != "text":
+        raise RankError(f"Unknown output format {output_format!r}. Choose text or json.")
+
+    lines = [f"Base {report.base_commit}", f"Head {report.head_commit}", f"Ranker {report.ranker}",
+             "", _ADVISORY, ""]
+    for index, (test_id, score, reasons) in enumerate(report.tests, 1):
+        lines.append(f"{index}. {test_id} (score {score:g}) - {', '.join(reasons)}")
+    return "\n".join(lines) + "\n"
+
+
+def create_app():
+    import typer
+
+    app = typer.Typer(no_args_is_help=True)
+
+    @app.callback()
+    def cli() -> None:
+        """MergeLens test ranking tools."""
+
+    @app.command("rank")
+    def rank_command(
+        repository: Path = typer.Option(..., "--repo", help="Local Git repository or bare Git directory."),
+        base: str = typer.Option(..., "--base", help="Revision with saved coverage and test history."),
+        head: str = typer.Option(..., "--head", help="Revision to compare with the base."),
+        ranker: str = typer.Option("coverage-based", "--ranker", help="coverage-based, changed-file, or random."),
+        output_format: str = typer.Option("text", "--format", help="text or json."),
+        stored_data: Path | None = typer.Option(None, "--stored-data", help="Saved toy case directory."),
+    ) -> None:
+        """Order every stored test for a Git change."""
+        try:
+            report = rank_repository(repository, base, head, ranker_name=ranker, stored_data=stored_data)
+            output = format_rank(report, output_format)
+        except RankError as error:
+            typer.echo(str(error), err=True)
+            raise typer.Exit(code=2) from error
+        typer.echo(output, nl=False)
+
+    return app
+
+
+def main() -> None:
+    try:
+        app = create_app()
+    except ModuleNotFoundError as error:
+        if error.name != "typer":
+            raise
+        raise SystemExit("The MergeLens CLI requires the locked Typer dependency.") from None
+    app()

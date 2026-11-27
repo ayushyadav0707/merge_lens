@@ -1,0 +1,9 @@
+Base 78946a7ba6a8bf77f4fe9492ec7fbe4aa55dfd09
+Head 83465412b88f00c1b3e62cd8cc72cd5c6bacf93b
+Ranker coverage-based
+
+Ranking is advisory. No tests are skipped. Unselected tests are not marked safe.
+
+1. test_toy3.py::test_op2 (score 1) - Fixed run covered 1 changed line(s)
+2. test_toy0.py::test_op0 (score 0) - Fixed run covered 0 changed line(s)
+3. test_toy0.py::test_op1 (score 0) - Fixed run covered 0 changed line(s)
