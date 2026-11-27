@@ -28,11 +28,25 @@ class Mutation:
 
 
 MUTATIONS = (
+    Mutation("snapshot link preservation", "scripts/verify_all.py",
+             "\n                ROOT / name, destination / name, symlinks=True,\n",
+             "\n                ROOT / name, destination / name, symlinks=False,\n",
+             "tests/test_verifier.py::test_dirty_snapshot_copies_without_following_links"),
+    Mutation("snapshot source link rejection", "scripts/verify_all.py",
+             "\n            if (ROOT / name).is_symlink():\n", "\n            if False:\n",
+             "tests/test_verifier.py::test_dirty_snapshot_refuses_linked_source_root"),
+    Mutation("verifier Docker timeout", "scripts/verify_all.py",
+             "\n    except (SandboxError, subprocess.TimeoutExpired) as error:\n",
+             "\n    except SandboxError as error:\n",
+             "tests/test_verifier.py::test_docker_listing_timeout_still_prints_final_verdict"),
     Mutation("network flag", RUNNER, '"--network", "none"', '"--network", "bridge"', RUNNER_TEST),
     Mutation("memory limit", RUNNER, '"--memory", "4g"', '"--memory", "8g"', RUNNER_TEST),
     Mutation("CPU limit", RUNNER, '"--cpus", "2"', '"--cpus", "3"', RUNNER_TEST),
     Mutation("non-root user", RUNNER, '"--user", "10001:10001"', '"--user", "0:0"', RUNNER_TEST),
     Mutation("read-only mount", RUNNER, 'dst=/repo,readonly,bind-recursive=disabled"', 'dst=/repo,bind-recursive=disabled"', RUNNER_TEST),
+    Mutation("drop container capabilities", RUNNER, '"--cap-drop", "ALL",', "", RUNNER_TEST),
+    Mutation("disallow new privileges", RUNNER, '"--security-opt", "no-new-privileges",', "", RUNNER_TEST),
+    Mutation("PID limit", RUNNER, '"--pids-limit", "256",', '"--pids-limit", "512",', RUNNER_TEST),
     Mutation("extra mount", RUNNER,
              '"--workdir", "/repo",', '"--tmpfs", "/probe", "--workdir", "/repo",', RUNNER_TEST),
     Mutation("allowlist check", RUNNER, "or command[0] not in _ALLOWLIST", "or False",
@@ -40,6 +54,13 @@ MUTATIONS = (
     Mutation("duplicate case_id check", "mergelens/bench/manifest.py",
              "if existing.case_id == case.case_id:", "if False:",
              "tests/test_manifest.py::test_append_keeps_existing_bytes_and_rejects_duplicate_id"),
+    Mutation("accepted reverse patch success", "mergelens/bench/manifest.py",
+             "if not excluded and self.reverse_patch_applies is False:", "if False:",
+             "tests/test_manifest.py::test_accepted_case_requires_successful_reverse_patch"),
+    Mutation("duplicate JSON key", "mergelens/bench/manifest.py",
+             "if key in fields:", "if False:",
+             "tests/test_manifest.py::test_invalid_line_reports_its_number_and_prevents_append"
+             "[bad_line5-duplicate JSON key.*case_id]"),
     Mutation("duplicate saved case_id", "mergelens/bench/manifest.py",
              "if record.case_id in seen_case_ids:", "if False:",
              "tests/test_manifest.py::test_duplicate_existing_case_id_reports_its_line_and_rejects_append"),
@@ -63,6 +84,9 @@ MUTATIONS = (
     Mutation("APFD formula", "mergelens/evalkit/__init__.py",
              "return 1 - Fraction(first, n) + Fraction(1, 2 * n)", "return 1 - Fraction(first, n)",
              "tests/test_evalkit.py::test_apfd_uses_first_positive_position_and_half_test_correction"),
+    Mutation("bootstrap interval", "mergelens/evalkit/__init__.py",
+             "_percentile(means, 0.975)", "max(case_values)",
+             "tests/test_evalkit.py::test_bootstrap_interval_uses_percentiles_of_resampled_means"),
     Mutation("tie-break rule", "mergelens/rankers/__init__.py",
              "(-entry[1], times[entry[0]], entry[0])", "(-entry[1], times[entry[0]])",
              "tests/test_rankers.py::test_coverage_ties_break_by_duration_then_identifier"),
@@ -103,20 +127,31 @@ def _pytest(worktree: Path, cache: Path, *options: str) -> subprocess.CompletedP
 def _snapshot(destination: Path, dirty: bool) -> None:
     if dirty:
         # Assess current edits without overwriting them. The clean-tree check still fails.
+        directories = ("mergelens", "scripts", "tests")
+        config_files = ("pyproject.toml", "pytest.ini")
+        for name in (*directories, *config_files):
+            if (ROOT / name).is_symlink():
+                raise RuntimeError(f"symbolic link at snapshot source: {name}")
+
         destination.mkdir()
-        for name in ("mergelens", "tests"):
+        for name in directories:
             shutil.copytree(
-                ROOT / name, destination / name,
+                ROOT / name, destination / name, symlinks=True,
                 ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".hypothesis"),
             )
-        for name in ("pyproject.toml", "pytest.ini"):
-            shutil.copyfile(ROOT / name, destination / name)
-        return
-    archive = _run([*GIT, "archive", "--format=tar", "HEAD"])
-    if archive.returncode:
-        raise RuntimeError(_output(archive))
-    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as snapshot:
-        snapshot.extractall(destination, filter="data")
+        for name in config_files:
+            shutil.copyfile(ROOT / name, destination / name, follow_symlinks=False)
+    else:
+        archive = _run([*GIT, "archive", "--format=tar", "HEAD"])
+        if archive.returncode:
+            raise RuntimeError(_output(archive))
+        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as snapshot:
+            snapshot.extractall(destination, filter="data")
+
+    for path in destination.rglob("*"):
+        if path.is_symlink():
+            relative = path.relative_to(destination)
+            raise RuntimeError(f"symbolic link in verification snapshot: {relative}")
 
 
 def _mutate(worktree: Path, cache: Path, mutation: Mutation) -> tuple[bool, str]:
@@ -183,7 +218,7 @@ def main() -> int:
 
     try:
         leftovers = SandboxRunner().list_containers()
-    except SandboxError as error:
+    except (SandboxError, subprocess.TimeoutExpired) as error:
         check("no leftover MergeLens containers", False, str(error))
     else:
         check("no leftover MergeLens containers", not leftovers, ", ".join(leftovers))

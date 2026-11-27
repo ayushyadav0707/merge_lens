@@ -41,7 +41,7 @@ def test_no_positives_is_undefined_and_order_must_be_complete():
         "apfd", "recall_at_k", "recall_at_budget", "time_to_first_s", "missed_failure_rate"
     ))
     with pytest.raises(ValueError, match="permutation"):
-        score_order(["a", "a"], {"a": True, "b": True}, {"a": 1, "b": 1}, k=1, budget_s=1)
+        score_order(["a", "b", "a"], {"a": True, "b": True}, {"a": 1, "b": 1}, k=1, budget_s=1)
     with pytest.raises(ValueError, match="duration"):
         score_order(["a"], {"a": True}, {"a": float("nan")}, k=1, budget_s=1)
 
@@ -65,6 +65,11 @@ def test_bootstrap_means_resample_cases_with_fixed_seed():
     two = bootstrap_mean([1, 3], seed=42)
     assert (two.mean, two.low, two.high) == (2, 1, 3)
     assert two == bootstrap_mean([1, 3], seed=42)
+
+
+def test_bootstrap_interval_uses_percentiles_of_resampled_means():
+    interval = bootstrap_mean([0, 0, 0, 8], seed=42)
+    assert (interval.mean, interval.low, interval.high) == (2, 0, 6)
 
 
 def test_paired_wilcoxon_preserves_mathematically_equal_apfd_differences():

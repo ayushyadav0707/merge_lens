@@ -18,9 +18,11 @@ def test_flags_and_count_reject_integer_bool_coercion():
 
 
 def test_results_require_unique_ids_and_parallel_columns():
-    with pytest.raises(ValueError):
+    record = RankingResult("run", "case", "coverage", ["test"], [1], [["a"]])
+    assert record.ordered_test_ids == ("test",)
+    with pytest.raises(ValueError, match="contains duplicates"):
         RankingResult("run", "case", "coverage", ["test", "test"], [1, 0], [["a"], ["b"]])
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="same length"):
         RankingResult("run", "case", "coverage", ["test"], [1, 0], [["a"]])
 
 

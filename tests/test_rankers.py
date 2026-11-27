@@ -147,5 +147,10 @@ def test_ranking_inputs_are_independent_of_changed_outcomes(tmp_path, monkeypatc
     monkeypatch.setattr(io, "open", deny_changed_reads(io.open))
     monkeypatch.setattr(builtins, "open", deny_changed_reads(builtins.open))
     second = save_rankings(tmp_path / "two", "run", case, change, {"A": (), "B": (test,)}, seed=7)
+    expected = (test.record.test_id,)
+    assert [ranking.ordered_test_ids for ranking in second.rankings["B"]] == [expected] * 3
+    assert second.random_orders["B"] == (expected,) * 1_000
+    assert len(second.files) == 6
+    assert all(path.is_file() for path, _ in second.files)
     assert first.rankings == second.rankings
     assert first.random_orders == second.random_orders

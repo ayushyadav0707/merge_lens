@@ -70,6 +70,9 @@ def test_docker_create_limits_and_copies_outputs(docker, tmp_path, monkeypatch):
     assert argv[argv.index("--log-driver") + 1] == "local"
     assert "max-file=1" in argv and "compress=false" in argv
     assert "--read-only" in argv
+    assert argv[argv.index("--cap-drop") + 1] == "ALL"
+    assert argv[argv.index("--security-opt") + 1] == "no-new-privileges"
+    assert argv[argv.index("--pids-limit") + 1] == "256"
     assert all("secret-value" not in item and "MERGELENS_PRIVATE_TEST" not in item for item in argv)
     assert all("=" in argv[i + 1] for i, item in enumerate(argv) if item == "--env")
     assert calls[-1][0][1:3] == ["rm", "--force"]
