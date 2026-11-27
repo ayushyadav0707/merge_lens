@@ -156,8 +156,10 @@ def _import_links(trees: dict[str, ast.Module]) -> dict[str, frozenset[str]]:
 
 
 def describe_reverse_change(fixed: Path, fix_patch: str) -> Change:
-    lines = reverse_changed_lines(fix_patch)
-    trees = _python_trees(fixed)
+    return _describe_change(reverse_changed_lines(fix_patch), _python_trees(fixed))
+
+
+def _describe_change(lines: dict[str, frozenset[int]], trees: dict[str, ast.Module]) -> Change:
     symbols = {}
     for path, changed in lines.items():
         visitor = _Symbols()
