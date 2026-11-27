@@ -248,3 +248,57 @@ client configuration and environment, Unix endpoint, recursive bind
 settings, snapshot and scratch limits, safe paths and artifact transfers,
 deadline, and cleanup errors. The live toy tests check isolation, scratch
 quotas, timeout, out-of-memory handling, and the coverage/label workflow.
+
+## Phase 1. Rank from stored toy data
+
+The ranking library compares two local Git revisions using coverage coordinates
+and Python source from the base commit. It reads only the saved test records,
+coverage export, and their provenance sidecar from a toy case. It ranks every stored test,
+uses the test ID for score ties, and gives each test an explanation.
+The benchmark's coverage baseline retains the TDD's duration tie-break rule.
+
+For a generated toy run, use its case's bare Git directory as the repository.
+New runs write `rank-inputs.json` before changed tests run. It records the
+full fixed commit and SHA-256 hashes of the coverage export and test history.
+Ranking verifies the supplied base revision and both inputs against that
+record. Use the recorded full commit if Git refs have moved. The case directory
+defaults to the repository's parent and can be supplied with `--stored-data`
+when the Git checkout is stored separately.
+
+Older toy runs lack that provenance and are retained as historical benchmark
+outputs. Run `bash scripts/run_toy_benchmark.sh` with the local image to
+generate a new rankable run.
+
+The Typer adapter provides `rank --repo PATH --base REV --head REV` with
+`--ranker coverage-based|changed-file|random` and `--format text|json`.
+The `mergelens` entry point is registered in `pyproject.toml`. With Typer
+locked and installed offline, use this command from the repository root.
+
+    uv run --offline --locked mergelens rank --repo path/to/toy-case/git --base HEAD --head 'HEAD^'
+
+The smoke snapshot, unreadable-outcome test, and verifier mutations cover
+permutation, ID tie-breaking, and explanations. The Git adapter inherits the
+toy patch parser's limits for binary changes and Git-quoted paths. Native
+Hypothesis and Typer CLI tests require the WSL dependencies.
+
+Before provenance binding, the user's WSL run passed 237 default tests,
+four live Docker tests, and 56 mutation checks. All 36 toy case and ranker
+combinations gave deterministic, complete rankings in the user review.
+Git cleanliness failed, and the Typer CLI smoke test skipped. The review
+also reproduced a wrong-base acceptance after moving the saved Git HEAD.
+
+The portable provenance suite passed 52 tests with three platform or dependency
+skips and one live test deselected. All three new mutation checks were caught.
+The archived toy-01 data was preserved and rejected as unbound. WSL startup
+returned access denied before the regeneration command could run.
+
+A subsequent WSL run passed 255 default tests, all four live Docker tests,
+and all 59 mutation checks. The Typer CLI smoke test skipped, and Git
+cleanliness was the sole failing verifier check before committing. Fresh
+toy run `5ee0b403e52b45c5bc933e058a2820b0` accepted all 12 cases. Each
+recorded base and both input hashes were verified. All 36 case and ranker
+combinations ranked successfully.
+
+Regression checks cover moved refs, modified inputs, missing provenance, and
+publication before changed tests run. Typer remains unavailable in the offline
+cache. The installed CLI needs a locked Typer dependency and native verification.

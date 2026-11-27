@@ -106,3 +106,19 @@ What would change this decision: a later step finds a schema hole
 - Evidence — The previous runner exposed host scratch directly and read Docker output without a bound. A live check showed Docker's copy command could not read a tmpfs file. The runner now collects validated files while scratch is still mounted. The budgets fit the toy coverage and test artifacts.
 - Alternatives considered — Keep a writable host bind and poll its size. That would leave disk use unbounded between polls.
 - What would change this decision — A measured requirement for larger toy cases or an approved real-case resource budget.
+
+### Initial Phase 1 stored coverage and tie-breaking
+
+- Date — 27 November 2026
+- Decision — Load the saved toy case's `tests.jsonl` and coverage export directly. Require the case Git directory's fixed `HEAD` to match the requested base commit. Use base-side change coordinates and break score ties by test ID for the rank command.
+- Evidence — The completed toy run already contains the fixed coverage contexts and a duration for every test. Its case Git directory pins the fixed revision. TASK2.md specifies ID tie-breaking for the command. The benchmark retains its duration-then-ID coverage ordering.
+- Alternatives considered — Read the case manifest for provenance, use the current worktree as source, or collect new coverage during ranking.
+- What would change this decision — A stored coverage format with explicit revision provenance or an approved scope for a general-purpose rank data adapter.
+
+### Phase 1 collection-time provenance
+
+- Date — 27 November 2026
+- Decision — Publish a versioned `rank-inputs.json` with the collected fixed commit and hashes of the coverage export and test history before changed tests run. Use those recorded values to validate rank requests.
+- Evidence — Moving the saved case's Git HEAD allowed the original implementation to accept unchanged coverage for the wrong base. The older coverage and test history files contain no collection revision or digest binding.
+- Alternatives considered — Infer the base from the current Git ref, read case manifests that also describe changed outcomes, or attach provenance to older runs after collection.
+- What would change this decision — A producer-supplied provenance format with equivalent revision and content binding. The checks rely on the benchmark producer and a trusted local archive.
