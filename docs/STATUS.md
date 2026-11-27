@@ -3,10 +3,11 @@
 ## Step 2. Sandbox runner and seed fixture
 
 The runner builds a Docker CLI argument list from four allowed command forms, creates
-an offline container, applies 2 CPU and 4 GiB limits, mounts the fixture read-only
-and copies regular output files from scratch. The runner disables nested bind
-mounts, rejects special files in the checkout and uses an empty Docker client
-configuration. Docker startup failures surface separately from project exit codes.
+an offline container, applies 2 CPU and 4 GiB limits, mounts a private read-only
+copy of the fixture, and exports regular single-link results from capped
+in-memory scratch. The runner disables nested bind mounts, rejects special files
+during staging and uses an empty Docker client configuration. Docker startup
+failures surface separately from project exit codes.
 The seed fixture has two tests and a fix patch for one arithmetic regression.
 
 Run in Ubuntu with the required tools already available.
@@ -119,15 +120,15 @@ test runs took place in the working copy before the user committed Step 1 at
 - The WSL verifier passed isolation, timeout, out-of-memory handling, and
   the one-case pipeline. The tool records the local image ID. The base tag
   and apt packages can change between builds.
-- The special-file preflight assumes the host checkout stays stable between
-  inspection and mount. The Docker client uses the default local Unix socket
-  or an explicitly set local Unix DOCKER_HOST.
+- The Docker client uses the default local Unix socket or an explicitly set
+  local Unix DOCKER_HOST. Keep the source checkout stable during staging
+  for reproducible content. Docker mounts the completed private copy.
 - Static import links miss dynamic loading. Binary and rename-only patches are
   outside the toy parser. Test provenance uses whole-file equality, and the
   evaluation overlay copies test modules. Shared fixtures, changed helpers and
   co-located source and tests need explicit handling before real cases.
-- Docker resource flags limit container CPU, memory and time. Host scratch
-  size, copied artifacts and captured output have no application-level byte cap.
+- The snapshot and transfer budgets are sized for the toy benchmark. A future
+  case that exceeds them needs an explicitly reviewed budget.
 - Fixed durations come from one coverage run. Time-based measurements and
   duration tie-breaks can shift when the same case is run again.
 - The provisional metrics, cut-offs, seed derivation and statistics choices
@@ -232,11 +233,18 @@ two manifest checks run with the serial lock test double. The native WSL run
 passed 193 default tests, all four live Docker tests, and all 29 mutation
 checks. Git cleanliness was the sole failing check before committing.
 
-The defensive review identified open runner risks. Attached Docker output
-has no host-side capture cap, and scratch storage and exported artifacts
-have no byte cap. Repository inspection and mounting also use separate
-pathname operations that assume a stable checkout. Additional mutation
-coverage remains for the pull policy, swap and root filesystem flags,
-environment and endpoint isolation, mount recursion, artifact and path
-validation, deadline handling, and cleanup failures. Phase 0 remains open
-pending this work.
+### Phase 0 runner audit completion
+
+The toy runner mounts a descriptor-checked private checkout capped at
+64 MiB and 8,192 entries. Scratch is a 64 MiB, 4,096-inode tmpfs. A Docker
+client invocation can capture up to 2 MiB of combined output. Staged
+inputs and exported artifacts each have a 1 MiB aggregate limit per
+invocation. Exports reject links and are validated before host writes.
+Container operations share the case deadline. Cleanup gets a separate
+bounded attempt and reports errors.
+
+The verifier exercises the pull policy, swap and read-only root, isolated
+client configuration and environment, Unix endpoint, recursive bind
+settings, snapshot and scratch limits, safe paths and artifact transfers,
+deadline, and cleanup errors. The live toy tests check isolation, scratch
+quotas, timeout, out-of-memory handling, and the coverage/label workflow.

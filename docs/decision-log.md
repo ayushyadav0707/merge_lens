@@ -98,3 +98,11 @@ What would change this decision: a later step finds a schema hole
 - Evidence — Before implementation, the user explicitly approved requiring a successful reverse patch for accepted cases, rejecting repeated JSON keys and saved case IDs, and updating the append fixture. The commit rejects accepted `False` and invalid stored rows that previously passed. It preserves support for valid excluded cases, field order, and the shared and exclusive locks. The append fixture now records the failed patch as an exclusion.
 - Alternatives considered — Revert the approved checks and restore the earlier acceptance of malformed records.
 - What would change this decision — A demonstrated acceptance widening or an approved compatibility rule for an external manifest.
+
+### Phase 0 sandbox resource limits
+
+- Date — 27 November 2026
+- Decision — Keep the toy checkout in a private read-only snapshot. Cap the snapshot and in-container scratch at 64 MiB each, with separate entry limits. Cap each Docker client invocation at 2 MiB of combined capture and each direction of artifact transfer at 1 MiB per run.
+- Evidence — The previous runner exposed host scratch directly and read Docker output without a bound. A live check showed Docker's copy command could not read a tmpfs file. The runner now collects validated files while scratch is still mounted. The budgets fit the toy coverage and test artifacts.
+- Alternatives considered — Keep a writable host bind and poll its size. That would leave disk use unbounded between polls.
+- What would change this decision — A measured requirement for larger toy cases or an approved real-case resource budget.
