@@ -1,4 +1,6 @@
+import io
 import shutil
+import tarfile
 from pathlib import Path
 from subprocess import CompletedProcess, TimeoutExpired
 
@@ -59,6 +61,90 @@ def test_dirty_snapshot_refuses_nested_links(snapshot_source, tmp_path):
 
     with pytest.raises(RuntimeError, match="symbolic link"):
         verify_all._snapshot(tmp_path / "snapshot", dirty=True)
+
+
+def test_clean_snapshot_uses_data_filter(tmp_path, monkeypatch):
+    archive = io.BytesIO()
+    contents = b"example = True\n"
+    with tarfile.open(fileobj=archive, mode="w") as bundle:
+        member = tarfile.TarInfo("scripts/example.py")
+        member.size = len(contents)
+        bundle.addfile(member, io.BytesIO(contents))
+
+    def git_archive(argv):
+        assert argv == [*verify_all.GIT, "archive", "--format=tar", "HEAD"]
+        return CompletedProcess(argv, 0, archive.getvalue(), b"")
+
+    extract = tarfile.TarFile.extractall
+
+    def extract_with_data_filter(bundle, destination, *, filter):
+        assert filter == "data"
+        extract(bundle, destination, filter=filter)
+
+    monkeypatch.setattr(verify_all, "_run", git_archive)
+    monkeypatch.setattr(tarfile.TarFile, "extractall", extract_with_data_filter)
+    destination = tmp_path / "snapshot"
+    verify_all._snapshot(destination, dirty=False)
+    assert (destination / "scripts" / "example.py").read_bytes() == contents
+
+
+@pytest.fixture
+def mutation_target(tmp_path):
+    path = tmp_path / "example.py"
+    path.write_bytes(b"# \xc3\xa9\r\nbefore\r\n")
+    mutation = verify_all.Mutation("example", path.name, "before", "after", "test_example.py::test_target")
+    return path, mutation
+
+
+@pytest.mark.parametrize("contents", [b"missing\n", b"before\nbefore\n"], ids=["missing", "ambiguous"])
+def test_mutation_requires_single_site(tmp_path, monkeypatch, mutation_target, contents):
+    path, mutation = mutation_target
+    path.write_bytes(contents)
+    monkeypatch.setattr(verify_all, "_pytest", lambda *_: pytest.fail("pytest ran without a single mutation site"))
+
+    assert verify_all._mutate(tmp_path, tmp_path / "cache", mutation) == (False, "expected a single mutation site")
+    assert path.read_bytes() == contents
+
+
+def test_mutation_restores_file_when_pytest_raises(tmp_path, monkeypatch, mutation_target):
+    path, mutation = mutation_target
+    original = path.read_bytes()
+
+    def fail_to_run(*args):
+        assert path.read_bytes() == b"# \xc3\xa9\r\nafter\r\n"
+        raise OSError("simulated pytest launch failure")
+
+    monkeypatch.setattr(verify_all, "_pytest", fail_to_run)
+    with pytest.raises(OSError, match="simulated pytest launch failure"):
+        verify_all._mutate(tmp_path, tmp_path / "cache", mutation)
+    assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize(
+    ("exit_code", "summary", "caught"),
+    [
+        pytest.param(1, "FAILED test_example.py::test_target - assert False", True, id="target"),
+        pytest.param(1, "FAILED test_example.py::test_target[one] - assert False", True, id="parameter"),
+        pytest.param(1, "FAILED test_example.py::test_target_extra - assert False", False, id="prefix"),
+        pytest.param(1, "ERROR test_example.py::test_target - RuntimeError", False, id="setup-error"),
+        pytest.param(2, "FAILED test_example.py::test_target - assert False", False, id="unexpected-exit"),
+    ],
+)
+def test_mutation_requires_intended_test_failure(tmp_path, monkeypatch, mutation_target, exit_code, summary, caught):
+    path, mutation = mutation_target
+    original = path.read_bytes()
+    cache = tmp_path / "cache"
+
+    def run_target(worktree, cache_path, *options):
+        assert worktree == tmp_path and cache_path == cache
+        assert options == ("--tb=line", "-x", mutation.test)
+        assert path.read_bytes() == b"# \xc3\xa9\r\nafter\r\n"
+        return CompletedProcess([], exit_code, summary.encode(), b"")
+
+    monkeypatch.setattr(verify_all, "_pytest", run_target)
+    passed, _ = verify_all._mutate(tmp_path, cache, mutation)
+    assert passed is caught
+    assert path.read_bytes() == original
 
 
 def test_docker_listing_timeout_still_prints_final_verdict(tmp_path, monkeypatch, capsys):
