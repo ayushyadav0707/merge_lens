@@ -124,11 +124,11 @@ clean, and no MergeLens containers remained.
 Regression tests and mutation checks closed the four verifier verdict gaps.
 Verification fails for missing or invalid JUnit reports, nonzero exits in
 either test suite, leftover containers, and a dirty final Git status.
-[Verdict regressions](../tests/test_verifier.py#L193)
+[Verdict regressions](../tests/test_verifier.py#L279)
 
 The skip-enforcement gap is closed. The regression covers skips in either
 suite and during collection, and the verifier catches a mutation that disables
-the skip check. [Verifier tests](../tests/test_verifier.py#L90)
+the skip check. [Verifier tests](../tests/test_verifier.py#L176)
 
 Regression tests and mutation checks closed the four confirmed gaps:
 Recall@0, the bootstrap lower confidence endpoint, large-sample Wilcoxon,

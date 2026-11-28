@@ -222,6 +222,25 @@ MUTATIONS = (
              '\n    check("git status clean", end.returncode == 0 and not end.stdout,',
              '\n    check("git status clean", not end.stdout,',
              "tests/test_verifier.py::test_verifier_rejects_failed_git_status[final]"),
+    Mutation("clean snapshot archive filter", "scripts/verify_all.py",
+             '\n            snapshot.extractall(destination, filter="data")\n',
+             '\n            snapshot.extractall(destination, filter="fully_trusted")\n',
+             "tests/test_verifier.py::test_clean_snapshot_uses_data_filter"),
+    Mutation("snapshot nested link rejection", "scripts/verify_all.py",
+             "\n        if path.is_symlink():\n", "\n        if False:\n",
+             "tests/test_verifier.py::test_dirty_snapshot_refuses_nested_links"),
+    Mutation("mutation site count", "scripts/verify_all.py",
+             "\n    if original.count(before) != 1:\n", "\n    if False:\n",
+             "tests/test_verifier.py::test_mutation_requires_single_site[ambiguous]"),
+    Mutation("mutation file restoration", "scripts/verify_all.py",
+             "\n        path.write_bytes(original)\n", "\n        pass\n",
+             "tests/test_verifier.py::test_mutation_restores_file_when_pytest_raises"),
+    Mutation("mutation target failure identity", "scripts/verify_all.py",
+             '\n        or line.startswith(f"{expected} - ")\n', "\n        or line.startswith(expected)\n",
+             "tests/test_verifier.py::test_mutation_requires_intended_test_failure[prefix]"),
+    Mutation("mutation pytest exit status", "scripts/verify_all.py",
+             "\n    if result.returncode == 1 and any(\n", "\n    if any(\n",
+             "tests/test_verifier.py::test_mutation_requires_intended_test_failure[unexpected-exit]"),
 )
 
 
@@ -308,7 +327,12 @@ def _mutate(worktree: Path, cache: Path, mutation: Mutation) -> tuple[bool, str]
         path.write_bytes(original)
     output = _output(result)
     expected = f"FAILED {mutation.test}"
-    if result.returncode == 1 and any(line.startswith(expected) for line in output.splitlines()):
+    if result.returncode == 1 and any(
+        line == expected
+        or line.startswith(f"{expected} - ")
+        or ("[" not in mutation.test and line.startswith(f"{expected}["))
+        for line in output.splitlines()
+    ):
         return True, "target test failed"
     excerpt = next(
         (line for line in output.splitlines() if "Error:" in line or line.startswith("ERROR:")),
