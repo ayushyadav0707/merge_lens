@@ -177,6 +177,18 @@ MUTATIONS = (
     Mutation("random average", "mergelens/bench/toy.py",
              "receipt.random_orders[setting] if", "receipt.random_orders[setting][:1] if",
              "tests/test_toy_benchmark.py::test_toy_pipeline_persists_rankings_before_changed_run_and_reports"),
+    Mutation("Recall@0 cutoff", "mergelens/evalkit/__init__.py",
+             "sum(ordered[:k]) / positives", "sum(ordered[:max(k, 1)]) / positives",
+             "tests/test_evalkit.py::test_recall_at_zero_counts_no_tests"),
+    Mutation("bootstrap lower endpoint", "mergelens/evalkit/__init__.py",
+             "_percentile(means, 0.025)", "min(case_values)",
+             "tests/test_evalkit.py::test_bootstrap_lower_endpoint_uses_resampled_means"),
+    Mutation("large-sample Wilcoxon", "mergelens/evalkit/__init__.py",
+             "p_value = math.erfc(deviation / (sd * math.sqrt(2)))", "p_value = 1.0",
+             "tests/test_evalkit.py::test_paired_wilcoxon_uses_corrected_normal_approximation_above_fifty_pairs"),
+    Mutation("preflight TCP timeout", "scripts/preflight.py",
+             "connection.settimeout(3)", "pass",
+             "tests/test_preflight.py::test_preflight_sets_three_second_timeout_before_connect"),
 )
 
 

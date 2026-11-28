@@ -35,6 +35,8 @@ def probe(monkeypatch, tmp_path, *, healthy=True, docker_desktop=False):
         return subprocess.CompletedProcess(argv, 0, json.dumps(installations), "")
 
     class TCPProbe:
+        timeout = None
+
         def __enter__(self):
             return self
 
@@ -43,9 +45,10 @@ def probe(monkeypatch, tmp_path, *, healthy=True, docker_desktop=False):
 
         def settimeout(self, seconds):
             assert 0 < seconds <= 5
+            self.timeout = seconds
 
         def connect(self, endpoint):
-            dials.append(endpoint)
+            dials.append((endpoint, self.timeout))
             if not healthy:
                 raise TimeoutError("test timeout")
 
@@ -99,3 +102,9 @@ def test_preflight_does_not_use_wsl_filesystem_for_docker_desktop_data_root(monk
     assert lines[-1].startswith("NOT READY")
     assert "Docker data root" in lines[-1]
     assert len(dials) == 1
+
+
+def test_preflight_sets_three_second_timeout_before_connect(monkeypatch, tmp_path):
+    preflight, _, _, dials = probe(monkeypatch, tmp_path)
+    assert preflight.outbound_reachable()
+    assert dials == [(preflight.PROBE_ADDRESS, 3)]

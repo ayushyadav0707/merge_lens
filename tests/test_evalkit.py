@@ -1,4 +1,6 @@
 from fractions import Fraction
+from math import sqrt
+from statistics import NormalDist
 
 import pytest
 
@@ -88,3 +90,26 @@ def test_paired_wilcoxon_exact_distribution_zero_and_tied_differences():
     assert wilcoxon_paired([1], [1]).p_value == 1
     with pytest.raises(ValueError, match="paired"):
         wilcoxon_paired([1], [])
+
+
+def test_recall_at_zero_counts_no_tests():
+    result = score_order(["a", "b"], {"a": True, "b": False}, {"a": 1, "b": 1}, k=0, budget_s=2)
+    assert result.recall_at_k == 0
+    assert result.missed_failure_rate == 1
+    assert result.recall_at_budget == 1
+
+
+def test_bootstrap_lower_endpoint_uses_resampled_means():
+    interval = bootstrap_mean([0, 8, 8, 8], seed=42)
+    assert (interval.mean, interval.low, interval.high) == (6, 2, 8)
+
+
+def test_paired_wilcoxon_uses_corrected_normal_approximation_above_fifty_pairs():
+    result = wilcoxon_paired([1] * 40 + [-1] * 11, [0] * 51)
+
+    # Each tied absolute difference has rank 26. The smaller rank sum is
+    # 11 * 26, with a half-rank correction at the lower tail.
+    reference = NormalDist(mu=51 * 13, sigma=13 * sqrt(51))
+    assert (result.statistic, result.nonzero_pairs) == (286, 51)
+    assert result.method == "normal approximation with continuity correction"
+    assert result.p_value == pytest.approx(2 * reference.cdf(286.5))

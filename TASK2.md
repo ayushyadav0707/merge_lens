@@ -12,9 +12,10 @@ locked wheels and build backend available there before bootstrapping a fresh
 checkout. `uv lock --offline --check` passed, and both `rank` and `report` CLI
 smoke tests passed in a fresh WSL environment.
 
-The WSL verifier ended in `VERIFIED` with 271 default tests, four live Docker
-tests, 61 mutation checks, zero skips, a clean worktree, and no leftover
-MergeLens containers. [Verification details](docs/STATUS.md#offline-wheelhouse-and-latest-wsl-verification)
+The Typer lock verification at `2c78716` ended in `VERIFIED` with 271 default
+tests, four live Docker tests, 61 mutation checks, zero skips, a clean
+worktree, and no leftover MergeLens containers.
+[Verification details](docs/STATUS.md#offline-wheelhouse-and-latest-wsl-verification)
 
 ## Phase 0: audit your own earlier work
 1. Run git show 8193b1b. It changed code from the accepted manifest step. Explain in docs/decision-log.md what changed, why, and whether any behaviour I approved before changed. If a change widened what the manifest accepts, revert it and ask me.
@@ -66,25 +67,26 @@ Anything needing the v3.0 brief; anything touching a real repository, dataset or
 
 ## Phase 0 mutation inventory
 
-This inventory addresses [Phase 0 items 2 and 4](#phase-0-audit-your-own-earlier-work)
-for the toy checkout at `72428e9`. It lists every replacement registered in
+This inventory addresses [Phase 0 items 2 and 4](#phase-0-audit-your-own-earlier-work).
+The first audit used the toy checkout at `72428e9`. This update adds the four
+regressions identified by that audit. The table lists every replacement registered in
 `MUTATIONS`. The verifier applies each replacement in an isolated snapshot
 and requires its named test to fail. The gap table records controls that
 lack a dedicated registered replacement, including controls with ordinary
-unit, fixture, or live coverage. The final table records faults that
-survived focused tests. [Verifier registry](scripts/verify_all.py#L30)
+unit, fixture, or live coverage. The final table records how the four confirmed
+gaps were closed. [Verifier registry](scripts/verify_all.py#L30)
 
-The 61 entries cover verifier plumbing (3), the sandbox runner (34), the
-case manifest (7), rankers (5), toy orchestration (3), metrics (2), stored
-inputs (2), the rank command library (3), and report rendering (2).
+The 65 entries cover verifier plumbing (3), the sandbox runner (34), the
+case manifest (7), rankers (5), toy orchestration (3), metrics (5), stored
+inputs (2), the rank command library (3), report rendering (2), and preflight (1).
 
 ### Registered mutations
 
 | Verifier mutation | Code site | Required failing test |
 | --- | --- | --- |
-| [snapshot link preservation](scripts/verify_all.py#L31) | [`scripts/verify_all.py:217`](scripts/verify_all.py#L217) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
-| [snapshot source link rejection](scripts/verify_all.py#L35) | [`scripts/verify_all.py:211`](scripts/verify_all.py#L211) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
-| [verifier Docker timeout](scripts/verify_all.py#L38) | [`scripts/verify_all.py:299`](scripts/verify_all.py#L299) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
+| [snapshot link preservation](scripts/verify_all.py#L31) | [`scripts/verify_all.py:229`](scripts/verify_all.py#L229) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
+| [snapshot source link rejection](scripts/verify_all.py#L35) | [`scripts/verify_all.py:223`](scripts/verify_all.py#L223) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
+| [verifier Docker timeout](scripts/verify_all.py#L38) | [`scripts/verify_all.py:311`](scripts/verify_all.py#L311) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
 | [network flag](scripts/verify_all.py#L42) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
 | [local image pull policy](scripts/verify_all.py#L43) | [`mergelens/runner/__init__.py:330`](mergelens/runner/__init__.py#L330) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
 | [memory limit](scripts/verify_all.py#L44) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
@@ -129,8 +131,8 @@ inputs (2), the rank command library (3), and report rendering (2).
 | [leakage guard](scripts/verify_all.py#L130) | [`mergelens/rankers/__init__.py:201`](mergelens/rankers/__init__.py#L201) | [`test_leakage_guard_blocks_changed_outcomes_when_ranking_file_missing`](tests/test_rankers.py#L72) |
 | [ranking file hash](scripts/verify_all.py#L132) | [`mergelens/rankers/__init__.py:161`](mergelens/rankers/__init__.py#L161) | [`test_leakage_guard_detects_modified_saved_file`](tests/test_rankers.py#L87) |
 | [pre-ranking outcome read](scripts/verify_all.py#L135) | [`mergelens/bench/toy.py:227`](mergelens/bench/toy.py#L227) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
-| [APFD formula](scripts/verify_all.py#L138) | [`mergelens/evalkit/__init__.py:27`](mergelens/evalkit/__init__.py#L27) | [`test_apfd_uses_first_positive_position_and_half_test_correction`](tests/test_evalkit.py#L10) |
-| [bootstrap interval](scripts/verify_all.py#L141) | [`mergelens/evalkit/__init__.py:116`](mergelens/evalkit/__init__.py#L116) | [`test_bootstrap_interval_uses_percentiles_of_resampled_means`](tests/test_evalkit.py#L70) |
+| [APFD formula](scripts/verify_all.py#L138) | [`mergelens/evalkit/__init__.py:27`](mergelens/evalkit/__init__.py#L27) | [`test_apfd_uses_first_positive_position_and_half_test_correction`](tests/test_evalkit.py#L12) |
+| [bootstrap interval](scripts/verify_all.py#L141) | [`mergelens/evalkit/__init__.py:116`](mergelens/evalkit/__init__.py#L116) | [`test_bootstrap_interval_uses_percentiles_of_resampled_means`](tests/test_evalkit.py#L72) |
 | [tie-break rule](scripts/verify_all.py#L144) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
 | [coverage duration tie-break](scripts/verify_all.py#L147) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
 | [rank coverage provenance](scripts/verify_all.py#L150) | [`mergelens/features/stored.py:114`](mergelens/features/stored.py#L114) | [`test_rank_uses_collection_revision_when_saved_head_moves`](tests/test_rank_command.py#L114) |
@@ -143,6 +145,10 @@ inputs (2), the rank command library (3), and report rendering (2).
 | [toy report exact commits](scripts/verify_all.py#L171) | [`mergelens/report/toy.py:105`](mergelens/report/toy.py#L105) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
 | [changed-file tie-break](scripts/verify_all.py#L174) | [`mergelens/rankers/__init__.py:73`](mergelens/rankers/__init__.py#L73) | [`test_changed_file_ties_break_by_identifier`](tests/test_rankers.py#L50) |
 | [random average](scripts/verify_all.py#L177) | [`mergelens/bench/toy.py:244`](mergelens/bench/toy.py#L244) | [`test_toy_pipeline_persists_rankings_before_changed_run_and_reports`](tests/test_toy_benchmark.py#L96) |
+| [Recall@0 cutoff](scripts/verify_all.py#L180) | [`mergelens/evalkit/__init__.py:58`](mergelens/evalkit/__init__.py#L58) | [`test_recall_at_zero_counts_no_tests`](tests/test_evalkit.py#L95) |
+| [bootstrap lower endpoint](scripts/verify_all.py#L183) | [`mergelens/evalkit/__init__.py:115`](mergelens/evalkit/__init__.py#L115) | [`test_bootstrap_lower_endpoint_uses_resampled_means`](tests/test_evalkit.py#L102) |
+| [large-sample Wilcoxon](scripts/verify_all.py#L186) | [`mergelens/evalkit/__init__.py:164`](mergelens/evalkit/__init__.py#L164) | [`test_paired_wilcoxon_uses_corrected_normal_approximation_above_fifty_pairs`](tests/test_evalkit.py#L107) |
+| [preflight TCP timeout](scripts/verify_all.py#L189) | [`scripts/preflight.py:62`](scripts/preflight.py#L62) | [`test_preflight_sets_three_second_timeout_before_connect`](tests/test_preflight.py#L107) |
 
 ### Uncovered or partially covered checks
 
@@ -151,8 +157,8 @@ Where a focused assertion is also missing, the evidence column says so.
 
 | Area | Remaining check | Current evidence |
 | --- | --- | --- |
-| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L223) and [mutation evaluator](scripts/verify_all.py#L235) have no dedicated registered replacements. |
-| Verifier suite and cleanup gates | Fail verification when a suite or cleanup check fails, when containers remain, or when Git reports changes. A suite with skipped tests can still pass the return-code check. | The Docker listing timeout is mutated. [Verifier verdict and cleanup checks](scripts/verify_all.py#L275) lack focused cases for every failure outcome and skip policy. |
+| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L235) and [mutation evaluator](scripts/verify_all.py#L247) have no dedicated registered replacements. |
+| Verifier suite and cleanup gates | Fail verification when a suite or cleanup check fails, when containers remain, or when Git reports changes. A suite with skipped tests can still pass the return-code check. | The Docker listing timeout is mutated. [Verifier verdict and cleanup checks](scripts/verify_all.py#L287) lack focused cases for every failure outcome and skip policy. |
 | Docker invocation validation | Validate the Python module form and all command arguments, enforce the image ID and timeout bounds, and reject duplicate input and artifact names. | The allowlist mutation checks the executable only. [Command behavior tests](tests/test_runner.py#L18) cover several malformed commands. [Run argument guards](mergelens/runner/__init__.py#L280) have no dedicated mutations for the rest. |
 | Isolated Docker setup | Check Unix socket string edge cases and the exact environment delivered to the container. Verify scratch inode and mount-option limits, logging size and rotation, and read-only input staging independently. | Endpoint, host environment, config inheritance, mount recursion, and scratch byte size are mutated. [Mocked create contract](tests/test_runner.py#L53), [input staging test](tests/test_runner.py#L256), and [live scratch check](tests/fixtures/toy/sandbox_checks.py#L10) cover several neighboring controls without dedicated replacements. |
 | Checkout staging | Verify descriptor-based entry identity, rejection of a changed root, and symlink handling during the copy. | Snapshot isolation, special files, and byte and entry limits are mutated. [Checkout copy](mergelens/runner/__init__.py#L145) has no focused regression for changes during staging. |
@@ -167,22 +173,23 @@ Where a focused assertion is also missing, the evidence column says so.
 | Ranking receipt and sequencing | Verify required files and settings, run and case identity, path canonicalization, semantic agreement among rankings and permutations, and persistence before outcomes. | Guard failure, content hash, and early outcome read are mutated. [Receipt tests](tests/test_rankers.py#L72) cover missing or changed files and unrelated receipts. The [individual receipt checks](mergelens/rankers/__init__.py#L154) lack dedicated replacements. |
 | Stored inputs and CLI | Check provenance shape, duplicate keys, missing files, path links, exclusive publication, actual CLI dispatch, and error exit codes. | Base, content hashes, provenance publication, permutation, ID ties, and reasons are mutated. [Stored-input tests](tests/test_stored_rank_inputs.py#L140) and [real Typer smoke tests](tests/test_rank_command.py#L168) cover behavior without mutations for those remaining cases. |
 | Baseline scores and repeatability | Independently check feature values, fixed-data inputs, score direction, and deterministic seed behavior for the baseline rankers. | [Ranker tests](tests/test_rankers.py#L16) exercise representative scores and reproducibility. The registered tests perturb ties and the number of random orders averaged. |
-| Metric definitions and statistics | Check Recall@K boundaries, time-budget inclusion, undefined cases, bootstrap lower endpoint and interpolation, and Wilcoxon signs, ties, and the large-sample branch. | [Metric tests](tests/test_evalkit.py#L17) cover the ordinary definitions, zero positives, and small exact comparisons. Only APFD and the bootstrap upper endpoint have dedicated metric mutations. See the confirmed survivors below. |
+| Metric definitions and statistics | Check the remaining Recall@K boundaries, time-budget inclusion, undefined cases, interval interpolation, and the small-sample exact signed-rank calculation. | [Metric tests](tests/test_evalkit.py#L19) exercise these behaviors. APFD, Recall@0, both bootstrap endpoints, and the large-sample Wilcoxon calculation have dedicated mutations. |
 | Report export | Independently check Markdown head commit, JSON commit and label, completion and source identity, destination exclusivity, and recovery from a partial write. | The mutations target the Markdown label and base commit. [Report schema and repeat-export tests](tests/test_report_command.py#L66) cover much of the remaining behavior. [Partial-write cleanup](mergelens/report/toy.py#L153) has no focused test. |
-| Preflight | Verify the resource thresholds at their exact boundaries, offline interpreter handling, one bounded TCP connection, and host versus Docker Desktop disk reporting. | [Preflight tests](tests/test_preflight.py#L67) exercise healthy and failing probes and connection count. They miss omission of the timeout, as confirmed below. No preflight mutations are registered. |
+| Preflight | Verify exact resource-threshold boundaries, offline interpreter handling, the single connection count, and host versus Docker Desktop disk reporting. | [Preflight behavior tests](tests/test_preflight.py#L70) exercise healthy and failing probes, connection count, and platform-specific disk reporting. The three-second timeout has a dedicated mutation. |
 | Toy adapter | Check accepted and excluded manifest rows, actual observed counts, reverse-patch identity, and adapter use by the pipeline. | [Adapter tests](tests/test_dataset_adapter.py#L12) and the [live toy pipeline](tests/test_toy_benchmark.py#L207) exercise behavior. No adapter mutations are registered. |
 
-### Confirmed surviving changes
+### Confirmed test gaps now covered
 
-These focused checks ran in a disposable copy. The preflight suite used
-a fake socket. Each faulty change left the listed tests green.
+The four faults below survived the earlier audit's focused suites. With the
+new regressions, all 16 focused metric and preflight tests passed, and the
+verifier caught each of the four faulty replacements. The preflight test
+uses a fake socket.
 
-| Check | Fault that the tests missed | Result |
-| --- | --- | --- |
-| [Recall@0](mergelens/evalkit/__init__.py#L58) | Treated a zero cutoff as one. The test data starts at a cutoff of one. | [Metric suite](tests/test_evalkit.py) passed all 9 tests. |
-| [Bootstrap lower endpoint](mergelens/evalkit/__init__.py#L115) | Used the minimum input value as the lower confidence endpoint. The fixtures expect the same value for that endpoint. | [Metric suite](tests/test_evalkit.py) passed all 9 tests. |
-| [Large-sample Wilcoxon](mergelens/evalkit/__init__.py#L161) | Returned a constant p-value above 50 nonzero pairs. The tests exercise smaller inputs. | [Metric suite](tests/test_evalkit.py) passed all 9 tests. |
-| [Preflight TCP timeout](scripts/preflight.py#L62) | Omitted timeout configuration. The fixture checks the timeout value only if the setter is called. | [Preflight suite](tests/test_preflight.py) passed all 3 tests. |
+| Former gap | Regression check |
+| --- | --- |
+| Recall@0 | A failing test ranked first contributes zero recall at a cutoff of zero. The separate time-budget recall still counts it. [Test](tests/test_evalkit.py#L95) |
+| Bootstrap lower endpoint | An asymmetric case distribution gives a lower confidence endpoint above the minimum input value. [Test](tests/test_evalkit.py#L102) |
+| Large-sample Wilcoxon | A 51-pair tied example checks the statistic and two-sided p-value against a continuity-corrected normal distribution. [Test](tests/test_evalkit.py#L107) |
+| Preflight TCP timeout | The fake socket records the timeout at connection time and requires exactly one connection with a three-second timeout. [Test](tests/test_preflight.py#L107) |
 
-The survivors and uncovered checks remain test follow-ups. This inventory
-records the audit findings for the toy repository.
+The remaining checks listed above are follow-ups for the toy repository.
