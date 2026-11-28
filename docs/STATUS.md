@@ -90,8 +90,8 @@ The report includes the exact buggy and fixed commits and the local run path.
 
 ## Verification
 
-Run bash scripts/verify_all.sh from the workspace after setting up the local
-image and a locked uv environment. It runs the default and sandbox suites,
+Run `bash scripts/verify_all.sh` from the repository root with the local toy
+image and offline wheelhouse available. It runs the default and sandbox suites,
 then checks one-line changes against targeted tests in a temporary copy.
 The checks cover both coverage tie-break keys, changed-file ties, the all-order
 random average, ranking-file hashes, the pipeline's outcome-read boundary,
@@ -99,7 +99,26 @@ manifest locks and the sandbox's mount allowlist.
 It also checks Docker for leftover MergeLens containers and checks Git status.
 A clean workspace supplies the mutation copy from Git HEAD.
 
-The user's final WSL run at `7d09179` reported `VERIFIED` with 188 default
+### Offline wheelhouse and latest WSL verification
+
+Commit `2c78716` pins Typer 0.27.0 in `pyproject.toml` and `uv.lock`.
+The lockfile uses the repository-relative wheelhouse
+`.uv-cache/typer-wheelhouse-0.27.0/`. The wheelhouse is Git-ignored, so
+provide it with the locked wheels and build backend before bootstrapping a
+fresh checkout offline. [Lockfile](../uv.lock)
+
+    uv lock --offline --check
+    bash scripts/verify_all.sh
+
+The offline lock check passed, and a fresh WSL environment installed Typer
+0.27.0 from the wheelhouse even with an empty uv cache. Both `rank` and
+`report` CLI smoke tests passed. The full verifier at `2c78716` ended in
+`VERIFIED` with 271 default tests, four live Docker tests, all 61 mutation
+checks, zero skips, a clean worktree, and no leftover MergeLens containers.
+
+### Earlier verification
+
+An earlier WSL run at `7d09179` reported `VERIFIED` with 188 default
 tests, four live Docker tests, all 20 mutation checks, a clean worktree, and
 no leftover MergeLens containers.
 
@@ -206,9 +225,7 @@ native locking and the Hypothesis property test.
 
 ## Phase 2 preparation
 
-The pasted Phase 2 spec is saved as [TASK2.md](../TASK2.md). Typer is absent
-from both `pyproject.toml` and `uv.lock`. The CLI phases depend on the
-locked Typer setup described in the handoff.
+The Phase 2 spec and offline CLI setup are recorded in [TASK2.md](../TASK2.md).
 
 The manifest audit confirmed that `8193b1b` implements the explicitly
 approved tightening of accepted records and duplicate checks.
@@ -271,15 +288,15 @@ generate a new rankable run.
 
 The Typer adapter provides `rank --repo PATH --base REV --head REV` with
 `--ranker coverage-based|changed-file|random` and `--format text|json`.
-The `mergelens` entry point is registered in `pyproject.toml`. With Typer
-locked and installed offline, use this command from the repository root.
+The `mergelens` entry point is registered in `pyproject.toml`. Run this
+command from the repository root with the local wheelhouse in place.
+[Offline wheelhouse](#offline-wheelhouse-and-latest-wsl-verification)
 
     uv run --offline --locked mergelens rank --repo path/to/toy-case/git --base HEAD --head 'HEAD^'
 
 The smoke snapshot, unreadable-outcome test, and verifier mutations cover
 permutation, ID tie-breaking, and explanations. The Git adapter inherits the
-toy patch parser's limits for binary changes and Git-quoted paths. Native
-Hypothesis and Typer CLI tests require the WSL dependencies.
+toy patch parser's limits for binary changes and Git-quoted paths.
 
 Before provenance binding, the user's WSL run passed 237 default tests,
 four live Docker tests, and 56 mutation checks. All 36 toy case and ranker
@@ -300,12 +317,12 @@ recorded base and both input hashes were verified. All 36 case and ranker
 combinations ranked successfully.
 
 Regression checks cover moved refs, modified inputs, missing provenance, and
-publication before changed tests run. Typer remains unavailable in the offline
-cache. The installed CLI needs a locked Typer dependency and native verification.
+publication before changed tests run. The `rank` CLI smoke test passed in WSL
+with the locked Typer version. [Latest verification](#offline-wheelhouse-and-latest-wsl-verification)
 
 ## Phase 2. Export reports from a saved toy run
 
-With Typer locked and installed offline, run from the repository root.
+Run from the repository root with the local wheelhouse in place.
 
     uv run --offline --locked mergelens report --run-id RUN_ID
 
@@ -321,10 +338,10 @@ provisional metrics. Markdown labels each table TOY DATA.
 
 The Markdown snapshot and JSON schema tests passed. The export also
 preserved the source artifact hashes for a completed 12-case run. Both
-new verifier mutations were caught by the snapshot. The report CLI
-smoke test skipped because Typer was unavailable. The Phase 2 WSL verifier passed
-264 default tests, four live sandbox tests, and all 61 mutation checks. Its two
-Typer smoke tests skipped.
+new verifier mutations were caught by the snapshot. The earlier Phase 2 WSL
+verifier passed 264 default tests, four live sandbox tests, and all 61 mutation
+checks with two Typer skips. The latest run passed both CLI smoke tests.
+[Latest verification](#offline-wheelhouse-and-latest-wsl-verification)
 
 ## Phase 3. Host preflight and toy adapter
 

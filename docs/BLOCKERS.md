@@ -8,9 +8,19 @@
 | Ubuntu Python on 27 November 2026 | Both Ubuntu invocations failed at WSL startup. Bundled Windows Python 3.12 can run portable tests against the existing cached pytest modules. | POSIX manifest and lock tests still require Ubuntu. |
 | Bash wrapper | Git Bash failed during startup with NtCreateDirectoryObject and 0xC0000022. Ubuntu execution already fails with Wsl/E_ACCESSDENIED. | The verifier's Python body can run under bundled Windows Python. The Bash entry point still needs a live Ubuntu run. |
 | Verifier host runtime | Bundled Windows Python ran the portable tests. The cached Linux Hypothesis package cannot load hypothesis._native on Windows, and Windows Python lacks fcntl. | The accepted manifest suite and duplicate-ID mutation need a full Ubuntu rerun. |
-| Phase 2 prerequisites on 27 November 2026 | Typer is absent from pyproject.toml, uv.lock, the inspectable WSL uv caches, and the available Python installations. WSL returned Wsl/E_ACCESSDENIED during the native cache query. Staging the Phase 1 tests failed at .git/index.lock. | The ranking library is verifiable offline. The installed CLI and CliRunner checks require a locally available Typer dependency added to the lockfile. Native verification and commits require a writable WSL session. |
+| Earlier CLI prerequisite on 27 November 2026 | Typer was missing from the project dependencies, lockfile, and local package caches. | The offline WSL verifier skipped both CLI smoke tests. |
 
 The startup and staging blockers above describe the restricted Windows shell
 attempts. Approved Ubuntu execution with `~/.local/bin` on PATH supported the
-Phase 2 verifier and Phase 3 preflight. The two Typer CLI smoke tests still
-require an offline installation of the locked dependency.
+Phase 2 verifier and Phase 3 preflight.
+
+## Resolved Typer blocker
+
+Commit `2c78716` pins Typer 0.27.0. Offline setup requires the local wheelhouse
+at `.uv-cache/typer-wheelhouse-0.27.0/` relative to the repository root. Git
+ignores that directory. A fresh WSL environment with an empty uv cache
+installed the locked dependencies from the wheelhouse. [Lockfile](../uv.lock)
+
+Both CLI smoke tests passed. The full WSL run ended in `VERIFIED` with 271
+default tests, four live Docker tests, 61 mutation checks, zero skips, a
+clean worktree, and no leftover MergeLens containers.

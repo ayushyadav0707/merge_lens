@@ -3,7 +3,18 @@
 Read all four docs in docs/, docs/decision-log.md, docs/STATUS.md, docs/BLOCKERS.md (if it exists) and docs/next-steps-real-cases.md before acting. When a table or formula in an .md file looks garbled, check the matching .pdf. This file overrides anything else.
 
 ## State
-Toy milestone (steps 2 to 8) is committed and verified by scripts/verify_all.sh. Work only on the toy repository under tests/fixtures/ and local machine information. Do not touch FastAPI, Scrapy, BugsInPy, PyBugHive, or any dataset, and download nothing. The "MergeLens v3.0 project brief" is NOT in this repo. Never look for it, recreate it, or guess its contents. The CLI work requires adding Typer to `pyproject.toml` and `uv.lock`.
+Toy milestone (steps 2 to 8) is committed and verified by scripts/verify_all.sh. Work only on the toy repository under tests/fixtures/ and local machine information. Do not touch FastAPI, Scrapy, BugsInPy, PyBugHive, or any dataset, and download nothing. The "MergeLens v3.0 project brief" is NOT in this repo. Never look for it, recreate it, or guess its contents.
+
+Commit `2c78716` pins Typer 0.27.0 in `pyproject.toml` and `uv.lock`. Offline
+setup requires the local wheelhouse at `.uv-cache/typer-wheelhouse-0.27.0/`
+relative to the repository root. Git ignores the wheelhouse, so make the
+locked wheels and build backend available there before bootstrapping a fresh
+checkout. `uv lock --offline --check` passed, and both `rank` and `report` CLI
+smoke tests passed in a fresh WSL environment.
+
+The WSL verifier ended in `VERIFIED` with 271 default tests, four live Docker
+tests, 61 mutation checks, zero skips, a clean worktree, and no leftover
+MergeLens containers. [Verification details](docs/STATUS.md#offline-wheelhouse-and-latest-wsl-verification)
 
 ## Phase 0: audit your own earlier work
 1. Run git show 8193b1b. It changed code from the accepted manifest step. Explain in docs/decision-log.md what changed, why, and whether any behaviour I approved before changed. If a change widened what the manifest accepts, revert it and ask me.
