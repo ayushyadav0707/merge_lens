@@ -117,9 +117,13 @@ The offline lock check passed, and a fresh WSL environment installed Typer
 0.27.0 from the wheelhouse even with an empty uv cache. Both `rank` and
 `report` CLI smoke tests passed.
 
-The WSL verifier at `ecc28d3` ended in `VERIFIED` with 275 default tests,
-4 live Docker tests, 65 mutation checks, and zero skips. The worktree was
+The WSL verifier at `ea892fe` ended in `VERIFIED` with 279 default tests,
+4 live Docker tests, 66 mutation checks, and zero skips. The worktree was
 clean, and no MergeLens containers remained.
+
+The skip-enforcement gap is closed. The regression covers skips in either
+suite and during collection, and the verifier catches a mutation that disables
+the skip check. [Verifier tests](../tests/test_verifier.py#L90)
 
 Regression tests and mutation checks closed the four confirmed gaps:
 Recall@0, the bootstrap lower confidence endpoint, large-sample Wilcoxon,
