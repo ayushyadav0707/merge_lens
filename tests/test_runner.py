@@ -8,7 +8,7 @@ from subprocess import CompletedProcess, TimeoutExpired
 
 import pytest
 
-from mergelens.runner import IMAGE, SandboxError, SandboxRunner, SandboxStatus, _execute
+from mergelens.runner import CASE_TIMEOUT, IMAGE, SandboxError, SandboxRunner, SandboxStatus, _execute
 
 
 @pytest.mark.parametrize("command", [
@@ -23,6 +23,35 @@ def test_refuses_disallowed_command_before_docker(command, tmp_path):
     repo.mkdir()
     with pytest.raises(ValueError, match="allowlist"):
         SandboxRunner(execute=unreachable).run(command, repo, tmp_path / "artifacts")
+
+
+@pytest.mark.parametrize(
+    ("command", "options", "error"),
+    [
+        pytest.param(["pytest", 3], {}, "allowlist", id="non-string"),
+        pytest.param(["pytest", "name\0suffix"], {}, "allowlist", id="nul"),
+        pytest.param(["python", "-c", "pass"], {}, "allowlist", id="python-form"),
+        pytest.param(["pytest"], {"timeout_s": 0}, "timeout", id="zero-timeout"),
+        pytest.param(["pytest"], {"timeout_s": CASE_TIMEOUT + 1}, "timeout", id="excess-timeout"),
+        pytest.param(["pytest"], {"image": "unapproved:local"}, "image", id="image"),
+        pytest.param(["pytest"], {"artifacts": ["out", "out"]}, "duplicate", id="duplicate-artifact"),
+        pytest.param(
+            ["pytest"], {"artifacts": ["out"], "inputs": {"out": Path("unused")}},
+            "duplicate", id="input-artifact-collision",
+        ),
+    ],
+)
+def test_rejects_invalid_runner_options_before_staging(tmp_path, monkeypatch, command, options, error):
+    def unreachable(*args, **kwargs):
+        pytest.fail("the runner performed work before validating its options")
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    output = tmp_path / "output"
+    monkeypatch.setattr("mergelens.runner._stage_repository", unreachable)
+    with pytest.raises(ValueError, match=error):
+        SandboxRunner(execute=unreachable).run(command, repo, output, **options)
+    assert not output.exists()
 
 
 @pytest.fixture
@@ -88,15 +117,41 @@ def test_docker_create_limits_and_copies_outputs(docker, tmp_path, monkeypatch):
     )
     assert not any(arg.startswith(("-v", "--volume", "--device", "--tmpfs=")) for arg in options)
     assert argv[argv.index("--log-driver") + 1] == "local"
-    assert "max-file=1" in argv and "compress=false" in argv
+    assert [options[i + 1] for i, item in enumerate(options) if item == "--log-opt"] == [
+        "max-size=2m", "max-file=1", "compress=false",
+    ]
     assert "--read-only" in argv
     assert argv[argv.index("--cap-drop") + 1] == "ALL"
     assert argv[argv.index("--security-opt") + 1] == "no-new-privileges"
     assert argv[argv.index("--pids-limit") + 1] == "256"
     assert all("secret-value" not in item and "MERGELENS_PRIVATE_TEST" not in item for item in argv)
-    assert all("=" in argv[i + 1] for i, item in enumerate(argv) if item == "--env")
+    assert [options[i + 1] for i, item in enumerate(options) if item == "--env"] == [
+        "HOME=/scratch", "TMPDIR=/scratch", "PYTHONDONTWRITEBYTECODE=1", "COVERAGE_FILE=/scratch/.coverage",
+    ]
     assert calls[-1][0][1:3] == ["rm", "--force"]
     assert (outputs / "test.xml").read_text() == "result"
+
+
+@pytest.mark.parametrize("already_absent", [False, True], ids=["removed", "already-absent"])
+def test_timed_out_create_attempts_exact_cleanup(docker, tmp_path, already_absent):
+    repo, _, _ = docker
+    commands = []
+
+    def execute(argv, *, timeout):
+        commands.append(argv)
+        if argv[1] == "create":
+            raise TimeoutExpired(argv, timeout)
+        assert argv[1] == "rm"
+        return CompletedProcess(argv, int(already_absent), "",
+                                "No such container" if already_absent else "")
+
+    output = tmp_path / "artifacts"
+    result = SandboxRunner(execute=execute).run(["pytest"], repo, output, artifacts=["test.xml"])
+    assert result.status is SandboxStatus.TIMEOUT
+    create, remove = commands
+    name = create[create.index("--name") + 1]
+    assert remove == ["docker", "rm", "--force", "--volumes", name]
+    assert not list(output.iterdir())
 
 
 @pytest.mark.parametrize("failure, expected", [

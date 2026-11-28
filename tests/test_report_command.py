@@ -139,6 +139,57 @@ def test_report_rejects_mismatched_benchmark_commit(saved_run):
     assert not reports.exists()
 
 
+@pytest.mark.parametrize(
+    ("field", "value", "error"),
+    [
+        pytest.param("run_id", "2" * 32, "run ID", id="run-id"),
+        pytest.param("data", "unknown", "labelled toy report", id="dataset-label"),
+    ],
+)
+def test_report_rejects_mismatched_archive_metadata(saved_run, field, value, error):
+    runs, reports = saved_run
+    archive = runs / SOURCE_ID / "report.json"
+    payload = json.loads(archive.read_bytes())
+    payload[field] = value
+    archive.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(toy.ReportError, match=error):
+        export(saved_run)
+    assert not reports.exists()
+
+
+def test_report_rejects_invalid_text_before_writing(saved_run):
+    runs, reports = saved_run
+    archive = runs / SOURCE_ID / "report.json"
+    payload = json.loads(archive.read_bytes())
+    payload["cases"][0]["case_id"] = "\ud800"
+    archive.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(toy.ReportError, match="Invalid saved toy run"):
+        export(saved_run)
+    assert not reports.exists()
+
+
+def test_report_removes_partial_export_after_write_error(saved_run, monkeypatch):
+    runs, reports = saved_run
+    source = runs / SOURCE_ID / "report.json"
+    original = source.read_bytes()
+    monkeypatch.setattr(toy.uuid, "uuid4", lambda: UUID(REPORT_ID))
+    open_file = Path.open
+
+    def fail_on_json_output(path, *args, **kwargs):
+        if path == reports / REPORT_ID / "report.json":
+            assert (path.parent / "REPORT.md").is_file()
+            raise OSError("simulated JSON write failure")
+        return open_file(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", fail_on_json_output)
+    with pytest.raises(toy.ReportError, match="simulated JSON write failure"):
+        export(saved_run)
+    assert not (reports / REPORT_ID).exists()
+    assert source.read_bytes() == original
+
+
 @pytest.mark.parametrize("run_id", ["../toy-01", "/tmp/path", "a" * 31, "q" * 32])
 def test_report_rejects_invalid_run_id(saved_run, run_id):
     runs, reports = saved_run
