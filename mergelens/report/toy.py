@@ -143,21 +143,21 @@ def _markdown(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _render(report: dict) -> dict[str, str]:
+def _render(report: dict) -> dict[str, bytes]:
     return {
-        "REPORT.md": _markdown(report),
-        "report.json": json.dumps(report, allow_nan=False, indent=2) + "\n",
+        "REPORT.md": _markdown(report).encode("utf-8"),
+        "report.json": (json.dumps(report, allow_nan=False, indent=2) + "\n").encode("utf-8"),
     }
 
 
-def _write_outputs(directory: Path, outputs: dict[str, str]) -> None:
+def _write_outputs(directory: Path, outputs: dict[str, bytes]) -> None:
     created = []
     try:
-        for name, text in outputs.items():
+        for name, contents in outputs.items():
             path = directory / name
-            with path.open("x", encoding="utf-8", newline="\n") as stream:
+            with path.open("xb") as stream:
                 created.append(path)
-                stream.write(text)
+                stream.write(contents)
     except OSError:
         for path in created:
             path.unlink()
