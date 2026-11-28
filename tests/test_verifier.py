@@ -151,12 +151,23 @@ def test_expected_failure():
 def run_verifier_verdict(tmp_path, monkeypatch, capsys):
     valid_report = "<testsuites><testsuite /></testsuites>"
 
-    def run(*, suite="sandbox", report=valid_report, suite_exit=0, containers=(), git_status=b""):
-        git_outputs = iter((b"", git_status))
+    def run(
+        *,
+        suite="sandbox",
+        report=valid_report,
+        suite_exit=0,
+        containers=(),
+        git_status=b"",
+        git_error_at=None,
+    ):
+        git_checks = iter(("initial", "final"))
 
         def run_git(argv):
             assert argv == [*verify_all.GIT, "status", "--porcelain"]
-            return CompletedProcess(argv, 0, next(git_outputs), b"")
+            stage = next(git_checks)
+            if stage == git_error_at:
+                return CompletedProcess(argv, 128, b"", b"fatal: unable to read Git index\n")
+            return CompletedProcess(argv, 0, git_status if stage == "final" else b"", b"")
 
         def run_suite(worktree, cache, *options):
             suite_name = "sandbox" if options[-2:] == ("-m", "sandbox") else "default"
@@ -223,3 +234,37 @@ def test_verifier_rejects_dirty_git_status(run_verifier_verdict):
     assert "FAIL git status clean — workspace has changes" in lines
     assert "PASS no leftover MergeLens containers" in lines
     assert lines[-1] == "NOT VERIFIED — git status clean"
+
+
+def test_verifier_rejects_temporary_directory_cleanup_error(run_verifier_verdict, monkeypatch):
+    class TemporaryDirectoryWithCleanupError(verify_all.TemporaryDirectory):
+        def cleanup(self):
+            super().cleanup()
+            raise OSError("simulated cleanup failure")
+
+    monkeypatch.setattr(verify_all, "TemporaryDirectory", TemporaryDirectoryWithCleanupError)
+    result, lines = run_verifier_verdict()
+
+    assert result == 1
+    assert "PASS default test suite — pytest exit 0" in lines
+    assert "PASS sandbox test suite — pytest exit 0" in lines
+    assert "FAIL temporary copy cleanup — simulated cleanup failure" in lines
+    assert "PASS no leftover MergeLens containers" in lines
+    assert "PASS git status clean" in lines
+    assert lines[-1] == "NOT VERIFIED — temporary copy cleanup"
+
+
+@pytest.mark.parametrize(
+    ("stage", "label"),
+    [
+        pytest.param("initial", "initial git status", id="initial"),
+        pytest.param("final", "git status clean", id="final"),
+    ],
+)
+def test_verifier_rejects_failed_git_status(run_verifier_verdict, stage, label):
+    result, lines = run_verifier_verdict(git_error_at=stage)
+
+    assert result == 1
+    assert f"FAIL {label} — fatal: unable to read Git index" in lines
+    assert "PASS no leftover MergeLens containers" in lines
+    assert lines[-1] == f"NOT VERIFIED — {label}"
