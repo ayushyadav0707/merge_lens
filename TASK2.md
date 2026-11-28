@@ -76,7 +76,7 @@ lack a dedicated registered replacement, including controls with ordinary
 unit, fixture, or live coverage. The final table records how the four confirmed
 gaps were closed. [Verifier registry](scripts/verify_all.py#L31)
 
-The 66 entries cover verifier plumbing (4), the sandbox runner (34), the
+The 71 entries cover verifier plumbing (9), the sandbox runner (34), the
 case manifest (7), rankers (5), toy orchestration (3), metrics (5), stored
 inputs (2), the rank command library (3), report rendering (2), and preflight (1).
 
@@ -84,9 +84,9 @@ inputs (2), the rank command library (3), report rendering (2), and preflight (1
 
 | Verifier mutation | Code site | Required failing test |
 | --- | --- | --- |
-| [snapshot link preservation](scripts/verify_all.py#L32) | [`scripts/verify_all.py:251`](scripts/verify_all.py#L251) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
-| [snapshot source link rejection](scripts/verify_all.py#L36) | [`scripts/verify_all.py:245`](scripts/verify_all.py#L245) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
-| [verifier Docker timeout](scripts/verify_all.py#L39) | [`scripts/verify_all.py:339`](scripts/verify_all.py#L339) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
+| [snapshot link preservation](scripts/verify_all.py#L32) | [`scripts/verify_all.py:269`](scripts/verify_all.py#L269) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
+| [snapshot source link rejection](scripts/verify_all.py#L36) | [`scripts/verify_all.py:263`](scripts/verify_all.py#L263) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
+| [verifier Docker timeout](scripts/verify_all.py#L39) | [`scripts/verify_all.py:357`](scripts/verify_all.py#L357) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
 | [network flag](scripts/verify_all.py#L43) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
 | [local image pull policy](scripts/verify_all.py#L44) | [`mergelens/runner/__init__.py:330`](mergelens/runner/__init__.py#L330) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
 | [memory limit](scripts/verify_all.py#L45) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
@@ -149,7 +149,16 @@ inputs (2), the rank command library (3), report rendering (2), and preflight (1
 | [bootstrap lower endpoint](scripts/verify_all.py#L184) | [`mergelens/evalkit/__init__.py:115`](mergelens/evalkit/__init__.py#L115) | [`test_bootstrap_lower_endpoint_uses_resampled_means`](tests/test_evalkit.py#L102) |
 | [large-sample Wilcoxon](scripts/verify_all.py#L187) | [`mergelens/evalkit/__init__.py:164`](mergelens/evalkit/__init__.py#L164) | [`test_paired_wilcoxon_uses_corrected_normal_approximation_above_fifty_pairs`](tests/test_evalkit.py#L107) |
 | [preflight TCP timeout](scripts/verify_all.py#L190) | [`scripts/preflight.py:62`](scripts/preflight.py#L62) | [`test_preflight_sets_three_second_timeout_before_connect`](tests/test_preflight.py#L107) |
-| [pytest skip check](scripts/verify_all.py#L193) | [`scripts/verify_all.py:234`](scripts/verify_all.py#L234) | [`test_verifier_rejects_pytest_skips[sandbox]`](tests/test_verifier.py#L90) |
+| [pytest skip check](scripts/verify_all.py#L193) | [`scripts/verify_all.py:252`](scripts/verify_all.py#L252) | [`test_verifier_rejects_pytest_skips[sandbox]`](tests/test_verifier.py#L90) |
+| [unreadable JUnit report](scripts/verify_all.py#L196) | [`scripts/verify_all.py:246`](scripts/verify_all.py#L246) | [`test_verifier_rejects_missing_or_invalid_junit[missing-default]`](tests/test_verifier.py#L193) |
+| [invalid JUnit report structure](scripts/verify_all.py#L200) | [`scripts/verify_all.py:248`](scripts/verify_all.py#L248) | [`test_verifier_rejects_missing_or_invalid_junit[wrong-root-sandbox]`](tests/test_verifier.py#L193) |
+| [nonzero pytest suite exit](scripts/verify_all.py#L203) | [`scripts/verify_all.py:241`](scripts/verify_all.py#L241) | [`test_verifier_rejects_nonzero_suite_exit[sandbox]`](tests/test_verifier.py#L202) |
+| [leftover container verdict](scripts/verify_all.py#L206) | [`scripts/verify_all.py:360`](scripts/verify_all.py#L360) | [`test_verifier_rejects_leftover_containers`](tests/test_verifier.py#L210) |
+| [dirty Git verdict](scripts/verify_all.py#L210) | [`scripts/verify_all.py:362`](scripts/verify_all.py#L362) | [`test_verifier_rejects_dirty_git_status`](tests/test_verifier.py#L219) |
+
+The verdict regressions cover missing, malformed, and structurally invalid
+JUnit reports and nonzero exits in both suites. They also check that leftover
+containers and a dirty final Git status each produce `NOT VERIFIED`.
 
 ### Uncovered or partially covered checks
 
@@ -158,8 +167,8 @@ Where a focused assertion is also missing, the evidence column says so.
 
 | Area | Remaining check | Current evidence |
 | --- | --- | --- |
-| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L257) and [mutation evaluator](scripts/verify_all.py#L269) have no dedicated registered replacements. |
-| Verifier suite and cleanup gates | Fail verification when a suite exits nonzero, when its report is missing or invalid, when containers remain, or when Git reports changes. | Docker listing timeout and pytest skip detection are mutated. [Skip handling tests](tests/test_verifier.py#L90) cover test and collection skips in the two suites. [Other verdict paths](scripts/verify_all.py#L309) still lack focused regressions. |
+| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L275) and [mutation evaluator](scripts/verify_all.py#L287) have no dedicated registered replacements. |
+| Verifier cleanup and Git command errors | Fail verification on temporary-directory cleanup errors or a failed Git status invocation. | These paths still lack focused regressions. The [cleanup and Git checks](scripts/verify_all.py#L352) have mutations for Docker listing timeout, leftover containers, and dirty Git output. |
 | Docker invocation validation | Validate the Python module form and all command arguments, enforce the image ID and timeout bounds, and reject duplicate input and artifact names. | The allowlist mutation checks the executable only. [Command behavior tests](tests/test_runner.py#L18) cover several malformed commands. [Run argument guards](mergelens/runner/__init__.py#L280) have no dedicated mutations for the rest. |
 | Isolated Docker setup | Check Unix socket string edge cases and the exact environment delivered to the container. Verify scratch inode and mount-option limits, logging size and rotation, and read-only input staging independently. | Endpoint, host environment, config inheritance, mount recursion, and scratch byte size are mutated. [Mocked create contract](tests/test_runner.py#L53), [input staging test](tests/test_runner.py#L256), and [live scratch check](tests/fixtures/toy/sandbox_checks.py#L10) cover several neighboring controls without dedicated replacements. |
 | Checkout staging | Verify descriptor-based entry identity, rejection of a changed root, and symlink handling during the copy. | Snapshot isolation, special files, and byte and entry limits are mutated. [Checkout copy](mergelens/runner/__init__.py#L145) has no focused regression for changes during staging. |
