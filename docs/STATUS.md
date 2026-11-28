@@ -117,9 +117,14 @@ The offline lock check passed, and a fresh WSL environment installed Typer
 0.27.0 from the wheelhouse even with an empty uv cache. Both `rank` and
 `report` CLI smoke tests passed.
 
-The WSL verifier at `0201d26` ended in `VERIFIED` with 291 default tests,
-4 live Docker tests, 71 mutation checks, and zero skips. The worktree was
+The WSL verifier at `c29c2a5` ended in `VERIFIED` with 303 default tests,
+4 live Docker tests, 80 mutation checks, and zero skips. The worktree was
 clean, and no MergeLens containers remained.
+
+Six mutation checks cover the archive data filter, nested link rejection,
+the single-site requirement, byte restoration, test identity, and pytest
+exit status. The verifier now rejects a failure from a similarly named
+test. [Mutation inventory](../TASK2.md#phase-0-mutation-inventory)
 
 Regression tests and mutation checks closed the four verifier verdict gaps.
 Verification fails for missing or invalid JUnit reports, nonzero exits in

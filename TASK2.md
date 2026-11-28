@@ -68,8 +68,8 @@ Anything needing the v3.0 brief; anything touching a real repository, dataset or
 ## Phase 0 mutation inventory
 
 This inventory addresses [Phase 0 items 2 and 4](#phase-0-audit-your-own-earlier-work).
-The first audit used the toy checkout at `72428e9`. This update adds the four
-regressions identified by that audit. The table lists every replacement registered in
+The first audit used the toy checkout at `72428e9`. This inventory tracks its
+regressions and subsequent additions. The table lists every replacement registered in
 `MUTATIONS`. The verifier applies each replacement in an isolated snapshot
 and requires its named test to fail. The gap table records controls that
 lack a dedicated registered replacement, including controls with ordinary
@@ -158,12 +158,12 @@ inputs (2), the rank command library (3), report rendering (2), and preflight (1
 | [temporary directory cleanup verdict](scripts/verify_all.py#L214) | [`scripts/verify_all.py:390`](scripts/verify_all.py#L390) | [`test_verifier_rejects_temporary_directory_cleanup_error`](tests/test_verifier.py#L325) |
 | [initial Git status failure verdict](scripts/verify_all.py#L218) | [`scripts/verify_all.py:353`](scripts/verify_all.py#L353) | [`test_verifier_rejects_failed_git_status[initial]`](tests/test_verifier.py#L350) |
 | [final Git status failure verdict](scripts/verify_all.py#L221) | [`scripts/verify_all.py:399`](scripts/verify_all.py#L399) | [`test_verifier_rejects_failed_git_status[final]`](tests/test_verifier.py#L350) |
-| [clean snapshot archive filter](scripts/verify_all.py#L225) | [scripts/verify_all.py:226](scripts/verify_all.py#L226) | [test_clean_snapshot_uses_data_filter](tests/test_verifier.py#L66) |
-| [snapshot nested link rejection](scripts/verify_all.py#L229) | [scripts/verify_all.py:230](scripts/verify_all.py#L230) | [test_dirty_snapshot_refuses_nested_links](tests/test_verifier.py#L53) |
-| [mutation site count](scripts/verify_all.py#L232) | [scripts/verify_all.py:233](scripts/verify_all.py#L233) | [test_mutation_requires_single_site[ambiguous]](tests/test_verifier.py#L100) |
-| [mutation file restoration](scripts/verify_all.py#L235) | [scripts/verify_all.py:236](scripts/verify_all.py#L236) | [test_mutation_restores_file_when_pytest_raises](tests/test_verifier.py#L109) |
-| [mutation target failure identity](scripts/verify_all.py#L238) | [scripts/verify_all.py:239](scripts/verify_all.py#L239) | [test_mutation_requires_intended_test_failure[prefix]](tests/test_verifier.py#L133) |
-| [mutation pytest exit status](scripts/verify_all.py#L241) | [scripts/verify_all.py:242](scripts/verify_all.py#L242) | [test_mutation_requires_intended_test_failure[unexpected-exit]](tests/test_verifier.py#L133) |
+| [clean snapshot archive filter](scripts/verify_all.py#L225) | [scripts/verify_all.py:309](scripts/verify_all.py#L309) | [test_clean_snapshot_uses_data_filter](tests/test_verifier.py#L66) |
+| [snapshot nested link rejection](scripts/verify_all.py#L229) | [scripts/verify_all.py:312](scripts/verify_all.py#L312) | [test_dirty_snapshot_refuses_nested_links](tests/test_verifier.py#L53) |
+| [mutation site count](scripts/verify_all.py#L232) | [scripts/verify_all.py:321](scripts/verify_all.py#L321) | [test_mutation_requires_single_site[ambiguous]](tests/test_verifier.py#L100) |
+| [mutation file restoration](scripts/verify_all.py#L235) | [scripts/verify_all.py:327](scripts/verify_all.py#L327) | [test_mutation_restores_file_when_pytest_raises](tests/test_verifier.py#L109) |
+| [mutation target failure identity](scripts/verify_all.py#L238) | [scripts/verify_all.py:332](scripts/verify_all.py#L332) | [test_mutation_requires_intended_test_failure[prefix]](tests/test_verifier.py#L133) |
+| [mutation pytest exit status](scripts/verify_all.py#L241) | [scripts/verify_all.py:330](scripts/verify_all.py#L330) | [test_mutation_requires_intended_test_failure[unexpected-exit]](tests/test_verifier.py#L133) |
 
 The verdict regressions cover missing, malformed, and structurally invalid
 JUnit reports and nonzero exits in both suites. They also check that leftover
