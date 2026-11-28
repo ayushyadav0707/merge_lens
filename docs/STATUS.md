@@ -98,6 +98,9 @@ random average, ranking-file hashes, the pipeline's outcome-read boundary,
 manifest locks and the sandbox's mount allowlist.
 It also checks Docker for leftover MergeLens containers and checks Git status.
 A clean workspace supplies the mutation copy from Git HEAD.
+Both pytest suites must exit successfully with zero skips. The verifier checks
+their JUnit reports for skips during collection and test execution. Pytest
+deselections and expected failures retain their usual meaning.
 
 ### Offline wheelhouse and latest WSL verification
 

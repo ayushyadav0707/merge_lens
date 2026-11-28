@@ -65,13 +65,17 @@ def test_docker_listing_timeout_still_prints_final_verdict(tmp_path, monkeypatch
     def successful(*args, **kwargs):
         return CompletedProcess(args, 0, b"", b"")
 
+    def successful_suite(worktree, cache, *options):
+        cache.with_suffix(".xml").write_text("<testsuites><testsuite /></testsuites>", encoding="utf-8")
+        return successful()
+
     def time_out(*args, **kwargs):
         raise TimeoutExpired(["docker", "ps"], 1)
 
     monkeypatch.setattr(verify_all, "ROOT", tmp_path)
     monkeypatch.setattr(verify_all, "MUTATIONS", ())
     monkeypatch.setattr(verify_all, "_run", successful)
-    monkeypatch.setattr(verify_all, "_pytest", successful)
+    monkeypatch.setattr(verify_all, "_pytest", successful_suite)
     monkeypatch.setattr(verify_all, "_snapshot", lambda path, dirty: path.mkdir())
     monkeypatch.setattr(verify_all.SandboxRunner, "list_containers", time_out)
 

@@ -9,6 +9,7 @@ import tarfile
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
 
 from mergelens.runner import SandboxError, SandboxRunner
 
@@ -189,6 +190,9 @@ MUTATIONS = (
     Mutation("preflight TCP timeout", "scripts/preflight.py",
              "connection.settimeout(3)", "pass",
              "tests/test_preflight.py::test_preflight_sets_three_second_timeout_before_connect"),
+    Mutation("pytest skip check", "scripts/verify_all.py",
+             "\n    if skipped:\n", "\n    if False:\n",
+             "tests/test_verifier.py::test_verifier_rejects_pytest_skips[sandbox]"),
 )
 
 
@@ -212,6 +216,24 @@ def _pytest(worktree: Path, cache: Path, *options: str) -> subprocess.CompletedP
         "--basetemp", str(cache), *options,
     ]
     return _run(argv, cwd=worktree, env=env)
+
+
+def _suite_result(suite: subprocess.CompletedProcess, report_path: Path) -> tuple[bool, str]:
+    detail = f"pytest exit {suite.returncode}"
+    if suite.returncode:
+        return False, detail
+    try:
+        report = ElementTree.parse(report_path)
+    except (OSError, ElementTree.ParseError) as error:
+        return False, f"{detail}, could not read JUnit report: {error}"
+    if report.getroot().tag != "testsuites" or report.find("testsuite") is None:
+        return False, f"{detail}, invalid JUnit report"
+    skipped = sum(
+        item.get("type") != "pytest.xfail" for item in report.iterfind("testsuite/testcase/skipped")
+    )
+    if skipped:
+        return False, f"{detail}, {skipped} skipped"
+    return True, detail
 
 
 def _snapshot(destination: Path, dirty: bool) -> None:
@@ -284,11 +306,17 @@ def main() -> int:
         with TemporaryDirectory(dir=cache, prefix="verification-") as directory:
             scratch = Path(directory)
             for name, options in (("default test suite", ()), ("sandbox test suite", ("-m", "sandbox"))):
-                suite = _pytest(ROOT, scratch / name.replace(" ", "-"), "--tb=short", "--continue-on-collection-errors", *options)
+                suite_cache = scratch / name.replace(" ", "-")
+                report_path = suite_cache.with_suffix(".xml")
+                suite = _pytest(
+                    ROOT, suite_cache, "--tb=short", "--continue-on-collection-errors",
+                    f"--junitxml={report_path}", *options,
+                )
                 output = _output(suite)
                 if output:
                     print(output, flush=True)
-                check(name, suite.returncode == 0, f"pytest exit {suite.returncode}")
+                passed, detail = _suite_result(suite, report_path)
+                check(name, passed, detail)
 
             tree = scratch / "snapshot"
             try:

@@ -74,9 +74,9 @@ regressions identified by that audit. The table lists every replacement register
 and requires its named test to fail. The gap table records controls that
 lack a dedicated registered replacement, including controls with ordinary
 unit, fixture, or live coverage. The final table records how the four confirmed
-gaps were closed. [Verifier registry](scripts/verify_all.py#L30)
+gaps were closed. [Verifier registry](scripts/verify_all.py#L31)
 
-The 65 entries cover verifier plumbing (3), the sandbox runner (34), the
+The 66 entries cover verifier plumbing (4), the sandbox runner (34), the
 case manifest (7), rankers (5), toy orchestration (3), metrics (5), stored
 inputs (2), the rank command library (3), report rendering (2), and preflight (1).
 
@@ -84,71 +84,72 @@ inputs (2), the rank command library (3), report rendering (2), and preflight (1
 
 | Verifier mutation | Code site | Required failing test |
 | --- | --- | --- |
-| [snapshot link preservation](scripts/verify_all.py#L31) | [`scripts/verify_all.py:229`](scripts/verify_all.py#L229) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
-| [snapshot source link rejection](scripts/verify_all.py#L35) | [`scripts/verify_all.py:223`](scripts/verify_all.py#L223) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
-| [verifier Docker timeout](scripts/verify_all.py#L38) | [`scripts/verify_all.py:311`](scripts/verify_all.py#L311) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
-| [network flag](scripts/verify_all.py#L42) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [local image pull policy](scripts/verify_all.py#L43) | [`mergelens/runner/__init__.py:330`](mergelens/runner/__init__.py#L330) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [memory limit](scripts/verify_all.py#L44) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [swap limit](scripts/verify_all.py#L45) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [CPU limit](scripts/verify_all.py#L46) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [non-root user](scripts/verify_all.py#L47) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [read-only root](scripts/verify_all.py#L48) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [read-only mount](scripts/verify_all.py#L49) | [`mergelens/runner/__init__.py:322`](mergelens/runner/__init__.py#L322) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [repository mount recursion](scripts/verify_all.py#L50) | [`mergelens/runner/__init__.py:322`](mergelens/runner/__init__.py#L322) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [input mount recursion](scripts/verify_all.py#L52) | [`mergelens/runner/__init__.py:324`](mergelens/runner/__init__.py#L324) | [`test_inputs_are_bounded_and_mounted_as_private_read_only_copies`](tests/test_runner.py#L256) |
-| [private checkout snapshot](scripts/verify_all.py#L54) | [`mergelens/runner/__init__.py:314`](mergelens/runner/__init__.py#L314) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [snapshot byte cap](scripts/verify_all.py#L56) | [`mergelens/runner/__init__.py:184`](mergelens/runner/__init__.py#L184) | [`test_rejects_checkout_over_snapshot_budget[MAX_CHECKOUT_BYTES-byte]`](tests/test_runner.py#L314) |
-| [snapshot entry cap](scripts/verify_all.py#L58) | [`mergelens/runner/__init__.py:165`](mergelens/runner/__init__.py#L165) | [`test_rejects_checkout_over_snapshot_budget[MAX_CHECKOUT_ENTRIES-entry]`](tests/test_runner.py#L314) |
-| [reject special checkout files](scripts/verify_all.py#L60) | [`mergelens/runner/__init__.py:190`](mergelens/runner/__init__.py#L190) | [`test_socket_inode_is_refused_before_mount`](tests/test_runner.py#L189) |
-| [scratch size](scripts/verify_all.py#L63) | [`mergelens/runner/__init__.py:337`](mergelens/runner/__init__.py#L337) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [Docker host environment allowlist](scripts/verify_all.py#L64) | [`mergelens/runner/__init__.py:99`](mergelens/runner/__init__.py#L99) | [`test_docker_client_does_not_inherit_host_configuration`](tests/test_runner.py#L155) |
-| [isolated Docker configuration](scripts/verify_all.py#L67) | [`mergelens/runner/__init__.py:102`](mergelens/runner/__init__.py#L102) | [`test_docker_client_does_not_inherit_host_configuration`](tests/test_runner.py#L155) |
-| [local Docker endpoint](scripts/verify_all.py#L70) | [`mergelens/runner/__init__.py:95`](mergelens/runner/__init__.py#L95) | [`test_docker_client_refuses_nonlocal_endpoints`](tests/test_runner.py#L182) |
-| [drop container capabilities](scripts/verify_all.py#L72) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [disallow new privileges](scripts/verify_all.py#L73) | [`mergelens/runner/__init__.py:333`](mergelens/runner/__init__.py#L333) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [PID limit](scripts/verify_all.py#L74) | [`mergelens/runner/__init__.py:333`](mergelens/runner/__init__.py#L333) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [extra mount](scripts/verify_all.py#L75) | [`mergelens/runner/__init__.py:337`](mergelens/runner/__init__.py#L337) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
-| [allowlist check](scripts/verify_all.py#L77) | [`mergelens/runner/__init__.py:283`](mergelens/runner/__init__.py#L283) | [`test_refuses_disallowed_command_before_docker[command1]`](tests/test_runner.py#L18) |
-| [safe artifact names](scripts/verify_all.py#L79) | [`mergelens/runner/__init__.py:295`](mergelens/runner/__init__.py#L295) | [`test_refuses_unsafe_artifact_names`](tests/test_runner.py#L218) |
-| [output path isolation](scripts/verify_all.py#L81) | [`mergelens/runner/__init__.py:300`](mergelens/runner/__init__.py#L300) | [`test_rejects_output_inside_repository`](tests/test_runner.py#L228) |
-| [unambiguous bind paths](scripts/verify_all.py#L83) | [`mergelens/runner/__init__.py:302`](mergelens/runner/__init__.py#L302) | [`test_rejects_ambiguous_bind_paths`](tests/test_runner.py#L237) |
-| [combined Docker capture cap](scripts/verify_all.py#L86) | [`mergelens/runner/__init__.py:125`](mergelens/runner/__init__.py#L125) | [`test_caps_combined_client_capture`](tests/test_runner.py#L247) |
-| [bounded input staging](scripts/verify_all.py#L88) | [`mergelens/runner/__init__.py:207`](mergelens/runner/__init__.py#L207) | [`test_inputs_are_bounded_and_mounted_as_private_read_only_copies`](tests/test_runner.py#L256) |
-| [cumulative artifact export cap](scripts/verify_all.py#L92) | [`mergelens/runner/__init__.py:411`](mergelens/runner/__init__.py#L411) | [`test_rejects_artifact_over_total_budget`](tests/test_runner.py#L303) |
-| [refuse symbolic artifacts](scripts/verify_all.py#L96) | [`mergelens/runner/__init__.py:51`](mergelens/runner/__init__.py#L51) | [`test_artifact_reader_refuses_links[symbolic]`](tests/test_runner.py#L285) |
-| [refuse hard-linked artifacts](scripts/verify_all.py#L100) | [`mergelens/runner/__init__.py:56`](mergelens/runner/__init__.py#L56) | [`test_artifact_reader_refuses_links[hard]`](tests/test_runner.py#L285) |
-| [operation deadline](scripts/verify_all.py#L102) | [`mergelens/runner/__init__.py:140`](mergelens/runner/__init__.py#L140) | [`test_expired_deadline_does_not_start_container`](tests/test_runner.py#L326) |
-| [cleanup daemon failure](scripts/verify_all.py#L104) | [`mergelens/runner/__init__.py:368`](mergelens/runner/__init__.py#L368) | [`test_cleanup_failure_is_reported[daemon busy]`](tests/test_runner.py#L337) |
-| [cleanup timeout](scripts/verify_all.py#L106) | [`mergelens/runner/__init__.py:367`](mergelens/runner/__init__.py#L367) | [`test_cleanup_failure_is_reported[timeout]`](tests/test_runner.py#L337) |
-| [duplicate case_id check](scripts/verify_all.py#L108) | [`mergelens/bench/manifest.py:138`](mergelens/bench/manifest.py#L138) | [`test_append_keeps_existing_bytes_and_rejects_duplicate_id`](tests/test_manifest.py#L162) |
-| [accepted reverse patch success](scripts/verify_all.py#L111) | [`mergelens/bench/manifest.py:77`](mergelens/bench/manifest.py#L77) | [`test_accepted_case_requires_successful_reverse_patch`](tests/test_manifest.py#L83) |
-| [duplicate JSON key](scripts/verify_all.py#L114) | [`mergelens/bench/manifest.py:95`](mergelens/bench/manifest.py#L95) | [`test_invalid_line_reports_its_number_and_prevents_append[bad_line5-duplicate JSON key.*case_id]`](tests/test_manifest.py#L209) |
-| [duplicate saved case_id](scripts/verify_all.py#L118) | [`mergelens/bench/manifest.py:113`](mergelens/bench/manifest.py#L113) | [`test_duplicate_existing_case_id_reports_its_line_and_rejects_append`](tests/test_manifest.py#L222) |
-| [manifest read lock](scripts/verify_all.py#L121) | [`mergelens/bench/manifest.py:124`](mergelens/bench/manifest.py#L124) | [`test_manifest_respects_an_independently_held_file_lock[read]`](tests/test_manifest_locking.py#L27) |
-| [manifest shared reader](scripts/verify_all.py#L124) | [`mergelens/bench/manifest.py:124`](mergelens/bench/manifest.py#L124) | [`test_manifest_read_can_share_an_independently_held_lock`](tests/test_manifest_locking.py#L45) |
-| [manifest append lock](scripts/verify_all.py#L127) | [`mergelens/bench/manifest.py:135`](mergelens/bench/manifest.py#L135) | [`test_manifest_respects_an_independently_held_file_lock[append]`](tests/test_manifest_locking.py#L27) |
-| [leakage guard](scripts/verify_all.py#L130) | [`mergelens/rankers/__init__.py:201`](mergelens/rankers/__init__.py#L201) | [`test_leakage_guard_blocks_changed_outcomes_when_ranking_file_missing`](tests/test_rankers.py#L72) |
-| [ranking file hash](scripts/verify_all.py#L132) | [`mergelens/rankers/__init__.py:161`](mergelens/rankers/__init__.py#L161) | [`test_leakage_guard_detects_modified_saved_file`](tests/test_rankers.py#L87) |
-| [pre-ranking outcome read](scripts/verify_all.py#L135) | [`mergelens/bench/toy.py:227`](mergelens/bench/toy.py#L227) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
-| [APFD formula](scripts/verify_all.py#L138) | [`mergelens/evalkit/__init__.py:27`](mergelens/evalkit/__init__.py#L27) | [`test_apfd_uses_first_positive_position_and_half_test_correction`](tests/test_evalkit.py#L12) |
-| [bootstrap interval](scripts/verify_all.py#L141) | [`mergelens/evalkit/__init__.py:116`](mergelens/evalkit/__init__.py#L116) | [`test_bootstrap_interval_uses_percentiles_of_resampled_means`](tests/test_evalkit.py#L72) |
-| [tie-break rule](scripts/verify_all.py#L144) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
-| [coverage duration tie-break](scripts/verify_all.py#L147) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
-| [rank coverage provenance](scripts/verify_all.py#L150) | [`mergelens/features/stored.py:114`](mergelens/features/stored.py#L114) | [`test_rank_uses_collection_revision_when_saved_head_moves`](tests/test_rank_command.py#L114) |
-| [rank input content hash](scripts/verify_all.py#L153) | [`mergelens/features/stored.py:73`](mergelens/features/stored.py#L73) | [`test_detects_changed_input_bytes`](tests/test_stored_rank_inputs.py#L166) |
-| [publish rank input provenance](scripts/verify_all.py#L156) | [`mergelens/bench/toy.py:218`](mergelens/bench/toy.py#L218) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
-| [rank permutation](scripts/verify_all.py#L159) | [`mergelens/rank.py:35`](mergelens/rank.py#L35) | [`test_rank_rejects_non_permutation`](tests/test_rank_command.py#L139) |
-| [rank deterministic tie-break](scripts/verify_all.py#L162) | [`mergelens/rank.py:40`](mergelens/rank.py#L40) | [`test_toy_rank_matches_snapshot_and_is_byte_deterministic`](tests/test_rank_command.py#L44) |
-| [rank explanations](scripts/verify_all.py#L165) | [`mergelens/rank.py:37`](mergelens/rank.py#L37) | [`test_rank_rejects_missing_reasons[reasons0]`](tests/test_rank_command.py#L145) |
-| [toy report label](scripts/verify_all.py#L168) | [`mergelens/report/toy.py:18`](mergelens/report/toy.py#L18) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
-| [toy report exact commits](scripts/verify_all.py#L171) | [`mergelens/report/toy.py:105`](mergelens/report/toy.py#L105) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
-| [changed-file tie-break](scripts/verify_all.py#L174) | [`mergelens/rankers/__init__.py:73`](mergelens/rankers/__init__.py#L73) | [`test_changed_file_ties_break_by_identifier`](tests/test_rankers.py#L50) |
-| [random average](scripts/verify_all.py#L177) | [`mergelens/bench/toy.py:244`](mergelens/bench/toy.py#L244) | [`test_toy_pipeline_persists_rankings_before_changed_run_and_reports`](tests/test_toy_benchmark.py#L96) |
-| [Recall@0 cutoff](scripts/verify_all.py#L180) | [`mergelens/evalkit/__init__.py:58`](mergelens/evalkit/__init__.py#L58) | [`test_recall_at_zero_counts_no_tests`](tests/test_evalkit.py#L95) |
-| [bootstrap lower endpoint](scripts/verify_all.py#L183) | [`mergelens/evalkit/__init__.py:115`](mergelens/evalkit/__init__.py#L115) | [`test_bootstrap_lower_endpoint_uses_resampled_means`](tests/test_evalkit.py#L102) |
-| [large-sample Wilcoxon](scripts/verify_all.py#L186) | [`mergelens/evalkit/__init__.py:164`](mergelens/evalkit/__init__.py#L164) | [`test_paired_wilcoxon_uses_corrected_normal_approximation_above_fifty_pairs`](tests/test_evalkit.py#L107) |
-| [preflight TCP timeout](scripts/verify_all.py#L189) | [`scripts/preflight.py:62`](scripts/preflight.py#L62) | [`test_preflight_sets_three_second_timeout_before_connect`](tests/test_preflight.py#L107) |
+| [snapshot link preservation](scripts/verify_all.py#L32) | [`scripts/verify_all.py:251`](scripts/verify_all.py#L251) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
+| [snapshot source link rejection](scripts/verify_all.py#L36) | [`scripts/verify_all.py:245`](scripts/verify_all.py#L245) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
+| [verifier Docker timeout](scripts/verify_all.py#L39) | [`scripts/verify_all.py:339`](scripts/verify_all.py#L339) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
+| [network flag](scripts/verify_all.py#L43) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [local image pull policy](scripts/verify_all.py#L44) | [`mergelens/runner/__init__.py:330`](mergelens/runner/__init__.py#L330) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [memory limit](scripts/verify_all.py#L45) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [swap limit](scripts/verify_all.py#L46) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [CPU limit](scripts/verify_all.py#L47) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [non-root user](scripts/verify_all.py#L48) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [read-only root](scripts/verify_all.py#L49) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [read-only mount](scripts/verify_all.py#L50) | [`mergelens/runner/__init__.py:322`](mergelens/runner/__init__.py#L322) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [repository mount recursion](scripts/verify_all.py#L51) | [`mergelens/runner/__init__.py:322`](mergelens/runner/__init__.py#L322) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [input mount recursion](scripts/verify_all.py#L53) | [`mergelens/runner/__init__.py:324`](mergelens/runner/__init__.py#L324) | [`test_inputs_are_bounded_and_mounted_as_private_read_only_copies`](tests/test_runner.py#L256) |
+| [private checkout snapshot](scripts/verify_all.py#L55) | [`mergelens/runner/__init__.py:314`](mergelens/runner/__init__.py#L314) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [snapshot byte cap](scripts/verify_all.py#L57) | [`mergelens/runner/__init__.py:184`](mergelens/runner/__init__.py#L184) | [`test_rejects_checkout_over_snapshot_budget[MAX_CHECKOUT_BYTES-byte]`](tests/test_runner.py#L314) |
+| [snapshot entry cap](scripts/verify_all.py#L59) | [`mergelens/runner/__init__.py:165`](mergelens/runner/__init__.py#L165) | [`test_rejects_checkout_over_snapshot_budget[MAX_CHECKOUT_ENTRIES-entry]`](tests/test_runner.py#L314) |
+| [reject special checkout files](scripts/verify_all.py#L61) | [`mergelens/runner/__init__.py:190`](mergelens/runner/__init__.py#L190) | [`test_socket_inode_is_refused_before_mount`](tests/test_runner.py#L189) |
+| [scratch size](scripts/verify_all.py#L64) | [`mergelens/runner/__init__.py:337`](mergelens/runner/__init__.py#L337) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [Docker host environment allowlist](scripts/verify_all.py#L65) | [`mergelens/runner/__init__.py:99`](mergelens/runner/__init__.py#L99) | [`test_docker_client_does_not_inherit_host_configuration`](tests/test_runner.py#L155) |
+| [isolated Docker configuration](scripts/verify_all.py#L68) | [`mergelens/runner/__init__.py:102`](mergelens/runner/__init__.py#L102) | [`test_docker_client_does_not_inherit_host_configuration`](tests/test_runner.py#L155) |
+| [local Docker endpoint](scripts/verify_all.py#L71) | [`mergelens/runner/__init__.py:95`](mergelens/runner/__init__.py#L95) | [`test_docker_client_refuses_nonlocal_endpoints`](tests/test_runner.py#L182) |
+| [drop container capabilities](scripts/verify_all.py#L73) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [disallow new privileges](scripts/verify_all.py#L74) | [`mergelens/runner/__init__.py:333`](mergelens/runner/__init__.py#L333) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [PID limit](scripts/verify_all.py#L75) | [`mergelens/runner/__init__.py:333`](mergelens/runner/__init__.py#L333) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [extra mount](scripts/verify_all.py#L76) | [`mergelens/runner/__init__.py:337`](mergelens/runner/__init__.py#L337) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [allowlist check](scripts/verify_all.py#L78) | [`mergelens/runner/__init__.py:283`](mergelens/runner/__init__.py#L283) | [`test_refuses_disallowed_command_before_docker[command1]`](tests/test_runner.py#L18) |
+| [safe artifact names](scripts/verify_all.py#L80) | [`mergelens/runner/__init__.py:295`](mergelens/runner/__init__.py#L295) | [`test_refuses_unsafe_artifact_names`](tests/test_runner.py#L218) |
+| [output path isolation](scripts/verify_all.py#L82) | [`mergelens/runner/__init__.py:300`](mergelens/runner/__init__.py#L300) | [`test_rejects_output_inside_repository`](tests/test_runner.py#L228) |
+| [unambiguous bind paths](scripts/verify_all.py#L84) | [`mergelens/runner/__init__.py:302`](mergelens/runner/__init__.py#L302) | [`test_rejects_ambiguous_bind_paths`](tests/test_runner.py#L237) |
+| [combined Docker capture cap](scripts/verify_all.py#L87) | [`mergelens/runner/__init__.py:125`](mergelens/runner/__init__.py#L125) | [`test_caps_combined_client_capture`](tests/test_runner.py#L247) |
+| [bounded input staging](scripts/verify_all.py#L89) | [`mergelens/runner/__init__.py:207`](mergelens/runner/__init__.py#L207) | [`test_inputs_are_bounded_and_mounted_as_private_read_only_copies`](tests/test_runner.py#L256) |
+| [cumulative artifact export cap](scripts/verify_all.py#L93) | [`mergelens/runner/__init__.py:411`](mergelens/runner/__init__.py#L411) | [`test_rejects_artifact_over_total_budget`](tests/test_runner.py#L303) |
+| [refuse symbolic artifacts](scripts/verify_all.py#L97) | [`mergelens/runner/__init__.py:51`](mergelens/runner/__init__.py#L51) | [`test_artifact_reader_refuses_links[symbolic]`](tests/test_runner.py#L285) |
+| [refuse hard-linked artifacts](scripts/verify_all.py#L101) | [`mergelens/runner/__init__.py:56`](mergelens/runner/__init__.py#L56) | [`test_artifact_reader_refuses_links[hard]`](tests/test_runner.py#L285) |
+| [operation deadline](scripts/verify_all.py#L103) | [`mergelens/runner/__init__.py:140`](mergelens/runner/__init__.py#L140) | [`test_expired_deadline_does_not_start_container`](tests/test_runner.py#L326) |
+| [cleanup daemon failure](scripts/verify_all.py#L105) | [`mergelens/runner/__init__.py:368`](mergelens/runner/__init__.py#L368) | [`test_cleanup_failure_is_reported[daemon busy]`](tests/test_runner.py#L337) |
+| [cleanup timeout](scripts/verify_all.py#L107) | [`mergelens/runner/__init__.py:367`](mergelens/runner/__init__.py#L367) | [`test_cleanup_failure_is_reported[timeout]`](tests/test_runner.py#L337) |
+| [duplicate case_id check](scripts/verify_all.py#L109) | [`mergelens/bench/manifest.py:138`](mergelens/bench/manifest.py#L138) | [`test_append_keeps_existing_bytes_and_rejects_duplicate_id`](tests/test_manifest.py#L162) |
+| [accepted reverse patch success](scripts/verify_all.py#L112) | [`mergelens/bench/manifest.py:77`](mergelens/bench/manifest.py#L77) | [`test_accepted_case_requires_successful_reverse_patch`](tests/test_manifest.py#L83) |
+| [duplicate JSON key](scripts/verify_all.py#L115) | [`mergelens/bench/manifest.py:95`](mergelens/bench/manifest.py#L95) | [`test_invalid_line_reports_its_number_and_prevents_append[bad_line5-duplicate JSON key.*case_id]`](tests/test_manifest.py#L209) |
+| [duplicate saved case_id](scripts/verify_all.py#L119) | [`mergelens/bench/manifest.py:113`](mergelens/bench/manifest.py#L113) | [`test_duplicate_existing_case_id_reports_its_line_and_rejects_append`](tests/test_manifest.py#L222) |
+| [manifest read lock](scripts/verify_all.py#L122) | [`mergelens/bench/manifest.py:124`](mergelens/bench/manifest.py#L124) | [`test_manifest_respects_an_independently_held_file_lock[read]`](tests/test_manifest_locking.py#L27) |
+| [manifest shared reader](scripts/verify_all.py#L125) | [`mergelens/bench/manifest.py:124`](mergelens/bench/manifest.py#L124) | [`test_manifest_read_can_share_an_independently_held_lock`](tests/test_manifest_locking.py#L45) |
+| [manifest append lock](scripts/verify_all.py#L128) | [`mergelens/bench/manifest.py:135`](mergelens/bench/manifest.py#L135) | [`test_manifest_respects_an_independently_held_file_lock[append]`](tests/test_manifest_locking.py#L27) |
+| [leakage guard](scripts/verify_all.py#L131) | [`mergelens/rankers/__init__.py:201`](mergelens/rankers/__init__.py#L201) | [`test_leakage_guard_blocks_changed_outcomes_when_ranking_file_missing`](tests/test_rankers.py#L72) |
+| [ranking file hash](scripts/verify_all.py#L133) | [`mergelens/rankers/__init__.py:161`](mergelens/rankers/__init__.py#L161) | [`test_leakage_guard_detects_modified_saved_file`](tests/test_rankers.py#L87) |
+| [pre-ranking outcome read](scripts/verify_all.py#L136) | [`mergelens/bench/toy.py:227`](mergelens/bench/toy.py#L227) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
+| [APFD formula](scripts/verify_all.py#L139) | [`mergelens/evalkit/__init__.py:27`](mergelens/evalkit/__init__.py#L27) | [`test_apfd_uses_first_positive_position_and_half_test_correction`](tests/test_evalkit.py#L12) |
+| [bootstrap interval](scripts/verify_all.py#L142) | [`mergelens/evalkit/__init__.py:116`](mergelens/evalkit/__init__.py#L116) | [`test_bootstrap_interval_uses_percentiles_of_resampled_means`](tests/test_evalkit.py#L72) |
+| [tie-break rule](scripts/verify_all.py#L145) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
+| [coverage duration tie-break](scripts/verify_all.py#L148) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
+| [rank coverage provenance](scripts/verify_all.py#L151) | [`mergelens/features/stored.py:114`](mergelens/features/stored.py#L114) | [`test_rank_uses_collection_revision_when_saved_head_moves`](tests/test_rank_command.py#L114) |
+| [rank input content hash](scripts/verify_all.py#L154) | [`mergelens/features/stored.py:73`](mergelens/features/stored.py#L73) | [`test_detects_changed_input_bytes`](tests/test_stored_rank_inputs.py#L166) |
+| [publish rank input provenance](scripts/verify_all.py#L157) | [`mergelens/bench/toy.py:218`](mergelens/bench/toy.py#L218) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
+| [rank permutation](scripts/verify_all.py#L160) | [`mergelens/rank.py:35`](mergelens/rank.py#L35) | [`test_rank_rejects_non_permutation`](tests/test_rank_command.py#L139) |
+| [rank deterministic tie-break](scripts/verify_all.py#L163) | [`mergelens/rank.py:40`](mergelens/rank.py#L40) | [`test_toy_rank_matches_snapshot_and_is_byte_deterministic`](tests/test_rank_command.py#L44) |
+| [rank explanations](scripts/verify_all.py#L166) | [`mergelens/rank.py:37`](mergelens/rank.py#L37) | [`test_rank_rejects_missing_reasons[reasons0]`](tests/test_rank_command.py#L145) |
+| [toy report label](scripts/verify_all.py#L169) | [`mergelens/report/toy.py:18`](mergelens/report/toy.py#L18) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
+| [toy report exact commits](scripts/verify_all.py#L172) | [`mergelens/report/toy.py:105`](mergelens/report/toy.py#L105) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
+| [changed-file tie-break](scripts/verify_all.py#L175) | [`mergelens/rankers/__init__.py:73`](mergelens/rankers/__init__.py#L73) | [`test_changed_file_ties_break_by_identifier`](tests/test_rankers.py#L50) |
+| [random average](scripts/verify_all.py#L178) | [`mergelens/bench/toy.py:244`](mergelens/bench/toy.py#L244) | [`test_toy_pipeline_persists_rankings_before_changed_run_and_reports`](tests/test_toy_benchmark.py#L96) |
+| [Recall@0 cutoff](scripts/verify_all.py#L181) | [`mergelens/evalkit/__init__.py:58`](mergelens/evalkit/__init__.py#L58) | [`test_recall_at_zero_counts_no_tests`](tests/test_evalkit.py#L95) |
+| [bootstrap lower endpoint](scripts/verify_all.py#L184) | [`mergelens/evalkit/__init__.py:115`](mergelens/evalkit/__init__.py#L115) | [`test_bootstrap_lower_endpoint_uses_resampled_means`](tests/test_evalkit.py#L102) |
+| [large-sample Wilcoxon](scripts/verify_all.py#L187) | [`mergelens/evalkit/__init__.py:164`](mergelens/evalkit/__init__.py#L164) | [`test_paired_wilcoxon_uses_corrected_normal_approximation_above_fifty_pairs`](tests/test_evalkit.py#L107) |
+| [preflight TCP timeout](scripts/verify_all.py#L190) | [`scripts/preflight.py:62`](scripts/preflight.py#L62) | [`test_preflight_sets_three_second_timeout_before_connect`](tests/test_preflight.py#L107) |
+| [pytest skip check](scripts/verify_all.py#L193) | [`scripts/verify_all.py:234`](scripts/verify_all.py#L234) | [`test_verifier_rejects_pytest_skips[sandbox]`](tests/test_verifier.py#L90) |
 
 ### Uncovered or partially covered checks
 
@@ -157,8 +158,8 @@ Where a focused assertion is also missing, the evidence column says so.
 
 | Area | Remaining check | Current evidence |
 | --- | --- | --- |
-| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L235) and [mutation evaluator](scripts/verify_all.py#L247) have no dedicated registered replacements. |
-| Verifier suite and cleanup gates | Fail verification when a suite or cleanup check fails, when containers remain, or when Git reports changes. A suite with skipped tests can still pass the return-code check. | The Docker listing timeout is mutated. [Verifier verdict and cleanup checks](scripts/verify_all.py#L287) lack focused cases for every failure outcome and skip policy. |
+| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L257) and [mutation evaluator](scripts/verify_all.py#L269) have no dedicated registered replacements. |
+| Verifier suite and cleanup gates | Fail verification when a suite exits nonzero, when its report is missing or invalid, when containers remain, or when Git reports changes. | Docker listing timeout and pytest skip detection are mutated. [Skip handling tests](tests/test_verifier.py#L90) cover test and collection skips in the two suites. [Other verdict paths](scripts/verify_all.py#L309) still lack focused regressions. |
 | Docker invocation validation | Validate the Python module form and all command arguments, enforce the image ID and timeout bounds, and reject duplicate input and artifact names. | The allowlist mutation checks the executable only. [Command behavior tests](tests/test_runner.py#L18) cover several malformed commands. [Run argument guards](mergelens/runner/__init__.py#L280) have no dedicated mutations for the rest. |
 | Isolated Docker setup | Check Unix socket string edge cases and the exact environment delivered to the container. Verify scratch inode and mount-option limits, logging size and rotation, and read-only input staging independently. | Endpoint, host environment, config inheritance, mount recursion, and scratch byte size are mutated. [Mocked create contract](tests/test_runner.py#L53), [input staging test](tests/test_runner.py#L256), and [live scratch check](tests/fixtures/toy/sandbox_checks.py#L10) cover several neighboring controls without dedicated replacements. |
 | Checkout staging | Verify descriptor-based entry identity, rejection of a changed root, and symlink handling during the copy. | Snapshot isolation, special files, and byte and entry limits are mutated. [Checkout copy](mergelens/runner/__init__.py#L145) has no focused regression for changes during staging. |
