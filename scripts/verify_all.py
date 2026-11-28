@@ -211,6 +211,17 @@ MUTATIONS = (
              '\n    check("git status clean", end.returncode == 0 and not end.stdout,',
              '\n    check("git status clean", end.returncode == 0,',
              "tests/test_verifier.py::test_verifier_rejects_dirty_git_status"),
+    Mutation("temporary directory cleanup verdict", "scripts/verify_all.py",
+             '\n        check("temporary copy cleanup", False,',
+             '\n        check("temporary copy cleanup", True,',
+             "tests/test_verifier.py::test_verifier_rejects_temporary_directory_cleanup_error"),
+    Mutation("initial Git status failure verdict", "scripts/verify_all.py",
+             "\n    if start.returncode:\n", "\n    if False:\n",
+             "tests/test_verifier.py::test_verifier_rejects_failed_git_status[initial]"),
+    Mutation("final Git status failure verdict", "scripts/verify_all.py",
+             '\n    check("git status clean", end.returncode == 0 and not end.stdout,',
+             '\n    check("git status clean", not end.stdout,',
+             "tests/test_verifier.py::test_verifier_rejects_failed_git_status[final]"),
 )
 
 
@@ -315,9 +326,11 @@ def main() -> int:
             failures.append(label)
 
     start = _run([*GIT, "status", "--porcelain"])
+    if start.returncode:
+        check("initial git status", False, _output(start))
     dirty = bool(start.returncode or start.stdout)
     if dirty:
-        print("Mutation checks use a temporary copy of the current workspace because git is dirty.", flush=True)
+        print("Mutation checks use a temporary copy because Git status did not confirm a clean workspace.", flush=True)
     cache = ROOT / ".pytest_cache"
     cache.mkdir(exist_ok=True)
     try:
