@@ -112,9 +112,16 @@ fresh checkout offline. [Lockfile](../uv.lock)
 
 The offline lock check passed, and a fresh WSL environment installed Typer
 0.27.0 from the wheelhouse even with an empty uv cache. Both `rank` and
-`report` CLI smoke tests passed. The full verifier at `2c78716` ended in
-`VERIFIED` with 271 default tests, four live Docker tests, all 61 mutation
-checks, zero skips, a clean worktree, and no leftover MergeLens containers.
+`report` CLI smoke tests passed.
+
+The WSL verifier at `ecc28d3` ended in `VERIFIED` with 275 default tests,
+4 live Docker tests, 65 mutation checks, and zero skips. The worktree was
+clean, and no MergeLens containers remained.
+
+Regression tests and mutation checks closed the four confirmed gaps:
+Recall@0, the bootstrap lower confidence endpoint, large-sample Wilcoxon,
+and the three-second preflight TCP timeout.
+[Closed test gaps](../TASK2.md#confirmed-test-gaps-now-covered)
 
 ### Earlier verification
 
