@@ -145,3 +145,81 @@ def test_expected_failure():
     else:
         assert result == 0
         assert lines[-1] == "VERIFIED"
+
+
+@pytest.fixture
+def run_verifier_verdict(tmp_path, monkeypatch, capsys):
+    valid_report = "<testsuites><testsuite /></testsuites>"
+
+    def run(*, suite="sandbox", report=valid_report, suite_exit=0, containers=(), git_status=b""):
+        git_outputs = iter((b"", git_status))
+
+        def run_git(argv):
+            assert argv == [*verify_all.GIT, "status", "--porcelain"]
+            return CompletedProcess(argv, 0, next(git_outputs), b"")
+
+        def run_suite(worktree, cache, *options):
+            suite_name = "sandbox" if options[-2:] == ("-m", "sandbox") else "default"
+            xml, exit_code = (report, suite_exit) if suite_name == suite else (valid_report, 0)
+            if xml is not None:
+                report_option = next(option for option in options if option.startswith("--junitxml="))
+                report_path = Path(report_option.removeprefix("--junitxml="))
+                report_path.write_text(xml, encoding="utf-8")
+            return CompletedProcess(options, exit_code, b"", b"")
+
+        monkeypatch.setattr(verify_all, "ROOT", tmp_path)
+        monkeypatch.setattr(verify_all, "MUTATIONS", ())
+        monkeypatch.setattr(verify_all, "_run", run_git)
+        monkeypatch.setattr(verify_all, "_pytest", run_suite)
+        monkeypatch.setattr(verify_all, "_snapshot", lambda path, dirty: path.mkdir())
+        monkeypatch.setattr(verify_all.SandboxRunner, "list_containers", lambda self: containers)
+
+        result = verify_all.main()
+        return result, capsys.readouterr().out.splitlines()
+
+    return run
+
+
+@pytest.mark.parametrize("suite", ["default", "sandbox"])
+@pytest.mark.parametrize(
+    ("report", "diagnostic"),
+    [
+        pytest.param(None, "could not read JUnit report:", id="missing"),
+        pytest.param("<testsuites>", "could not read JUnit report:", id="malformed"),
+        pytest.param("<other><testsuite /></other>", "invalid JUnit report", id="wrong-root"),
+        pytest.param("<testsuites />", "invalid JUnit report", id="missing-suite"),
+    ],
+)
+def test_verifier_rejects_missing_or_invalid_junit(run_verifier_verdict, suite, report, diagnostic):
+    result, lines = run_verifier_verdict(suite=suite, report=report)
+
+    assert result == 1
+    assert any(line.startswith(f"FAIL {suite} test suite — pytest exit 0, {diagnostic}") for line in lines)
+    assert lines[-1] == f"NOT VERIFIED — {suite} test suite"
+
+
+@pytest.mark.parametrize("suite", ["default", "sandbox"])
+def test_verifier_rejects_nonzero_suite_exit(run_verifier_verdict, suite):
+    result, lines = run_verifier_verdict(suite=suite, suite_exit=2)
+
+    assert result == 1
+    assert f"FAIL {suite} test suite — pytest exit 2" in lines
+    assert lines[-1] == f"NOT VERIFIED — {suite} test suite"
+
+
+def test_verifier_rejects_leftover_containers(run_verifier_verdict):
+    result, lines = run_verifier_verdict(containers=("mergelens-toy-container",))
+
+    assert result == 1
+    assert "FAIL no leftover MergeLens containers — mergelens-toy-container" in lines
+    assert "PASS git status clean" in lines
+    assert lines[-1] == "NOT VERIFIED — no leftover MergeLens containers"
+
+
+def test_verifier_rejects_dirty_git_status(run_verifier_verdict):
+    result, lines = run_verifier_verdict(git_status=b" M docs/STATUS.md\n")
+
+    assert result == 1
+    assert "FAIL git status clean — workspace has changes" in lines
+    assert "PASS no leftover MergeLens containers" in lines
+    assert lines[-1] == "NOT VERIFIED — git status clean"
