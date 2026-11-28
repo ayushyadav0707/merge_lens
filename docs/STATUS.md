@@ -117,9 +117,21 @@ The offline lock check passed, and a fresh WSL environment installed Typer
 0.27.0 from the wheelhouse even with an empty uv cache. Both `rank` and
 `report` CLI smoke tests passed.
 
-The WSL verifier at `c29c2a5` ended in `VERIFIED` with 303 default tests,
-4 live Docker tests, 80 mutation checks, and zero skips. The worktree was
+The WSL verifier at `4ea3f45` ended in `VERIFIED` with 317 default tests,
+4 live Docker tests, 103 mutation checks, and zero skips. The worktree was
 clean, and no MergeLens containers remained.
+
+The toy run `7eeba4df9d7e4e059505ef0c7309858e` accepted all 12 cases.
+Each of the 36 case and ranker combinations produced byte-identical CLI
+results across two invocations. The report command exported Markdown and
+JSON under report ID `d7cfc7432a6e4c7e970367ebeccd34d1`. The source artifact
+hashes remained unchanged and no containers remained after the benchmark.
+
+The verifier now checks runner argument and timeout validation, the exact
+container environment, cleanup after a timed-out create, and report source
+identity and export recovery. The report exporter encodes both documents
+before it creates the destination, so text that cannot be encoded as UTF-8
+fails before publication. [Mutation inventory](../TASK2.md#phase-0-mutation-inventory)
 
 Six mutation checks cover the archive data filter, nested link rejection,
 the single-site requirement, byte restoration, test identity, and pytest
