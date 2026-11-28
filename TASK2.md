@@ -22,6 +22,8 @@ MergeLens containers. [Verification details](docs/STATUS.md#offline-wheelhouse-a
 3. Fix the pytest warning "Skipping collection of '.hypothesis' directory" (a norecursedirs config issue). Explain the fix in one line.
 4. List every test that would still pass if its target code were deleted or returned a constant. Strengthen or delete them.
 
+[Phase 0 mutation inventory and remaining checks](#phase-0-mutation-inventory)
+
 ## Phase 1: rank command (PRD FR1 and FR2)
 Build mergelens rank with Typer on top of library functions (libraries never print or prompt; the CLI only formats). Inputs: repository path, base revision, head revision, ranker name, output format. It follows Architecture section 5, rank command:
 - Diff analysis describes the change from base to head.
@@ -61,3 +63,126 @@ Anything needing the v3.0 brief; anything touching a real repository, dataset or
 2. scripts/verify_all.sh output pasted verbatim, ending in VERIFIED.
 3. Updated docs/STATUS.md (what exists, how to run everything, known weaknesses, open questions) and docs/next-steps-real-cases.md.
 4. Final reply: files created, commit list, the VERIFIED line, the answer to Phase 0 item 1, every uncertainty. Do not start any real-project work.
+
+## Phase 0 mutation inventory
+
+This inventory addresses [Phase 0 items 2 and 4](#phase-0-audit-your-own-earlier-work)
+for the toy checkout at `72428e9`. It lists every replacement registered in
+`MUTATIONS`. The verifier applies each replacement in an isolated snapshot
+and requires its named test to fail. The gap table records controls that
+lack a dedicated registered replacement, including controls with ordinary
+unit, fixture, or live coverage. The final table records faults that
+survived focused tests. [Verifier registry](scripts/verify_all.py#L30)
+
+The 61 entries cover verifier plumbing (3), the sandbox runner (34), the
+case manifest (7), rankers (5), toy orchestration (3), metrics (2), stored
+inputs (2), the rank command library (3), and report rendering (2).
+
+### Registered mutations
+
+| Verifier mutation | Code site | Required failing test |
+| --- | --- | --- |
+| [snapshot link preservation](scripts/verify_all.py#L31) | [`scripts/verify_all.py:217`](scripts/verify_all.py#L217) | [`test_dirty_snapshot_copies_without_following_links`](tests/test_verifier.py#L22) |
+| [snapshot source link rejection](scripts/verify_all.py#L35) | [`scripts/verify_all.py:211`](scripts/verify_all.py#L211) | [`test_dirty_snapshot_refuses_linked_source_root`](tests/test_verifier.py#L38) |
+| [verifier Docker timeout](scripts/verify_all.py#L38) | [`scripts/verify_all.py:299`](scripts/verify_all.py#L299) | [`test_docker_listing_timeout_still_prints_final_verdict`](tests/test_verifier.py#L64) |
+| [network flag](scripts/verify_all.py#L42) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [local image pull policy](scripts/verify_all.py#L43) | [`mergelens/runner/__init__.py:330`](mergelens/runner/__init__.py#L330) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [memory limit](scripts/verify_all.py#L44) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [swap limit](scripts/verify_all.py#L45) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [CPU limit](scripts/verify_all.py#L46) | [`mergelens/runner/__init__.py:331`](mergelens/runner/__init__.py#L331) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [non-root user](scripts/verify_all.py#L47) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [read-only root](scripts/verify_all.py#L48) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [read-only mount](scripts/verify_all.py#L49) | [`mergelens/runner/__init__.py:322`](mergelens/runner/__init__.py#L322) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [repository mount recursion](scripts/verify_all.py#L50) | [`mergelens/runner/__init__.py:322`](mergelens/runner/__init__.py#L322) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [input mount recursion](scripts/verify_all.py#L52) | [`mergelens/runner/__init__.py:324`](mergelens/runner/__init__.py#L324) | [`test_inputs_are_bounded_and_mounted_as_private_read_only_copies`](tests/test_runner.py#L256) |
+| [private checkout snapshot](scripts/verify_all.py#L54) | [`mergelens/runner/__init__.py:314`](mergelens/runner/__init__.py#L314) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [snapshot byte cap](scripts/verify_all.py#L56) | [`mergelens/runner/__init__.py:184`](mergelens/runner/__init__.py#L184) | [`test_rejects_checkout_over_snapshot_budget[MAX_CHECKOUT_BYTES-byte]`](tests/test_runner.py#L314) |
+| [snapshot entry cap](scripts/verify_all.py#L58) | [`mergelens/runner/__init__.py:165`](mergelens/runner/__init__.py#L165) | [`test_rejects_checkout_over_snapshot_budget[MAX_CHECKOUT_ENTRIES-entry]`](tests/test_runner.py#L314) |
+| [reject special checkout files](scripts/verify_all.py#L60) | [`mergelens/runner/__init__.py:190`](mergelens/runner/__init__.py#L190) | [`test_socket_inode_is_refused_before_mount`](tests/test_runner.py#L189) |
+| [scratch size](scripts/verify_all.py#L63) | [`mergelens/runner/__init__.py:337`](mergelens/runner/__init__.py#L337) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [Docker host environment allowlist](scripts/verify_all.py#L64) | [`mergelens/runner/__init__.py:99`](mergelens/runner/__init__.py#L99) | [`test_docker_client_does_not_inherit_host_configuration`](tests/test_runner.py#L155) |
+| [isolated Docker configuration](scripts/verify_all.py#L67) | [`mergelens/runner/__init__.py:102`](mergelens/runner/__init__.py#L102) | [`test_docker_client_does_not_inherit_host_configuration`](tests/test_runner.py#L155) |
+| [local Docker endpoint](scripts/verify_all.py#L70) | [`mergelens/runner/__init__.py:95`](mergelens/runner/__init__.py#L95) | [`test_docker_client_refuses_nonlocal_endpoints`](tests/test_runner.py#L182) |
+| [drop container capabilities](scripts/verify_all.py#L72) | [`mergelens/runner/__init__.py:332`](mergelens/runner/__init__.py#L332) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [disallow new privileges](scripts/verify_all.py#L73) | [`mergelens/runner/__init__.py:333`](mergelens/runner/__init__.py#L333) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [PID limit](scripts/verify_all.py#L74) | [`mergelens/runner/__init__.py:333`](mergelens/runner/__init__.py#L333) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [extra mount](scripts/verify_all.py#L75) | [`mergelens/runner/__init__.py:337`](mergelens/runner/__init__.py#L337) | [`test_docker_create_limits_and_copies_outputs`](tests/test_runner.py#L53) |
+| [allowlist check](scripts/verify_all.py#L77) | [`mergelens/runner/__init__.py:283`](mergelens/runner/__init__.py#L283) | [`test_refuses_disallowed_command_before_docker[command1]`](tests/test_runner.py#L18) |
+| [safe artifact names](scripts/verify_all.py#L79) | [`mergelens/runner/__init__.py:295`](mergelens/runner/__init__.py#L295) | [`test_refuses_unsafe_artifact_names`](tests/test_runner.py#L218) |
+| [output path isolation](scripts/verify_all.py#L81) | [`mergelens/runner/__init__.py:300`](mergelens/runner/__init__.py#L300) | [`test_rejects_output_inside_repository`](tests/test_runner.py#L228) |
+| [unambiguous bind paths](scripts/verify_all.py#L83) | [`mergelens/runner/__init__.py:302`](mergelens/runner/__init__.py#L302) | [`test_rejects_ambiguous_bind_paths`](tests/test_runner.py#L237) |
+| [combined Docker capture cap](scripts/verify_all.py#L86) | [`mergelens/runner/__init__.py:125`](mergelens/runner/__init__.py#L125) | [`test_caps_combined_client_capture`](tests/test_runner.py#L247) |
+| [bounded input staging](scripts/verify_all.py#L88) | [`mergelens/runner/__init__.py:207`](mergelens/runner/__init__.py#L207) | [`test_inputs_are_bounded_and_mounted_as_private_read_only_copies`](tests/test_runner.py#L256) |
+| [cumulative artifact export cap](scripts/verify_all.py#L92) | [`mergelens/runner/__init__.py:411`](mergelens/runner/__init__.py#L411) | [`test_rejects_artifact_over_total_budget`](tests/test_runner.py#L303) |
+| [refuse symbolic artifacts](scripts/verify_all.py#L96) | [`mergelens/runner/__init__.py:51`](mergelens/runner/__init__.py#L51) | [`test_artifact_reader_refuses_links[symbolic]`](tests/test_runner.py#L285) |
+| [refuse hard-linked artifacts](scripts/verify_all.py#L100) | [`mergelens/runner/__init__.py:56`](mergelens/runner/__init__.py#L56) | [`test_artifact_reader_refuses_links[hard]`](tests/test_runner.py#L285) |
+| [operation deadline](scripts/verify_all.py#L102) | [`mergelens/runner/__init__.py:140`](mergelens/runner/__init__.py#L140) | [`test_expired_deadline_does_not_start_container`](tests/test_runner.py#L326) |
+| [cleanup daemon failure](scripts/verify_all.py#L104) | [`mergelens/runner/__init__.py:368`](mergelens/runner/__init__.py#L368) | [`test_cleanup_failure_is_reported[daemon busy]`](tests/test_runner.py#L337) |
+| [cleanup timeout](scripts/verify_all.py#L106) | [`mergelens/runner/__init__.py:367`](mergelens/runner/__init__.py#L367) | [`test_cleanup_failure_is_reported[timeout]`](tests/test_runner.py#L337) |
+| [duplicate case_id check](scripts/verify_all.py#L108) | [`mergelens/bench/manifest.py:138`](mergelens/bench/manifest.py#L138) | [`test_append_keeps_existing_bytes_and_rejects_duplicate_id`](tests/test_manifest.py#L162) |
+| [accepted reverse patch success](scripts/verify_all.py#L111) | [`mergelens/bench/manifest.py:77`](mergelens/bench/manifest.py#L77) | [`test_accepted_case_requires_successful_reverse_patch`](tests/test_manifest.py#L83) |
+| [duplicate JSON key](scripts/verify_all.py#L114) | [`mergelens/bench/manifest.py:95`](mergelens/bench/manifest.py#L95) | [`test_invalid_line_reports_its_number_and_prevents_append[bad_line5-duplicate JSON key.*case_id]`](tests/test_manifest.py#L209) |
+| [duplicate saved case_id](scripts/verify_all.py#L118) | [`mergelens/bench/manifest.py:113`](mergelens/bench/manifest.py#L113) | [`test_duplicate_existing_case_id_reports_its_line_and_rejects_append`](tests/test_manifest.py#L222) |
+| [manifest read lock](scripts/verify_all.py#L121) | [`mergelens/bench/manifest.py:124`](mergelens/bench/manifest.py#L124) | [`test_manifest_respects_an_independently_held_file_lock[read]`](tests/test_manifest_locking.py#L27) |
+| [manifest shared reader](scripts/verify_all.py#L124) | [`mergelens/bench/manifest.py:124`](mergelens/bench/manifest.py#L124) | [`test_manifest_read_can_share_an_independently_held_lock`](tests/test_manifest_locking.py#L45) |
+| [manifest append lock](scripts/verify_all.py#L127) | [`mergelens/bench/manifest.py:135`](mergelens/bench/manifest.py#L135) | [`test_manifest_respects_an_independently_held_file_lock[append]`](tests/test_manifest_locking.py#L27) |
+| [leakage guard](scripts/verify_all.py#L130) | [`mergelens/rankers/__init__.py:201`](mergelens/rankers/__init__.py#L201) | [`test_leakage_guard_blocks_changed_outcomes_when_ranking_file_missing`](tests/test_rankers.py#L72) |
+| [ranking file hash](scripts/verify_all.py#L132) | [`mergelens/rankers/__init__.py:161`](mergelens/rankers/__init__.py#L161) | [`test_leakage_guard_detects_modified_saved_file`](tests/test_rankers.py#L87) |
+| [pre-ranking outcome read](scripts/verify_all.py#L135) | [`mergelens/bench/toy.py:227`](mergelens/bench/toy.py#L227) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
+| [APFD formula](scripts/verify_all.py#L138) | [`mergelens/evalkit/__init__.py:27`](mergelens/evalkit/__init__.py#L27) | [`test_apfd_uses_first_positive_position_and_half_test_correction`](tests/test_evalkit.py#L10) |
+| [bootstrap interval](scripts/verify_all.py#L141) | [`mergelens/evalkit/__init__.py:116`](mergelens/evalkit/__init__.py#L116) | [`test_bootstrap_interval_uses_percentiles_of_resampled_means`](tests/test_evalkit.py#L70) |
+| [tie-break rule](scripts/verify_all.py#L144) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
+| [coverage duration tie-break](scripts/verify_all.py#L147) | [`mergelens/rankers/__init__.py:86`](mergelens/rankers/__init__.py#L86) | [`test_coverage_ties_break_by_duration_then_identifier`](tests/test_rankers.py#L16) |
+| [rank coverage provenance](scripts/verify_all.py#L150) | [`mergelens/features/stored.py:114`](mergelens/features/stored.py#L114) | [`test_rank_uses_collection_revision_when_saved_head_moves`](tests/test_rank_command.py#L114) |
+| [rank input content hash](scripts/verify_all.py#L153) | [`mergelens/features/stored.py:73`](mergelens/features/stored.py#L73) | [`test_detects_changed_input_bytes`](tests/test_stored_rank_inputs.py#L166) |
+| [publish rank input provenance](scripts/verify_all.py#L156) | [`mergelens/bench/toy.py:218`](mergelens/bench/toy.py#L218) | [`test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths`](tests/test_toy_benchmark.py#L124) |
+| [rank permutation](scripts/verify_all.py#L159) | [`mergelens/rank.py:35`](mergelens/rank.py#L35) | [`test_rank_rejects_non_permutation`](tests/test_rank_command.py#L139) |
+| [rank deterministic tie-break](scripts/verify_all.py#L162) | [`mergelens/rank.py:40`](mergelens/rank.py#L40) | [`test_toy_rank_matches_snapshot_and_is_byte_deterministic`](tests/test_rank_command.py#L44) |
+| [rank explanations](scripts/verify_all.py#L165) | [`mergelens/rank.py:37`](mergelens/rank.py#L37) | [`test_rank_rejects_missing_reasons[reasons0]`](tests/test_rank_command.py#L145) |
+| [toy report label](scripts/verify_all.py#L168) | [`mergelens/report/toy.py:18`](mergelens/report/toy.py#L18) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
+| [toy report exact commits](scripts/verify_all.py#L171) | [`mergelens/report/toy.py:105`](mergelens/report/toy.py#L105) | [`test_toy_report_markdown_matches_snapshot`](tests/test_report_command.py#L60) |
+| [changed-file tie-break](scripts/verify_all.py#L174) | [`mergelens/rankers/__init__.py:73`](mergelens/rankers/__init__.py#L73) | [`test_changed_file_ties_break_by_identifier`](tests/test_rankers.py#L50) |
+| [random average](scripts/verify_all.py#L177) | [`mergelens/bench/toy.py:244`](mergelens/bench/toy.py#L244) | [`test_toy_pipeline_persists_rankings_before_changed_run_and_reports`](tests/test_toy_benchmark.py#L96) |
+
+### Uncovered or partially covered checks
+
+Each row identifies coverage still missing from the registered mutations.
+Where a focused assertion is also missing, the evidence column says so.
+
+| Area | Remaining check | Current evidence |
+| --- | --- | --- |
+| Verifier snapshot and mutation verdict | Safe clean-commit archive extraction, nested link rejection, byte restoration on test failure, and rejection of missing, ambiguous, or unrelated mutation failures. | Dirty nested links have a [behavior test](tests/test_verifier.py#L51). The [clean archive](scripts/verify_all.py#L223) and [mutation evaluator](scripts/verify_all.py#L235) have no dedicated registered replacements. |
+| Verifier suite and cleanup gates | Fail verification when a suite or cleanup check fails, when containers remain, or when Git reports changes. A suite with skipped tests can still pass the return-code check. | The Docker listing timeout is mutated. [Verifier verdict and cleanup checks](scripts/verify_all.py#L275) lack focused cases for every failure outcome and skip policy. |
+| Docker invocation validation | Validate the Python module form and all command arguments, enforce the image ID and timeout bounds, and reject duplicate input and artifact names. | The allowlist mutation checks the executable only. [Command behavior tests](tests/test_runner.py#L18) cover several malformed commands. [Run argument guards](mergelens/runner/__init__.py#L280) have no dedicated mutations for the rest. |
+| Isolated Docker setup | Check Unix socket string edge cases and the exact environment delivered to the container. Verify scratch inode and mount-option limits, logging size and rotation, and read-only input staging independently. | Endpoint, host environment, config inheritance, mount recursion, and scratch byte size are mutated. [Mocked create contract](tests/test_runner.py#L53), [input staging test](tests/test_runner.py#L256), and [live scratch check](tests/fixtures/toy/sandbox_checks.py#L10) cover several neighboring controls without dedicated replacements. |
+| Checkout staging | Verify descriptor-based entry identity, rejection of a changed root, and symlink handling during the copy. | Snapshot isolation, special files, and byte and entry limits are mutated. [Checkout copy](mergelens/runner/__init__.py#L145) has no focused regression for changes during staging. |
+| Docker lifecycle | Check failed image lookup or create, startup classification, inspection errors and invalid state, OOM handling, and artifact suppression on unsuccessful runs. | [Runner status tests](tests/test_runner.py#L106) and [live timeout and OOM tests](tests/test_runner.py#L375) cover behavior. [Lifecycle transitions](mergelens/runner/__init__.py#L344) have no separate mutations for those branches. |
+| Cleanup after uncertain creation | Check removal of volumes, cleanup after a timed-out create, and benign handling when the container is already absent. | Cleanup errors and the deadline are mutated. [Removal path](mergelens/runner/__init__.py#L362) has no dedicated checks for removal arguments or those recovery cases. |
+| Artifact I/O | Check the in-container read limit, regular-file validation, invalid exported data, and preservation of the destination on export failure. | Name/path rules, link rejection, and aggregate limits are mutated. [Export helper](mergelens/runner/__init__.py#L42) and [host decoder](mergelens/runner/__init__.py#L396) lack dedicated replacements for these neighboring checks. |
+| Case manifest schema | Validate status and exclusion reasons, nonempty identity fields, strict scalar types, line diagnostics for malformed rows, and preservation of existing bytes on a failed append. | [Manifest behavior tests](tests/test_manifest.py#L59) exercise these cases. Registered checks target accepted reverse-patch success, duplicates, and lock modes. |
+| Other saved records | Verify compound-key validation, strict JSONL parsing, parallel rank columns, append ordering, and file locks for test, feature, rank, and run records. | [Record tests](tests/test_records.py#L8) exercise schema and append cases. [Record storage](mergelens/bench/records.py#L177) has no dedicated mutations. |
+| Reverse patch and Git revision analysis | Check path confinement, unchanged source checkouts, failure cleanup, committed-base coordinates, and the Git subprocess restrictions that keep reads local. | [Reproduction tests](tests/test_reproduce.py#L16), [patch analysis tests](tests/test_analysis.py#L9), and [revision tests](tests/test_revision_analysis.py#L56) cover these behaviors without dedicated mutations. |
+| Collection and coverage | Check malformed or mismatched test observations, duration and outcome validation, exact node IDs, and filtering of coverage paths and contexts. | [Collection test](tests/test_collection.py#L8) exercises the positive join and [stored-input test](tests/test_stored_rank_inputs.py#L132) exercises invalid coverage. [Observation parsing](mergelens/bench/collection.py#L49) and [coverage context filtering](mergelens/bench/collection.py#L132) lack dedicated registered replacements. |
+| Stability and labels | Check the three-run classifications, Setting A eligibility, fixed duration calibration, overlay safety, and completeness of reversed outcomes. | [Labelling tests](tests/test_labelling.py#L27) cover representative behavior. [Outcome rejection](mergelens/bench/labelling.py#L88) and the other labelling guards have no dedicated mutations. |
+| Ranking receipt and sequencing | Verify required files and settings, run and case identity, path canonicalization, semantic agreement among rankings and permutations, and persistence before outcomes. | Guard failure, content hash, and early outcome read are mutated. [Receipt tests](tests/test_rankers.py#L72) cover missing or changed files and unrelated receipts. The [individual receipt checks](mergelens/rankers/__init__.py#L154) lack dedicated replacements. |
+| Stored inputs and CLI | Check provenance shape, duplicate keys, missing files, path links, exclusive publication, actual CLI dispatch, and error exit codes. | Base, content hashes, provenance publication, permutation, ID ties, and reasons are mutated. [Stored-input tests](tests/test_stored_rank_inputs.py#L140) and [real Typer smoke tests](tests/test_rank_command.py#L168) cover behavior without mutations for those remaining cases. |
+| Baseline scores and repeatability | Independently check feature values, fixed-data inputs, score direction, and deterministic seed behavior for the baseline rankers. | [Ranker tests](tests/test_rankers.py#L16) exercise representative scores and reproducibility. The registered tests perturb ties and the number of random orders averaged. |
+| Metric definitions and statistics | Check Recall@K boundaries, time-budget inclusion, undefined cases, bootstrap lower endpoint and interpolation, and Wilcoxon signs, ties, and the large-sample branch. | [Metric tests](tests/test_evalkit.py#L17) cover the ordinary definitions, zero positives, and small exact comparisons. Only APFD and the bootstrap upper endpoint have dedicated metric mutations. See the confirmed survivors below. |
+| Report export | Independently check Markdown head commit, JSON commit and label, completion and source identity, destination exclusivity, and recovery from a partial write. | The mutations target the Markdown label and base commit. [Report schema and repeat-export tests](tests/test_report_command.py#L66) cover much of the remaining behavior. [Partial-write cleanup](mergelens/report/toy.py#L153) has no focused test. |
+| Preflight | Verify the resource thresholds at their exact boundaries, offline interpreter handling, one bounded TCP connection, and host versus Docker Desktop disk reporting. | [Preflight tests](tests/test_preflight.py#L67) exercise healthy and failing probes and connection count. They miss omission of the timeout, as confirmed below. No preflight mutations are registered. |
+| Toy adapter | Check accepted and excluded manifest rows, actual observed counts, reverse-patch identity, and adapter use by the pipeline. | [Adapter tests](tests/test_dataset_adapter.py#L12) and the [live toy pipeline](tests/test_toy_benchmark.py#L207) exercise behavior. No adapter mutations are registered. |
+
+### Confirmed surviving changes
+
+These focused checks ran in a disposable copy. The preflight suite used
+a fake socket. Each faulty change left the listed tests green.
+
+| Check | Fault that the tests missed | Result |
+| --- | --- | --- |
+| [Recall@0](mergelens/evalkit/__init__.py#L58) | Treated a zero cutoff as one. The test data starts at a cutoff of one. | [Metric suite](tests/test_evalkit.py) passed all 9 tests. |
+| [Bootstrap lower endpoint](mergelens/evalkit/__init__.py#L115) | Used the minimum input value as the lower confidence endpoint. The fixtures expect the same value for that endpoint. | [Metric suite](tests/test_evalkit.py) passed all 9 tests. |
+| [Large-sample Wilcoxon](mergelens/evalkit/__init__.py#L161) | Returned a constant p-value above 50 nonzero pairs. The tests exercise smaller inputs. | [Metric suite](tests/test_evalkit.py) passed all 9 tests. |
+| [Preflight TCP timeout](scripts/preflight.py#L62) | Omitted timeout configuration. The fixture checks the timeout value only if the setter is called. | [Preflight suite](tests/test_preflight.py) passed all 3 tests. |
+
+The survivors and uncovered checks remain test follow-ups. This inventory
+records the audit findings for the toy repository.
