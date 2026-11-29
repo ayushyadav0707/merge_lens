@@ -1,0 +1,88 @@
+# MergeLens substitute brief
+
+**Status** DRAFT for review, 28 November 2026. The project owner approves
+the brief, the pinned inventory, and the start of the real-case gate.
+
+## Dataset and projects
+
+- Proposed primary dataset is BugsInPy. Use the local checkout at
+  `external/BugsInPy` and the full dataset commit in the case inventory.
+  Read the inventory from that commit and keep the pin fixed for the gate.
+- Proposed pilot projects are Scrapy and FastAPI. The third project for the
+  later sample is an owner decision after the gate.
+- PyBugHive is a proposed fallback. Check dataset availability and licence
+  terms, record the approved local source and artifact retention terms,
+  and get separate approval before switching datasets.
+- Confirm whether “FastAPI #4” refers to BugsInPy project `fastapi`, bug ID
+  `4`, before planning that single case.
+
+## Case selection and replacement
+
+- Sort numeric bug IDs in ascending order within each project at the
+  pinned commit. List the first five as primary candidates and the next
+  five available IDs as reserves. Review and approve both lists before any
+  attempts. The five-reserve cap is proposed for review.
+- Attempt the five primary candidates in order. If an attempt ends in a
+  documented exclusion, use the next reserve in ascending ID order after
+  the primary queue. Each reserve replaces one excluded case. An excluded
+  reserve also leaves a vacancy that the next reserve can fill.
+- Keep every attempt, exclusion reason, and diagnostic log. Stop each
+  project at five reproduced cases, when the approved reserve queue is
+  exhausted, or at the day-21 hard stop, whichever comes first. Expect
+  at most ten distinct attempts per project. Changes to the pin, queue,
+  or retry rule require owner approval and a decision-log entry.
+- Count each accepted project and bug ID once. A reproduced case has a
+  successful reverse patch, stable tests, and at least one qualifying
+  failure in Setting B. Setting A positive-label yield is recorded separately.
+
+## Per-case time limits
+
+| Clock | Proposed limit | Start and stop |
+| --- | --- | --- |
+| Setup | 60 minutes wall-clock | Start when environment preparation for that case begins. End when the pinned environment is ready for the runner. Include checkout preparation, build work, and diagnosis in this clock. |
+| Dependency installation | 15 minutes cumulative wall-clock within setup | Count dependency installation during the image build. Stop at 15 minutes of installation or at the setup deadline, whichever comes first. |
+| Sandbox case run | 30 minutes wall-clock | Start when the prepared case enters the sandbox runner. Use the existing case budget for baseline runs, collection, and reversed-state testing. |
+
+The setup and sandbox clocks allow at most 90 minutes per attempt. The
+15-minute installation clock runs within the setup clock.
+
+Record a breached cap as `timeout` and name the clock that expired. If the
+build or installation fails before its cap, record `install failed` and
+preserve the error details. Use the allowed manifest reasons for later
+exclusions. Store the measured phase and elapsed time in the attempt log,
+and leave unmeasured manifest fields null where the schema permits them.
+[Existing timebox and exclusion procedure](next-steps-real-cases.md#per-case-timebox-and-exclusions)
+
+## Settings and metrics
+
+- Setting A uses stable tests that existed at the buggy revision and are
+  unchanged. Setting B uses all stable tests. Setting M awaits separate
+  approval after the gate.
+- The proposed primary result is APFD in Setting A against all baselines.
+  Recall@K, recall at time budget, time to first failure, and missed-failure
+  rate use the provisional toy definitions until the owner approves the
+  analysis plan on day 12.
+- Compute ranking inputs from the fixed revision and save rankings before
+  collecting reversed-state outcomes. Resolve split rules and metric
+  cutoffs in the approved plan. [Evaluation and provisional definitions](STATUS.md#step-7-evaluation)
+
+## Day-21 gate
+
+The proposed minimum sample is ten reproduced cases across the two pilot
+projects. Close the gate on day 21. Apply the STOP or SWITCH condition first,
+then assess GO or ADJUST. [Project workflow](MergeLens%20Workflow.md)
+
+| Decision | Proposed condition |
+| --- | --- |
+| GO | The minimum sample is met and at least six reproduced cases have a positive label in Setting A. The six-case threshold needs owner approval. |
+| ADJUST | The minimum sample is met and Setting A yield is below the approved threshold. The owner decides whether to narrow the question or revise the evaluation. |
+| STOP or SWITCH | The minimum sample is unmet at day 21, or setup is still the main activity. The owner decides whether to switch projects. |
+
+## Approval and handoff
+
+The owner approves the substitute brief, the dataset commit and inventory,
+the project choices, and any build-time network sources. Inventory preparation
+reads tracked metadata from the local dataset commit. After the inventory is
+ready, review the reproduction plan for the single confirmed case before
+authorizing a run. The owner freezes the analysis plan and makes the final
+gate decision.
