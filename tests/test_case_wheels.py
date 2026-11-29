@@ -2,6 +2,8 @@ import base64
 import hashlib
 import json
 import shutil
+import tarfile
+from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
@@ -115,12 +117,77 @@ def test_wrapper_uses_a_private_wheelhouse_and_an_exact_image(tmp_path):
         run_lock(Runner(), "resolve", wheels, pins, wheels / "nested", image)
 
 
-def generated_wheel(directory, name, version, requirements=()):
+def test_source_build_preserves_wheel_filename_and_provenance(tmp_path):
+    from scripts.lock_case_dependencies import run_source_build
+
+    image = "sha256:" + "b" * 64
+    source = tmp_path / "fixture-1.0.tar.gz"
+    source.write_bytes(b"generated source")
+    wheels = tmp_path / "tools"
+    wheels.mkdir()
+    bundle = tmp_path / "tool-lock"
+    bundle.mkdir()
+    for name in ("requirements.lock", "wheel-lock.json"):
+        (bundle / name).write_text("fixture")
+    output = tmp_path / "build"
+    filename = "fixture-1.0-py3-none-any.whl"
+    contents = b"generated wheel"
+
+    class Runner:
+        def run(self, command, repository, destination, **kwargs):
+            assert command == ["python", "-m", "case_wheels", "build", image, source.name, sha(source.read_bytes())]
+            assert (repository / "source" / source.name).read_bytes() == source.read_bytes()
+            assert kwargs["artifacts"] == ("built-wheel.whl", "source-build.json")
+            destination.mkdir()
+            (destination / "built-wheel.whl").write_bytes(contents)
+            (destination / "source-build.json").write_text(json.dumps({
+                "filename": filename, "wheel_sha256": sha(contents), "source_sha256": sha(source.read_bytes()),
+            }))
+            return SandboxResult(SandboxStatus.COMPLETED, 0, "", "")
+
+    wheel = run_source_build(Runner(), wheels, bundle, source, sha(source.read_bytes()), output, image)
+
+    assert wheel == output / "artifacts" / filename
+    assert wheel.read_bytes() == contents
+    assert not (wheel.parent / "built-wheel.whl").exists()
+    with pytest.raises(ValueError, match="SHA-256"):
+        run_source_build(Runner(), wheels, bundle, source, "not-a-hash", tmp_path / "bad", image)
+
+
+@pytest.mark.parametrize("filename,digest_ok", [("../escaped.whl", True), ("fixture-1.0-py3-none-any.whl", False)])
+def test_source_build_rejects_inconsistent_output_receipt(tmp_path, filename, digest_ok):
+    from scripts.lock_case_dependencies import run_source_build
+
+    source = tmp_path / "fixture-1.0.zip"
+    source.write_bytes(b"source")
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    for name in ("requirements.lock", "wheel-lock.json"):
+        (bundle / name).touch()
+
+    class Runner:
+        def run(self, command, repository, destination, **kwargs):
+            destination.mkdir()
+            (destination / "built-wheel.whl").write_bytes(b"wheel")
+            (destination / "source-build.json").write_text(json.dumps({
+                "filename": filename, "wheel_sha256": sha(b"wheel") if digest_ok else "0" * 64,
+                "source_sha256": sha(b"source"),
+            }))
+            return SandboxResult(SandboxStatus.COMPLETED, 0, "", "")
+
+    with pytest.raises(ValueError, match="wheel filename|wheel SHA-256"):
+        run_source_build(Runner(), tools, bundle, source, sha(b"source"), tmp_path / "output", "sha256:" + "b" * 64)
+    assert not (tmp_path / "output/escaped.whl").exists()
+
+
+def generated_wheel(directory, name, version, requirements=(), module_contents=None):
     module = name.replace("-", "_")
     stem = f"{module}-{version}"
     info = f"{stem}.dist-info"
     files = {
-        f"{module}.py": f"VERSION = {version!r}\n".encode(),
+        f"{module}.py": module_contents if module_contents is not None else f"VERSION = {version!r}\n".encode(),
         f"{info}/METADATA": (
             f"Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n"
             + "".join(f"Requires-Dist: {item}\n" for item in requirements) + "\n"
@@ -138,6 +205,100 @@ def generated_wheel(directory, name, version, requirements=()):
         for path, contents in files.items():
             archive.writestr(ZipInfo(path), contents)
     return wheel
+
+
+BUILD_BACKEND = b'''
+import base64
+import hashlib
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo
+
+
+def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
+    stem = "source_fixture-1.0"
+    info = stem + ".dist-info"
+    files = {
+        "source_fixture.py": Path("source_fixture.py").read_bytes(),
+        info + "/METADATA": b"Metadata-Version: 2.1\\nName: source-fixture\\nVersion: 1.0\\n\\n",
+        info + "/WHEEL": b"Wheel-Version: 1.0\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n\\n",
+    }
+    record = []
+    for path, content in files.items():
+        value = base64.urlsafe_b64encode(hashlib.sha256(content).digest()).rstrip(b"=").decode("ascii")
+        record.append(f"{path},sha256={value},{len(content)}")
+    record.append(info + "/RECORD,,")
+    files[info + "/RECORD"] = ("\\n".join(record) + "\\n").encode()
+    filename = stem + "-py3-none-any.whl"
+    with ZipFile(Path(wheel_directory) / filename, "w") as archive:
+        for path, content in files.items():
+            archive.writestr(ZipInfo(path), content)
+    return filename
+'''
+
+
+def generated_sdist(directory, backend_version):
+    directory.mkdir()
+    source = directory / "source-fixture-1.0.tar.gz"
+    with tarfile.open(source, "w:gz") as archive:
+        files = {
+            "pyproject.toml": (
+                f'[build-system]\nrequires = ["fixture-backend=={backend_version}"]\n'
+                'build-backend = "fixture_backend"\n'
+            ).encode(),
+            "source_fixture.py": b"RESULT = 42\n",
+        }
+        for path, content in files.items():
+            info = tarfile.TarInfo("source-fixture-1.0/" + path)
+            info.size = len(content)
+            archive.addfile(info, BytesIO(content))
+    return source
+
+
+@pytest.mark.legacy_lock
+def test_live_offline_source_build_with_locked_backend(tmp_path):
+    from scripts.case_wheels import LockError
+    from scripts.lock_case_dependencies import run_lock, run_source_build
+
+    harness = Path(__file__).resolve().parents[1] / "docs/environment-locks/python-3.8.3-legacy-harness.json"
+    image = json.loads(harness.read_text())["image_id"]
+    runner = SandboxRunner()
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    generated_wheel(tools, "fixture-backend", "1.0", module_contents=BUILD_BACKEND)
+    pins = tmp_path / "tools.txt"
+    pins.write_text("fixture-backend==1.0\n")
+    bundle = run_lock(runner, "resolve", tools, pins, tmp_path / "tools-lock", image)
+    source = generated_sdist(tmp_path / "source", "1.0")
+    source_digest = sha(source.read_bytes())
+    wheel = run_source_build(runner, tools, bundle, source, source_digest, tmp_path / "built", image)
+    receipt = json.loads((wheel.parent / "source-build.json").read_text())
+    assert receipt["source_sha256"] == source_digest
+    assert receipt["build_lock_sha256"] == sha((bundle / "requirements.lock").read_bytes())
+    assert receipt["wheel_sha256"] == sha(wheel.read_bytes())
+    assert receipt["target"]["markers"]["python_full_version"] == "3.8.3"
+    with ZipFile(wheel) as archive:
+        assert archive.read("source_fixture.py") == b"RESULT = 42\n"
+
+    runtime_wheels = tmp_path / "runtime-wheels"
+    runtime_wheels.mkdir()
+    shutil.copyfile(wheel, runtime_wheels / wheel.name)
+    runtime_pins = tmp_path / "runtime.txt"
+    runtime_pins.write_text("source-fixture==1.0\n")
+    runtime_lock = run_lock(runner, "resolve", runtime_wheels, runtime_pins, tmp_path / "runtime-lock", image)
+    proof = run_lock(runner, "verify", runtime_wheels, runtime_lock, tmp_path / "runtime-verified", image)
+    assert json.loads((proof / "verified-lock.json").read_text())["wheel_count"] == 1
+
+    with pytest.raises(LockError):
+        run_source_build(runner, tools, bundle, source, "0" * 64, tmp_path / "wrong-source", image)
+    assert "Source SHA-256 mismatch" in (tmp_path / "wrong-source/execution.json").read_text()
+    assert not list((tmp_path / "wrong-source/artifacts").iterdir())
+
+    other = generated_sdist(tmp_path / "missing-backend", "2.0")
+    with pytest.raises(LockError):
+        run_source_build(runner, tools, bundle, other, sha(other.read_bytes()), tmp_path / "wrong-tools", image)
+    assert "fixture-backend==2.0" in (tmp_path / "wrong-tools/execution.json").read_text()
+    assert not list((tmp_path / "wrong-tools/artifacts").iterdir())
+    assert not runner.list_containers()
 
 
 @pytest.mark.legacy_lock
