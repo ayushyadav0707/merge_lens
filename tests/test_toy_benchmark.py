@@ -458,3 +458,86 @@ def test_live_toy_pipeline_reproduces_one_regression(tmp_path):
     assert outcome.exclusion is None, outcome.details
     assert outcome.label_counts == {"A": 1, "B": 2}
     assert outcome.metrics["A"]["coverage-based"].recall_at_k == 1
+
+
+@pytest.mark.parametrize("positive", [True, False])
+def test_staged_report_replays_saved_metrics_and_exclusions(tmp_path, positive):
+    from mergelens.bench.pilot import run_staged_pilot
+    from mergelens.report.case import write_case_report
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    runner = ScriptedRunner(replace(source, directory=case.directory), positive=positive)
+    outcome = run_staged_pilot(runner, case, run_id="report-fixture", revision=REVISION, lockfile=lockfile)
+    commands = runner.calls[:]
+    destination = write_case_report(case.directory, tmp_path / "export")
+    again = write_case_report(case.directory, tmp_path / "repeat")
+    report = json.loads((destination / "report.json").read_text())
+
+    assert report["data"] == "TOY DATA" and report["source_run"]["run_id"] == "report-fixture"
+    assert report["case"]["status"] == ("accepted" if positive else "excluded")
+    assert report["case"]["fixed_commit"] == case.identity.fixed_commit
+    assert report["case"]["image_digest"] == IMAGE_ID
+    for setting, details in report["settings"].items():
+        assert details["positives"] == outcome.label_counts[setting]
+        for name, result in details["rankers"].items():
+            expected = outcome.metrics[setting][name]
+            actual = result["metrics"]
+            assert actual["apfd"] == (float(expected.apfd) if expected.apfd is not None else None)
+            assert actual["recall_at_k"] == expected.recall_at_k
+            assert actual["time_to_first_s"] == expected.time_to_first_s
+            assert all(result["ranking"]["reasons"])
+        assert details["rankers"]["random"]["sample_count"] == 1000
+    assert report["exclusion_detail"] == (None if positive else outcome.details)
+    markdown = (destination / "REPORT.md").read_text()
+    assert "TOY DATA" in markdown and "PROVISIONAL" in markdown and "report.json" in markdown
+    assert all((destination / name).read_bytes() == (again / name).read_bytes()
+               for name in ("REPORT.md", "report.json"))
+    assert runner.calls == commands
+    with pytest.raises(FileExistsError):
+        write_case_report(case.directory, destination)
+
+
+def test_staged_report_keeps_earlier_exclusion_without_fabricating_scores(tmp_path):
+    from mergelens.bench.pilot import run_staged_pilot
+    from mergelens.report.case import write_case_report
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    case = replace(case, required_test_files=(f"{source.spec.module}.py",))
+    runner = ScriptedRunner(replace(source, directory=case.directory))
+    outcome = run_staged_pilot(runner, case, run_id="before-labels", revision=REVISION, lockfile=lockfile)
+    assert outcome.exclusion == "suite unstable"
+    report = json.loads((write_case_report(case.directory, tmp_path / "report") / "report.json").read_text())
+    assert report["case"]["exclusion_reason"] == "suite unstable"
+    assert report["exclusion_detail"] == outcome.details
+    assert report["settings"] == {} and report["reproduction"] is None
+
+
+@pytest.mark.parametrize("damage", ["completion", "identity", "labels", "random", "history"])
+def test_staged_report_rejects_inconsistent_archives(tmp_path, damage):
+    from mergelens.bench.pilot import run_staged_pilot
+    from mergelens.report.case import CaseReportError, write_case_report
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    runner = ScriptedRunner(replace(source, directory=case.directory))
+    run_staged_pilot(runner, case, run_id="original", revision=REVISION, lockfile=lockfile)
+    if damage == "completion":
+        (case.directory / "run.jsonl").unlink()
+    elif damage == "identity":
+        path = case.directory / "ordering/A/rankings.jsonl"
+        path.write_text(path.read_text().replace('"original"', '"other-run"', 1))
+    elif damage == "labels":
+        path = case.directory / "labels.json"
+        labels = json.loads(path.read_text())
+        labels["B"].pop(source.spec.probe_id)
+        path.write_text(json.dumps(labels))
+    elif damage == "random":
+        path = case.directory / "ordering/A/random-orders.json"
+        orders = json.loads(path.read_text())
+        orders.pop()
+        path.write_text(json.dumps(orders))
+    else:
+        path = case.directory / "tests.jsonl"
+        path.write_text(path.read_text() + "\n")
+    with pytest.raises(CaseReportError):
+        write_case_report(case.directory, tmp_path / "invalid")
+    assert not (tmp_path / "invalid").exists()
