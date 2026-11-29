@@ -53,12 +53,13 @@
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`0d891b0ffd14eb0279468fee9b9549ca18085fe8` ended in `VERIFIED`.
-There were 372 default test passes, 4 live Docker test passes, and 121
+`0288e0ddb04c0c990ff14112cfa3932aa47a32d5` ended in `VERIFIED`.
+There were 380 default test passes, 4 live Docker test passes, and 124
 mutation checks caught. The verifier reported zero skips, a clean tree,
 and no remaining MergeLens containers. The log is
-`.pytest_cache/p1-runtime-image/verify-0d891b0.log`. Assembly and the
-generated staged case passed separately on the same commit.
+`.pytest_cache/p1-case-report/verify-0288e0d.log`. The staged case
+report replay passed separately on the same commit and wrote
+`.pytest_cache/p1-case-report/report-0288e0d/`.
 
 `bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
 ended in `READY`. It
