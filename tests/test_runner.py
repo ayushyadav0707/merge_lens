@@ -365,6 +365,28 @@ def test_rejects_artifact_over_total_budget(docker, tmp_path, monkeypatch):
     assert calls[-1][0][1:3] == ["rm", "--force"]
 
 
+def test_exports_coverage_sized_artifact_within_explicit_transfer_budgets(docker, tmp_path):
+    from mergelens.runner import MAX_ARTIFACT_BYTES, MAX_CAPTURE_BYTES
+
+    repo, calls, execute = docker
+    payload = b"coverage" * 700_000
+    encoded = base64.b64encode(payload).decode("ascii") + "\n"
+
+    def export_coverage(argv, *, timeout):
+        if argv[1:3] == ["exec", "--workdir"] and argv[3] == "/scratch":
+            return CompletedProcess(argv, 0, encoded, "")
+        return execute(argv, timeout=timeout)
+
+    assert MAX_ARTIFACT_BYTES >= len(payload)
+    assert MAX_CAPTURE_BYTES >= len(encoded.encode("ascii"))
+    output = tmp_path / "coverage"
+
+    SandboxRunner(execute=export_coverage).run(["pytest"], repo, output, artifacts=["coverage.json"])
+
+    assert (output / "coverage.json").read_bytes() == payload
+    assert calls[-1][0][1:3] == ["rm", "--force"]
+
+
 @pytest.mark.parametrize(("limit", "detail"), [("MAX_CHECKOUT_BYTES", "byte"), ("MAX_CHECKOUT_ENTRIES", "entry")])
 def test_rejects_checkout_over_snapshot_budget(docker, tmp_path, monkeypatch, limit, detail):
     repo, calls, execute = docker
