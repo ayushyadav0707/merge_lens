@@ -9,12 +9,14 @@
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`e185bd3f7b278f1c516cec5ea05cd36a0305331f` ended in `VERIFIED`.
+`7ea7af2ccef50922dcca9ca3b67a1349208a3025` ended in `VERIFIED`.
 There were 319 default test passes, 4 live Docker test passes, and 103
 mutation checks caught. The verifier reported zero skips, a clean tree,
-and no remaining MergeLens containers.
+and no remaining MergeLens containers. The log is
+`.pytest_cache/p0-e185bd3/verify-after-p0-7ea7af2.log`.
 
-`bash scripts/preflight.sh` at the same commit ended in `READY`. It
+`bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
+ended in `READY`. It
 reported a reachable local Docker daemon, 16 CPUs, 7.41 GiB RAM, and
 948.94 GiB free on both checked storage paths. The bounded TCP probe
 succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
