@@ -34,7 +34,7 @@
   produced identical wheel bytes from a ZIP. Local logs and receipts
   are under `.pytest_cache/p1-source-wheels/`.
   [Offline source builds](environments.md#offline-source-wheel-builds)
-- Generated run `native-smoke-1` built and replayed a `cp38` C-extension
+- Generated run `native-and-legacy-58ff6d6` built and replayed a `cp38` C-extension
   wheel with a pinned native toolchain. The extension returned `42` on
   Python 3.8.3, and `cli-native` produced the same wheel bytes. Evidence
   is under `.pytest_cache/p1-native-wheel/`.
@@ -43,12 +43,12 @@
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`c09fcc8cb80a8af314eff10e28054a146fdd6715` ended in `VERIFIED`.
-There were 357 default test passes, 4 live Docker test passes, and 116
+`58ff6d646c9bf2b20f45e6634a0a372815fc998f` ended in `VERIFIED`.
+There were 363 default test passes, 4 live Docker test passes, and 118
 mutation checks caught. The verifier reported zero skips, a clean tree,
 and no remaining MergeLens containers. The log is
-`.pytest_cache/p1-source-wheels/verify-c09fcc8.log`. Both optional legacy
-tests passed separately on the same commit.
+`.pytest_cache/p1-native-wheel/verify-58ff6d6.log`. The native and both
+legacy opt-in tests passed separately on the same commit.
 
 `bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
 ended in `READY`. It
