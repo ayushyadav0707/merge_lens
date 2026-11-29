@@ -326,8 +326,15 @@ Python 3.8.3. The sandbox ran `test_native.py::test_native` as UID
 `10001` from the installed environment. The test imported the compiled
 fixture and returned `42`. The per-test coverage export also passed.
 The build and runtime receipts are under
-`.pytest_cache/p1-runtime-image/runtime-smoke-6orbe11l/`. The case
-image still depends on the approved FastAPI environment inputs.
+`.pytest_cache/p1-runtime-image/runtime-smoke-6orbe11l/`.
+
+The committed assembler rerun `runtime-smoke-n565y4f5` produced the
+image used for **TOY DATA** staged run `assembled-pilot-w30lp5ow`.
+That run exercised native imports during the complete staged pipeline,
+saved rankings before collecting changed outcomes, and recorded two
+positives in Setting A and three in Setting B. Its manifest, run record
+and replay script are under `.pytest_cache/p1-runtime-image/`. The
+case image still depends on the approved FastAPI environment inputs.
 
 ## Rebuild the interpreter base locally
 

@@ -39,20 +39,22 @@
   Python 3.8.3, and `cli-native` produced the same wheel bytes. Evidence
   is under `.pytest_cache/p1-native-wheel/`.
   [Offline native builds](environments.md#offline-native-wheel-smoke)
-- **TOY DATA** run `runtime-smoke-6orbe11l` assembled a local
+- **TOY DATA** run `runtime-smoke-n565y4f5` assembled a local
   Python 3.8.3 image from 13 verified wheels. The native import,
-  pytest observation and per-test coverage export passed using the
-  assembled image. [Runtime image assembly](environments.md#offline-runtime-image-assembly)
+  pytest observation and per-test coverage export passed. The same
+  image passed the complete generated staged case
+  `assembled-pilot-w30lp5ow` with two Setting A positives and three
+  Setting B positives. [Runtime image assembly](environments.md#offline-runtime-image-assembly)
 
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`58ff6d646c9bf2b20f45e6634a0a372815fc998f` ended in `VERIFIED`.
-There were 363 default test passes, 4 live Docker test passes, and 118
+`0d891b0ffd14eb0279468fee9b9549ca18085fe8` ended in `VERIFIED`.
+There were 372 default test passes, 4 live Docker test passes, and 121
 mutation checks caught. The verifier reported zero skips, a clean tree,
 and no remaining MergeLens containers. The log is
-`.pytest_cache/p1-native-wheel/verify-58ff6d6.log`. The native and both
-legacy opt-in tests passed separately on the same commit.
+`.pytest_cache/p1-runtime-image/verify-0d891b0.log`. Assembly and the
+generated staged case passed separately on the same commit.
 
 `bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
 ended in `READY`. It
