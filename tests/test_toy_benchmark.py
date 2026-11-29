@@ -143,6 +143,88 @@ def test_source_only_reverse_uses_buggy_revision_for_setting_a(tmp_path):
         "B": tuple(sorted((*spec.preexisting_tests, spec.probe_id))),
     }
     assert outcome.label_counts == {"A": 1, "B": 2}
+    receipt = json.loads((case.directory / "reproduction.json").read_text())
+    assert receipt["preserved_fixed_test_paths"] == ["test_new_probe.py"]
+
+
+@pytest.mark.parametrize("damage, filename", [
+    ("changed", "toy0.py"),
+    ("missing", "test_toy0.py"),
+    ("untracked", "conftest.py"),
+    ("mode", "toy0.py"),
+    ("link", "test_toy0.py"),
+])
+def test_pinned_snapshots_are_checked_before_sandbox(tmp_path, damage, filename):
+    case = create_case(toy_cases()[0], tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    if damage == "changed":
+        path = case.fixed / filename
+        path.write_bytes(path.read_bytes().replace(b"return", b"assert", 1))
+    elif damage == "missing":
+        (case.buggy_reference / filename).unlink()
+    elif damage == "untracked":
+        (case.fixed / filename).write_text("# untracked test configuration\n")
+    elif damage == "mode":
+        (case.fixed / filename).chmod(0o755)
+    else:
+        path = case.buggy_reference / filename
+        path.unlink()
+        path.symlink_to(case.fixed / filename)
+    runner = ScriptedRunner(case)
+
+    outcome = run_case(runner, case, "invalid-input")
+
+    assert outcome.exclusion == "suite unstable"
+    assert filename in outcome.details
+    assert outcome.applied is None
+    assert runner.calls == []
+    assert not (case.directory / "ordering").exists()
+
+
+def test_successful_apply_cannot_substitute_a_different_bug(tmp_path):
+    spec = toy_cases()[0]
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    patch = case.patch.read_text()
+    substitute = patch.replace(f"-    return {spec.buggy_expression}\n", "-    return -999\n", 1)
+    assert substitute != patch
+    case.patch.write_text(substitute)
+
+    class NoChangedTestsRunner(ScriptedRunner):
+        def run(self, command, repo, output, **kwargs):
+            assert output.name != "changed-tests"
+            return super().run(command, repo, output, **kwargs)
+
+    outcome = run_case(NoChangedTestsRunner(case), case, "wrong-reversal")
+
+    assert outcome.applied is True
+    assert outcome.exclusion == "patch did not apply"
+    assert f"{spec.module}.py" in outcome.details
+    assert not (case.directory / "ordering").exists()
+
+
+def test_case_applies_and_hashes_the_patch_captured_before_the_run(tmp_path):
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    digest = hashlib.sha256(case.patch.read_bytes()).hexdigest()
+
+    class ReplacePatchRunner(ScriptedRunner):
+        def run(self, command, repo, output, **kwargs):
+            if output.name == "baseline-1":
+                case.patch.write_text("different patch\n")
+            return super().run(command, repo, output, **kwargs)
+
+    outcome = run_case(ReplacePatchRunner(case), case, "captured-patch")
+
+    assert outcome.exclusion is None, outcome.details
+    assert outcome.label_counts == {"A": 1, "B": 2}
+    receipt = json.loads((case.directory / "reproduction.json").read_text())
+    assert receipt == {
+        "run_id": "captured-patch",
+        "case_id": spec.case_id,
+        "fixed_commit": case.identity.fixed_commit,
+        "buggy_commit": case.identity.buggy_commit,
+        "patch_sha256": digest,
+        "preserved_fixed_test_paths": [],
+    }
 
 
 def test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths(tmp_path, monkeypatch):
