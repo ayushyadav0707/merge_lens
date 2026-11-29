@@ -4,12 +4,13 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 
-from mergelens.bench.reproduce import reproduce
+from mergelens.bench.reproduce import git_environment, reproduce
 from mergelens.bench.toy import create_case, run_case, toy_cases
 from mergelens.report.toy import write_report
 from mergelens.runner import SandboxResult, SandboxRunner, SandboxStatus
@@ -119,6 +120,29 @@ def test_toy_pipeline_persists_rankings_before_changed_run_and_reports(tmp_path)
     assert "Setting A" in report and "Setting B" in report
     assert case.identity.fixed_commit in report and case.identity.buggy_commit in report
     assert (report_dir / "results.csv").is_file()
+
+
+def test_source_only_reverse_uses_buggy_revision_for_setting_a(tmp_path):
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    source_patch = subprocess.run(
+        ["git", f"--git-dir={case.directory / 'git'}", "diff", "--no-ext-diff",
+         "--no-textconv", case.identity.buggy_commit, case.identity.fixed_commit,
+         "--", f"{spec.module}.py"],
+        cwd=case.fixed, env=git_environment(), check=True, capture_output=True, timeout=30,
+    ).stdout
+    case.patch.write_bytes(source_patch)
+
+    outcome = run_case(ScriptedRunner(case), case, "source-only")
+
+    assert outcome.exclusion is None, outcome.details
+    assert outcome.applied
+    assert (case.directory / "reversed" / "test_new_probe.py").is_file()
+    assert outcome.baseline.settings == {
+        "A": spec.preexisting_tests,
+        "B": tuple(sorted((*spec.preexisting_tests, spec.probe_id))),
+    }
+    assert outcome.label_counts == {"A": 1, "B": 2}
 
 
 def test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths(tmp_path, monkeypatch):
