@@ -4,8 +4,9 @@ MergeLens ranks Python tests for a Git change using stored fixed-revision
 data. It explains the ordering and exports Markdown and JSON benchmark
 reports. Rankings are advisory. The rank command reads stored data, and
 the benchmark runs the suite to collect outcomes. The verified prototype
-exercises that workflow on generated **TOY DATA**. Evaluation on real
-repositories is pending. [Submission summary](docs/SUBMISSION.md)
+exercises that workflow on generated **TOY DATA**. One accepted Black
+pilot reproduced a real regression. Multi-project evaluation remains
+open. [Submission summary](docs/SUBMISSION.md)
 
 ## 1. Check the prerequisites
 
@@ -18,8 +19,9 @@ the existing image through the sandbox runner. [Image recipe](mergelens/runner/D
 ## 2. Install offline from the repository root
 
 The lockfile references the Git-ignored directory
-`.uv-cache/typer-wheelhouse-0.27.0/`. A plain clone needs the wheels and
-build backend supplied alongside the repository. For a clone on the
+`.uv-cache/typer-wheelhouse-0.27.0/`. The submission ZIP includes that
+wheelhouse at the expected path under `source/`. A plain clone needs the
+wheels and build backend supplied alongside the repository. For a clone on the
 original WSL machine, copy the wheelhouse as follows.
 
 ```bash

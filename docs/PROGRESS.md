@@ -87,15 +87,14 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 
 ## Open blockers and next three actions
 
-1. Record approved artifact sources and compatible Black requirements
-   for Python 3.8.3. Prepare the offline lock and assemble a local case
-   image within the setup and dependency installation limits.
-2. Verify collection of the Black regression node and run the staged
-   case under the offline sandbox timebox. Archive the run and export
-   the case report from its saved evidence.
-3. Verify and pin the licensed Black and Poetry queues before enrolling
+1. Deliver the offline prototype package with the Black pilot reports
+   and receipts. The ZIP's delivery record captures the verifier and demo
+   runs for the packaged commit. [Submission summary](SUBMISSION.md)
+2. Verify and pin the licensed Black and Poetry queues before enrolling
    gate cases. Confirm the working brief's sample rules against the
    licensed version's actual coverage. [Gate prospects](replacement-pilot.md#gate-potential)
+3. Prepare the gate readiness checklist and analysis-plan draft under the
+   working brief.
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
