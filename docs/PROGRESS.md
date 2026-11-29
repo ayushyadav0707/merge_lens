@@ -26,18 +26,19 @@
   evidence and the replay script are under `.pytest_cache/p1-staged-pilot/`.
   [Staged case procedure](next-steps-real-cases.md#offline-single-case-execution)
 - Offline wheel resolution and hash-verified replay passed on the
-  Python 3.8.3 harness with generated inputs in `legacy-lock-smoke-2`.
+  Python 3.8.3 harness with generated inputs in `legacy-lock-f6a96b2`.
   Its lock, replay receipt and negative cases are under
   `.pytest_cache/p1-wheel-lock/`. [Offline lock workflow](environments.md#offline-case-dependency-locks)
 
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`28f4ba334ae8f5c701728bf89d859597e543469b` ended in `VERIFIED`.
-There were 339 default test passes, 4 live Docker test passes, and 111
+`f6a96b2ee95dc02ccd74276f9a45782dab86761f` ended in `VERIFIED`.
+There were 353 default test passes, 4 live Docker test passes, and 113
 mutation checks caught. The verifier reported zero skips, a clean tree,
 and no remaining MergeLens containers. The log is
-`.pytest_cache/p1-staged-pilot/verify-28f4ba3.log`.
+`.pytest_cache/p1-wheel-lock/verify-f6a96b2.log`. The optional legacy
+lock test passed separately on the same commit.
 
 `bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
 ended in `READY`. It
