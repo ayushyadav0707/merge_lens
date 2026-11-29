@@ -15,6 +15,7 @@ from mergelens.runner import SandboxError, SandboxRunner
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = "mergelens/runner/__init__.py"
+CASE = "mergelens/bench/case.py"
 RUNNER_TEST = "tests/test_runner.py::test_docker_create_limits_and_copies_outputs"
 GIT = ["git", "--no-optional-locks", "--git-dir=.git", "--work-tree=."]
 
@@ -133,21 +134,40 @@ MUTATIONS = (
     Mutation("ranking file hash", "mergelens/rankers/__init__.py",
              " or _digest(path) != digest", "",
              "tests/test_rankers.py::test_leakage_guard_detects_modified_saved_file"),
-    Mutation("pre-ranking outcome read", "mergelens/bench/toy.py",
+    Mutation("pre-ranking outcome read", CASE,
              '        receipt = save_rankings(', '        (directory / "labels.json").read_bytes()\n        receipt = save_rankings(',
              "tests/test_toy_benchmark.py::test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths"),
-    Mutation("Setting A buggy revision", "mergelens/bench/toy.py",
+    Mutation("Setting A buggy revision", CASE,
              "fixed_runs, case.fixed, case.buggy_reference", "fixed_runs, case.fixed, reversed_source",
              "tests/test_toy_benchmark.py::test_source_only_reverse_uses_buggy_revision_for_setting_a"),
     Mutation("pinned snapshot contents", "mergelens/analysis/revisions.py",
              "if observed != expected:", "if False:",
              "tests/test_toy_benchmark.py::test_pinned_snapshots_are_checked_before_sandbox[changed-toy0.py]"),
-    Mutation("reverse patch result matches buggy revision", "mergelens/bench/toy.py",
+    Mutation("reverse patch result matches buggy revision", CASE,
              "preserved = verify_snapshot(reversed_source, buggy_files, alternates=fixed_tests)", "preserved = []",
              "tests/test_toy_benchmark.py::test_successful_apply_cannot_substitute_a_different_bug"),
-    Mutation("frozen reproduction patch", "mergelens/bench/toy.py",
+    Mutation("frozen reproduction patch", CASE,
              "reproduce(case.fixed, patch, reversed_source)", "reproduce(case.fixed, case.patch, reversed_source)",
              "tests/test_toy_benchmark.py::test_case_applies_and_hashes_the_patch_captured_before_the_run"),
+    Mutation("staged pilot required test collection", CASE,
+             'if missing:\n                raise CollectionError("suite unstable", f"Fixed suite',
+             'if False:\n                raise CollectionError("suite unstable", f"Fixed suite',
+             "tests/test_toy_benchmark.py::test_staged_pilot_requires_the_regression_module_in_fixed_collection"),
+    Mutation("staged pilot exact image", "mergelens/bench/pilot.py",
+             'if not isinstance(image, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", image):',
+             "if False:",
+             "tests/test_toy_benchmark.py::test_staged_pilot_refuses_invalid_environment_or_output_before_running"
+             "[image-exact local image ID]"),
+    Mutation("staged pilot lockfile hash", "mergelens/bench/pilot.py",
+             "if sha256(lockfile.read_bytes()).hexdigest() != identity.lockfile_hash:",
+             "if False:",
+             "tests/test_toy_benchmark.py::test_staged_pilot_refuses_invalid_environment_or_output_before_running"
+             "[lock-lockfile hash]"),
+    Mutation("staged pilot output disjointness", "mergelens/bench/pilot.py",
+             "if output.is_relative_to(source) or source.is_relative_to(output):",
+             "if False:",
+             "tests/test_toy_benchmark.py::test_staged_pilot_refuses_invalid_environment_or_output_before_running"
+             "[output-disjoint]"),
     Mutation("APFD formula", "mergelens/evalkit/__init__.py",
              "return 1 - Fraction(first, n) + Fraction(1, 2 * n)", "return 1 - Fraction(first, n)",
              "tests/test_evalkit.py::test_apfd_uses_first_positive_position_and_half_test_correction"),
@@ -166,7 +186,7 @@ MUTATIONS = (
     Mutation("rank input content hash", "mergelens/features/stored.py",
              "if sha256(contents).hexdigest() != expected_sha256:", "if False:",
              "tests/test_stored_rank_inputs.py::test_detects_changed_input_bytes"),
-    Mutation("publish rank input provenance", "mergelens/bench/toy.py",
+    Mutation("publish rank input provenance", CASE,
              "save_benchmark_inputs(directory, case.identity.fixed_commit, records)", "pass",
              "tests/test_toy_benchmark.py::test_pipeline_seals_fixed_only_features_before_reading_real_outcome_paths"),
     Mutation("rank permutation", "mergelens/rank.py",
@@ -187,7 +207,7 @@ MUTATIONS = (
     Mutation("changed-file tie-break", "mergelens/rankers/__init__.py",
              "(-entry[1], entry[0])", "(-entry[1],)",
              "tests/test_rankers.py::test_changed_file_ties_break_by_identifier"),
-    Mutation("random average", "mergelens/bench/toy.py",
+    Mutation("random average", CASE,
              "receipt.random_orders[setting] if", "receipt.random_orders[setting][:1] if",
              "tests/test_toy_benchmark.py::test_toy_pipeline_persists_rankings_before_changed_run_and_reports"),
     Mutation("Recall@0 cutoff", "mergelens/evalkit/__init__.py",

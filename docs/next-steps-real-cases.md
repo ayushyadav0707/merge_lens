@@ -2,9 +2,8 @@
 
 ## Before scheduling Day 1
 
-- [ ] Supply the relevant v3.0 brief sections or approve a substitute. Specify case inclusion, exclusions, metric definitions and cut-offs, leakage and split rules, and the gate criteria. Name the person who approves the analysis plan and owns the day-21 decision.
-- [ ] Confirm the two pilot projects and choose a third project for the later sample. The Workflow names two initial projects, and the PRD calls for at least three where the final sample permits.
-- [ ] Approve a dataset, exact release or commit, local read-only source, and artifact retention terms for each project. Approve five candidate case IDs per pilot project, their fixed and buggy revisions or how to resolve them, and any replacement rule.
+- [x] Adopt the substitute brief and pin the pilot, ordered case queues and replacement rule. The third project is a later gate decision. [Working brief](substitute-brief.md) · [Pinned inventory](case-inventory.md)
+- [ ] Record applicable BugsInPy terms for the local source, case artifacts and research outputs. [Owner actions](owner-actions.md)
 - [ ] Provide pinned Python, OS and dependency inputs, and a test invocation for each environment. Stage the approved case inputs locally before starting the pilot.
 - [ ] Run `bash scripts/preflight.sh` in WSL and record the verdict. Resolve any `NOT READY` reasons, then run `bash scripts/verify_all.sh`. A `READY` verdict covers host capacity and connectivity. The approvals above establish the research scope.
 - [ ] Identify any image build that needs the network. Approve its exact base-image registry, OS package sources, and dependency sources for the build window. Record the resulting image ID and lockfile hash. The preflight makes one TCP connection without transferring application data. Reproduction, tests, ranking, and reporting run offline.
@@ -23,11 +22,47 @@ adapter.
 
 | Adapter input | Format to verify |
 | --- | --- |
-| Case ID, project, source and pinned dataset revision | **UNVERIFIED** — How the dataset represents the case key, project mapping, and dataset revision. |
-| Fixed and buggy commits | **UNVERIFIED** — Where both revision IDs are stored, which direction they describe, and whether the corresponding trees are available locally. |
+| Case ID, project, source and pinned dataset revision | The tracked inventory supplies the candidate identity and dataset pin. Check the approved local staging against those values. |
+| Fixed and buggy commits | The tracked inventory supplies both commits. Their local source trees and patch orientation still need verification. |
 | Fix patch suitable for reverse application | **UNVERIFIED** — Whether a patch is supplied or must be derived from the two revisions, its orientation and path prefixes, and any changes the patch format cannot express. |
 | Python, dependencies and build inputs | **UNVERIFIED** — How the dataset records Python versions, requirements, locking inputs, OS packages, and build steps. Compute the lock hash from the actual pinned inputs and record the built image ID. |
 | Test commands and test targets | **UNVERIFIED** — How test instructions, node IDs, and fixed versus buggy test changes are represented. Generate stability and failure observations in the MergeLens runner. |
+
+## Offline single-case execution
+
+The shared `StagedCase` and `run_staged_pilot` library interface accepts
+a local Git store, detached fixed and buggy file trees, a forward patch,
+the pinned `CaseIdentity`, and a separate, fresh output directory. Pass the
+resolved lockfile and the exact local Docker image ID from the case build
+receipt. The runner checks the lock's SHA-256 against the identity and
+uses Docker's local-only image policy. Use the provisioning receipt to
+establish that the image was built from that lock.
+
+Keep the full fixed pytest suite. For FastAPI bug 4, the inventory names
+`tests/test_param_in_path_and_dependency.py`. Supply the approved fixed
+test file as a `required_test_files` entry once its staging is verified.
+The pilot checks each fixed baseline and coverage collection for that
+file. The preserved fixed test modules for a source-only patch need
+their own explicit `preserve_test_files` entries. Required and preserved
+modules must be in the pinned fixed tree and collected by pytest.
+Identifying the expected regression node and checking its reversed
+outcome still require the approved case inputs.
+
+A completed attempt has a `cases.jsonl` row and a `run.jsonl` completion
+record in the output directory, as well as the applicable ranking,
+label, provenance and cost evidence. An infrastructure abort can leave
+diagnostics in that directory with the completion record absent. Keep
+that directory and use a fresh output directory and run ID for a retry.
+Pilot scores use the existing provisional cutoffs until the analysis
+plan is frozen.
+
+The generated **TOY DATA** smoke `legacy-6cq3vi6t` exercised this
+interface on the pinned Python 3.8.3 harness. It verified nested
+parameterized tests, full-suite collection, source-only reversal,
+rankings before changed outcomes, and the attempt archive. Its local
+receipt and replay script are under `.pytest_cache/p1-staged-pilot/`.
+The FastAPI case adapter and case image remain pending.
+[Legacy harness receipt](environment-locks/python-3.8.3-legacy-harness.json)
 
 ## Revision verification
 
@@ -47,9 +82,9 @@ Record the source-only scope in `reproduction.json` through its patch
 SHA-256 and list of preserved fixed test paths. A failed comparison
 records `patch did not apply` and its diagnostic. If Git itself applied
 the patch, the manifest retains that fact in `reverse_patch_applies`.
-The toy adapter derives its allowed paths from its generated test
-inventory. A real adapter must establish the allowed paths for its own
-pinned case.
+The toy generator derives its allowed paths from its generated test
+inventory. A real adapter must establish the allowed paths for its
+own pinned case.
 
 ## Per-case timebox and exclusions
 
@@ -68,10 +103,10 @@ pipeline through scoring or exclusion. It uses a monotonic clock.
 
 Artifact bytes are logical file sizes in `observations/`, `ordering/`,
 and the saved reproduction, rank-input, history, label and exclusion files
-present when the case receipt is written. Any diagnostic history added
-during later run archiving is outside this count. For the pilot, measure setup,
-installation, image storage and peak scratch separately. The generated
-case receipts leave those measurements pending.
+present when the case receipt is written. The manifest and run records
+are archived after this measurement. For the pilot, measure setup,
+installation, image storage and peak scratch separately. Those
+measurements remain pending.
 
 ## Measured starting point
 

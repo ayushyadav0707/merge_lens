@@ -402,7 +402,7 @@ def test_staged_pilot_requires_the_regression_module_in_fixed_collection(tmp_pat
     source, case, lockfile = staged_fixture(tmp_path)
     # The file exists in the pinned tree, but the runner never collects it.
     case = replace(case, required_test_files=(f"{source.spec.module}.py",), preserve_test_files=())
-    runner = ScriptedRunner(source)
+    runner = ScriptedRunner(replace(source, directory=case.directory))
 
     outcome = run_staged_pilot(runner, case, run_id="missing-module", revision=REVISION, lockfile=lockfile)
 
@@ -441,7 +441,7 @@ def test_staged_pilot_refuses_invalid_environment_or_output_before_running(tmp_p
         case.directory.symlink_to(tmp_path / "unexpected-output")
     else:
         case = replace(case, directory=case.fixed / "results")
-    runner = ScriptedRunner(source)
+    runner = ScriptedRunner(replace(source, directory=case.directory))
 
     with pytest.raises(ValueError, match=message):
         run_staged_pilot(runner, case, run_id="invalid-input", revision=REVISION, lockfile=lockfile)

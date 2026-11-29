@@ -1,6 +1,26 @@
 
 # Decision log
 
+## AGENT-DECIDED Offline pilot case inputs
+
+- Date — 29 November 2026
+- Decision — Use the shared case pipeline with locally staged inputs,
+  a verified lock hash, an exact image ID and a new output directory.
+  Require the designated test module in every fixed observation while
+  keeping full-suite collection. Record accepted and excluded outcomes
+  through the existing case and run schemas.
+- Evidence — The scripted staged-pilot tests cover both outcomes,
+  environment validation and missing required test collection. The live
+  **TOY DATA** run `legacy-6cq3vi6t` exercised the shared path on the
+  pinned Python 3.8.3 harness.
+  [Staged pilot interface](next-steps-real-cases.md#offline-single-case-execution)
+- Alternatives considered — Add a separate real-case execution pipeline
+  or write a BugsInPy importer before reviewing its approved inputs.
+- What would change this decision — The approved case requires a pinned
+  test injection procedure, a different collection invocation or shared
+  test resources beyond its collected test modules.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Pilot cost measurement scope
 
 - Date — 29 November 2026

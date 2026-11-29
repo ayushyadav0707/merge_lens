@@ -20,6 +20,11 @@
   22.37 seconds in the sandbox runner and 740,168 logical artifact bytes.
   Its `smoke-result.json` is under `.pytest_cache/p1-revision-proof/`.
   [Cost decision](decision-log.md#agent-decided-pilot-cost-measurement-scope)
+- The offline staged pilot path archived a generated single-case run on
+  the locked Python 3.8.3 harness. **TOY DATA** run `legacy-6cq3vi6t`
+  recorded two positives in Setting A and three in Setting B. Local
+  evidence and the replay script are under `.pytest_cache/p1-staged-pilot/`.
+  [Staged case procedure](next-steps-real-cases.md#offline-single-case-execution)
 
 ## Last verification
 
@@ -62,14 +67,13 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
    metadata and resolve the snapshot conflict prospectively. Record
    compatibility decisions and build the case image from a
    platform-specific artifact lock.
-3. Run the P1 protocol for FastAPI bug 4 with the working brief's
-   timeboxes. Use the snapshot and reverse patch checks with the case's
-   pinned commits and explicit test paths. Preserve either the accepted
-   result or the exclusion and its evidence.
+3. Stage the approved case inputs under the working brief's timeboxes.
+   Verify the expected regression node and explicit test paths, then use
+   the offline pilot entry point to archive the result and evidence.
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
 artifact sources, P1 dependency snapshot handling, Setting A with
 source-only reverse patches, pinned snapshot and patch provenance,
-and pilot cost measurement scope.
-[Decision log](decision-log.md#agent-decided-pilot-cost-measurement-scope)
+pilot cost measurement scope, and offline pilot case inputs.
+[Decision log](decision-log.md#agent-decided-offline-pilot-case-inputs)
