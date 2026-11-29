@@ -88,3 +88,11 @@ in the ranking. [Black CLI checks](docs/gate-preparation.md#real-black-cli-and-c
 The fixtures give coverage ranking a built-in advantage. The measured
 scores describe those fixtures. [TOY DATA results](docs/TOY-RESULTS.md) ·
 [Limitations](docs/LIMITATIONS.md) · [Verification status](docs/STATUS.md)
+
+## Study results and replay
+
+The post-gate study evaluated 51 accepted cases across Black, Poetry,
+and pandas under the frozen Setting B plan. The results report covers
+the baseline comparisons, the mutation-trained logistic ranker and
+the project-specific test scopes. The study package replays both
+analyses offline. [Study results](docs/RESULTS.md) · [Replay instructions](docs/study-replay.md)

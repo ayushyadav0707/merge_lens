@@ -9,18 +9,23 @@
 - **P2 Gate sample — DONE on 29 November 2026.** Five Black and five Poetry cases were accepted from the checksummed PyBugHive queues. All ten produced positives in Setting B. Setting A had no positive cases and its scores are undefined. The coverage reuse and synthetic feasibility checks are recorded separately. [Gate inventory](gate-inventory.md) · [Gate attempts](gate-runs.md) · [Gate preparation](gate-preparation.md)
 - **P3 Analysis plan — DONE on 29 November 2026 IST.** The owner moved up the freeze. The plan records the adjusted Setting B primary endpoint and a SHA-256 digest for future runs. [Frozen plan](analysis-plan.md) · [Checksum](analysis-plan.sha256)
 - **P4 Gate verdict — ADJUST on 29 November 2026 IST.** Ten cases met the sample minimum. Zero Setting A-positive cases fell below the threshold of six. New cases may proceed under the adjusted plan. [Gate memo](gates/gate-memo.md) · [Deviations](deviations.md)
-- **P5 Benchmark — IN-PROGRESS.** Frozen-plan binding, case scoring,
-  and descriptive checkpoint replay are implemented. Black, Poetry,
-  and pandas case queues are pinned. The first pandas case, #13509,
-  passed three fixed baselines and has one Setting B positive in
-  `study-pandas-13509-r5-20261129`.
-  [Post-gate benchmark](post-gate-benchmark.md)
-- **P6 Mutation and ML — PREPARATION IN PROGRESS.** An isolated checkout
-  passed focused sampling, split and input-boundary tests and an offline
-  logistic smoke test. Corpus generation and real held-out evaluation
-  remain open. [Progress report](PROJECT-PROGRESS-2026-11-29.md)
-- **P8–P9 — NOT-STARTED.** The final study package and advisory agent
-  layer follow the benchmark and model evaluation. [Master plan](../MASTER-FULL.md)
+- **P5 Benchmark enrollment — DONE on 29 November 2026.** The frozen
+  cohort contains 51 accepted Setting B cases across Black (25), Poetry
+  (3), and pandas (23). The enrollment checkpoint replay matched byte
+  for byte. Coverage-based ranking led with a pooled mean APFD of 0.952.
+  [Checkpoint](../reports/post-gate-2026-11-29/enrollment/checkpoint.json) ·
+  [Attempts](../reports/post-gate-2026-11-29/enrollment/attempts.json) ·
+  [Queue ledger](../reports/post-gate-2026-11-29/enrollment/queue-ledger.json)
+- **P6 Mutation and ML — DONE on 29 November 2026.** The independent
+  Black and pandas corpora produced 19 killed mutants. The frozen
+  split supported 28 held-out real cases across Black and Poetry.
+  The logistic ranker trailed the coverage baseline by 0.082 pooled
+  APFD. The pandas fold was unscorable under the project and time split.
+  [Results](RESULTS.md) · [Fixed ranking features](features.md)
+- **P8 Reproducibility — VERIFICATION IN PROGRESS.** The study archive
+  includes the finalized runs and hash-locked analysis wheels. The
+  clean-checkout replay is the release check. [Replay instructions](study-replay.md)
+- **P9 Advisory agents — PENDING P8.** [Master plan](../MASTER-FULL.md)
 - **P7 Real CLI — DONE on 29 November 2026.** Both Black diffs ranked deterministically from one pinned coverage base. A clean-checkout replay matched both saved rankings. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live

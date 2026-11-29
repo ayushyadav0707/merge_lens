@@ -1,0 +1,2950 @@
+{
+  "data": "REAL DATA",
+  "entries": [
+    {
+      "case_id": "black-111",
+      "pin": {
+        "issue": 111,
+        "archive_path": "black/30/30.json",
+        "metadata_sha256": "493f5bbaf17a39228e6f8dabb8040a82c27e8c5b749e2a5884c194f712278fb4",
+        "fixed_commit": "19d69b34e5e90589e4be4185852aab7135d59303",
+        "fix_parents": [
+          "e41844feb74fe266f4cc44f0b5ee57c03e138c2c"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-111-r2-20261129",
+      "attempt_ids": [
+        "study-black-111-20261129",
+        "study-black-111-r2-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-111/run-r2.log",
+          "sha256": "75d206c42477901c3c63c2a1f3aeb3a8a117eb656dc2f1d4e5d9e048f3581423",
+          "last_line": "{\"case_id\": \"black-111\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-111/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-black-111-r2-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-112",
+      "pin": {
+        "issue": 112,
+        "archive_path": "black/29/29.json",
+        "metadata_sha256": "3e76df486bdb2aa1228d4edc0ea8676929d90d262a6cc0b17bd7d15de05e24ec",
+        "fixed_commit": "9138a75b759ecb690d63924503f88bfbc82d4862",
+        "fix_parents": [
+          "1909d8cc6b6ef62ea285a69f6d8b25630d85f04a"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-112-r2-20261129",
+      "attempt_ids": [
+        "study-black-112-20261129",
+        "study-black-112-r2-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-112/run-r2.log",
+          "sha256": "46a992519fe2481121feb6164d7f09da9157f09eeab2a9187eeb85baf9d1225a",
+          "last_line": "{\"case_id\": \"black-112\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-112/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-black-112-r2-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-130",
+      "pin": {
+        "issue": 130,
+        "archive_path": "black/28/28.json",
+        "metadata_sha256": "aff94b3ba17be058d1c5d88cdf1886fbcc5de058b1c13e12ae3ab31f6f87d0d3",
+        "fixed_commit": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+        "fix_parents": [
+          "2e52a2b3ecc0fe025439c3db05a4457ab14f167b"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-130-r4-20261129",
+      "attempt_ids": [
+        "study-black-130-20261129",
+        "study-black-130-r2-20261129",
+        "study-black-130-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-130/run-r2.log",
+          "sha256": "e485e49b8f1ca9ed38b795098654b730c0351948f84329b2495c5117bd22f1c6",
+          "last_line": "{\"case_id\": \"black-130\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-130/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-black-130-r2-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-130/run-r4.log",
+          "sha256": "6cae8a909b43e928b544b594cde1a8651a099c74c311cd985301ac5b134a33d4",
+          "last_line": "{\"case_id\": \"black-130\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-130/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-130-r4-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-132",
+      "pin": {
+        "issue": 132,
+        "archive_path": "black/27/27.json",
+        "metadata_sha256": "002fb4c0cc0ee10d910033e998e8a0d4cf56472bb2565c6a2b80eb9bac0e0c7f",
+        "fixed_commit": "a764f1bb3b459ee6f2e752e3d67793b119a2144a",
+        "fix_parents": [
+          "f294cc272c3aa5b8d3cd35b9f9283721b7e458d8"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-132-r2-20261129",
+      "attempt_ids": [
+        "study-black-132-r2-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-132/git-acquisition.log",
+          "sha256": "49d1481b4d92eda7f4c9b9f1ea08fd60d8c51b8f0e21355d30d8678a8e48490e",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-132/run-r2.log",
+          "sha256": "d196626130cb87b61eaf0fead2f7575c20ab24cabbd7122b5be06c1bbaff3fed",
+          "last_line": "{\"case_id\": \"black-132\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-132/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-black-132-r2-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-133",
+      "pin": {
+        "issue": 133,
+        "archive_path": "black/26/26.json",
+        "metadata_sha256": "54ed924c8d2a6d07c3f93a7d63783c1937619c5c91c6afa7830a4193b270c20a",
+        "fixed_commit": "d73166c42b7de83249d17125cae3c2594a25b2c3",
+        "fix_parents": [
+          "b5b658da0683c3e0806461946d8b492784e26d97"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-133-r4-20261129",
+      "attempt_ids": [
+        "study-black-133-r2-20261129",
+        "study-black-133-r3-20261129",
+        "study-black-133-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-133/git-acquisition.log",
+          "sha256": "5e10dd65b4fc92a86134682fd20e42976ebbbb113c544fe734134db606a459ee",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-133/run-r2.log",
+          "sha256": "b6d4ecbbc70bd031b99b9729152ac703d527e1b80ba928067f718b93371b4166",
+          "last_line": "{\"case_id\": \"black-133\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-133/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-black-133-r2-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-133/run-r3.log",
+          "sha256": "361845480a2736ce87cb9ff38f72fb5da41738e78819a2b93f060c1ccc7bb228",
+          "last_line": "{\"case_id\": \"black-133\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-133/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-133-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-133/run-r4.log",
+          "sha256": "84cb51714394f9f646e173e4db094e4a8c0cc3882892bc2215fdbf94fa037f13",
+          "last_line": "{\"case_id\": \"black-133\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-133/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-133-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-133/stage-r3.log",
+          "sha256": "8e8cf545853d4487f902af658c5c31bb0b6dc0021acfb7dd0c2440f55ca9f2f9",
+          "last_line": "black-133 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-133/stage-r4.log",
+          "sha256": "8e8cf545853d4487f902af658c5c31bb0b6dc0021acfb7dd0c2440f55ca9f2f9",
+          "last_line": "black-133 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-141",
+      "pin": {
+        "issue": 141,
+        "archive_path": "black/25/25.json",
+        "metadata_sha256": "8acc2d92943d045b21f449bd6123c84a53b5757ed2393193b412eb45201bf159",
+        "fixed_commit": "9d671bdbe13ab68cea1bba15001c43e90cf2c1a6",
+        "fix_parents": [
+          "92957a41e3f909c7b813b448f65cd437cf0139f2"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-141-r4-20261129",
+      "attempt_ids": [
+        "study-black-141-r2-20261129",
+        "study-black-141-r3-20261129",
+        "study-black-141-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-141/git-acquisition.log",
+          "sha256": "c4be184e99bc4f5e5a8bf2fe75b8fc48e736b203e0322c63d3cc66475c4ff56d",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-141/run-r2.log",
+          "sha256": "01b99f323f7836239919b2219ba91e12771fda9f4c1a977d4087d3274a17641c",
+          "last_line": "{\"case_id\": \"black-141\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-141/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-black-141-r2-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-141/run-r3.log",
+          "sha256": "b01d337822bbdc719d55883383848871271b4d33f71591bf9db33abfa6e297ac",
+          "last_line": "{\"case_id\": \"black-141\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-141/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-141-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-141/run-r4.log",
+          "sha256": "c5735b46889651ff19704121f7e2698e536d0ea2794fe005cef954599b70f4b3",
+          "last_line": "{\"case_id\": \"black-141\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-141/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-141-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-141/stage-r3.log",
+          "sha256": "074045f92e52e63e87e609d6239b851543bdf2e22187598a1b43ca33255d4e40",
+          "last_line": "black-141 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-141/stage-r4.log",
+          "sha256": "074045f92e52e63e87e609d6239b851543bdf2e22187598a1b43ca33255d4e40",
+          "last_line": "black-141 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-154",
+      "pin": {
+        "issue": 154,
+        "archive_path": "black/24/24.json",
+        "metadata_sha256": "efca5445e49fc0cc0b5f3b224dcc57fed29db8af03f645490530e9242f871745",
+        "fixed_commit": "52fda8b0e9e52e94aae6cb3170c9b1b492a2d8b4",
+        "fix_parents": [
+          "29e97d1d4a7717f1bd0ca35cacf2f2ce6d815b0c"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-154-r4-20261129",
+      "attempt_ids": [
+        "study-black-154-r3-20261129",
+        "study-black-154-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-154/git-acquisition.log",
+          "sha256": "89fb18fe5202ae4bb265202e532248181741b6ef11eeb2db7ddbaa89bd8eb15b",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-154/run-r3.log",
+          "sha256": "f85b872bed8f67ca54bd852b8bef23764bd6b52c52763fbb884e8fd9cb2c4a91",
+          "last_line": "{\"case_id\": \"black-154\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-154/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-154-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-154/run-r4.log",
+          "sha256": "097f1769ae718d6f3fe20e175b60b6e581d753fdc615dc5397c28c250264ae43",
+          "last_line": "{\"case_id\": \"black-154\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-154/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-154-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-154/stage-r3.log",
+          "sha256": "f4f49322770fe844672805e5d475df8fe4c95dc81b6846fc2a991a24ad877e81",
+          "last_line": "black-154 {'tests/comments2.py': ['tests/test_black.py::BlackTestCase::test_comments2'], 'tests/comments5.py': ['tests/test_black.py::BlackTestCase::test_comments5'], 'tests/empty_lines.py': ['tests/test_black.py::BlackTestCase::test_empty_lines'], 'tests/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-154/stage-r4.log",
+          "sha256": "f4f49322770fe844672805e5d475df8fe4c95dc81b6846fc2a991a24ad877e81",
+          "last_line": "black-154 {'tests/comments2.py': ['tests/test_black.py::BlackTestCase::test_comments2'], 'tests/comments5.py': ['tests/test_black.py::BlackTestCase::test_comments5'], 'tests/empty_lines.py': ['tests/test_black.py::BlackTestCase::test_empty_lines'], 'tests/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-183",
+      "pin": {
+        "issue": 183,
+        "archive_path": "black/23/23.json",
+        "metadata_sha256": "a58e02619c0c6abf0bbcf279da995eae768072bfa4e5bb4c1eab19c96d05ad22",
+        "fixed_commit": "cfb003f51c89802b5bca29018fde62c4501a8940",
+        "fix_parents": [
+          "dc0c14240e7423d9ada002835dcc195f8c6d8797"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-183-r4-20261129",
+      "attempt_ids": [
+        "study-black-183-r3-20261129",
+        "study-black-183-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-183/git-acquisition.log",
+          "sha256": "752c5d2fbda2f9cbd8488c3f20a50afe43845df3d55de139a417dd3df203538f",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-183/run-r3.log",
+          "sha256": "83bf3e901f0d4ba881ed17cf4c616c573b8ca3a3717e85a6688d085127f2a87b",
+          "last_line": "{\"case_id\": \"black-183\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-183/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-183-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-183/run-r4.log",
+          "sha256": "0a8947b66da686f1754ae3407a31565f5e330f0c9ae276eef71ab22d3454d611",
+          "last_line": "{\"case_id\": \"black-183\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-183/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-183-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-183/stage-r3.log",
+          "sha256": "e7abd97313b55797e3285f4127a91c51ee71bc9f1a87f30ba66cdd0dbbdbff3d",
+          "last_line": "black-183 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-183/stage-r4.log",
+          "sha256": "e7abd97313b55797e3285f4127a91c51ee71bc9f1a87f30ba66cdd0dbbdbff3d",
+          "last_line": "black-183 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-185",
+      "pin": {
+        "issue": 185,
+        "archive_path": "black/22/22.json",
+        "metadata_sha256": "ba272791322317edf4a57c0fdcfd77411bd2419805f00a70921ca5c508826740",
+        "fixed_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+        "fix_parents": [
+          "c6a6cfd3a293a69c29f93beca1c64bd857371e14"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-185-r4-20261129",
+      "attempt_ids": [
+        "study-black-185-r3-20261129",
+        "study-black-185-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-185/git-acquisition.log",
+          "sha256": "34d32599b11f6b3b2b05a5ba751f2d80ad592cbdab5860a138b1cb2586948f57",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-185/run-r3.log",
+          "sha256": "b88ad1baf898be20ba904fdf9cee0664ec9bfb20f22ba598fdcf44c4ab689ab6",
+          "last_line": "{\"case_id\": \"black-185\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-185/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-185-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-185/run-r4.log",
+          "sha256": "2688d7d957f93d419bd0ab7399fda0fd62da6c446754399fd94b4d5494210c72",
+          "last_line": "{\"case_id\": \"black-185\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-185/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-185-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-185/stage-r3.log",
+          "sha256": "cf7d630cd97cb03d4c06a40559a9ae33e2e6791cf83f319b2b58f382b5e1f9e4",
+          "last_line": "black-185 {'tests/import_spacing.py': ['tests/test_black.py::BlackTestCase::test_import_spacing']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-185/stage-r4.log",
+          "sha256": "cf7d630cd97cb03d4c06a40559a9ae33e2e6791cf83f319b2b58f382b5e1f9e4",
+          "last_line": "black-185 {'tests/import_spacing.py': ['tests/test_black.py::BlackTestCase::test_import_spacing']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-193",
+      "pin": {
+        "issue": 193,
+        "archive_path": "black/21/21.json",
+        "metadata_sha256": "965fad605179bfdc91775d23846ec44002af7fe5f0365c756e9119081af5c38d",
+        "fixed_commit": "5a47fd13cc4c9f43270dd12c37577244c1eabfcc",
+        "fix_parents": [
+          "8b64e916f65f2c1023f9abd6243a904bfbcd8fe9"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-193-r4-20261129",
+      "attempt_ids": [
+        "study-black-193-r3-20261129",
+        "study-black-193-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-193/git-acquisition.log",
+          "sha256": "44066b1f375da84eb7c7f644aa1de3633161d18242b28bcad98f095f076aebda",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-193/run-r3.log",
+          "sha256": "9882650091b3ea50ec1b8ef12e83422e8eba07c37b72e828127b24fcf6d3c702",
+          "last_line": "{\"case_id\": \"black-193\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-193/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-193-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-193/run-r4.log",
+          "sha256": "2f897945e572d7de879496911763f3e4da2dae5b92f169b3edb4d759ea0bc6d4",
+          "last_line": "{\"case_id\": \"black-193\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 7}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-193/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-193-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-193/stage-r3.log",
+          "sha256": "bfb026dbf996de86a2a8b290813cf5057bd1b5e6424a596f84b351bd493043a4",
+          "last_line": "black-193 {'tests/composition.py': ['tests/test_black.py::BlackTestCase::test_check_diff_use_together', 'tests/test_black.py::BlackTestCase::test_composition'], 'tests/empty_lines.py': ['tests/test_black.py::BlackTestCase::test_empty_lines'], 'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-193/stage-r4.log",
+          "sha256": "bfb026dbf996de86a2a8b290813cf5057bd1b5e6424a596f84b351bd493043a4",
+          "last_line": "black-193 {'tests/composition.py': ['tests/test_black.py::BlackTestCase::test_check_diff_use_together', 'tests/test_black.py::BlackTestCase::test_composition'], 'tests/empty_lines.py': ['tests/test_black.py::BlackTestCase::test_empty_lines'], 'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-215",
+      "pin": {
+        "issue": 215,
+        "archive_path": "black/20/20.json",
+        "metadata_sha256": "ed342dd5f93a9383e5628f2bfe2ad8ca3540147ab3807929514a6b4db7926192",
+        "fixed_commit": "3ad0f5855c46410652b27b5e09c6f22314241757",
+        "fix_parents": [
+          "665ed8a2403161a987c49e1818f2376840723b96"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-215-r4-20261129",
+      "attempt_ids": [
+        "study-black-215-r3-20261129",
+        "study-black-215-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-215/git-acquisition.log",
+          "sha256": "004d24c388c5a0ecf2a8f48b6ea178eddab9f54861d7d5b297f3bd3260803bff",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-215/run-r3.log",
+          "sha256": "7416a47030b1ad356f4dba54c6b8d350a7437324cc66e29ea334878a4ca9afd1",
+          "last_line": "{\"case_id\": \"black-215\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-215/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-215-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-215/run-r4.log",
+          "sha256": "468396440c6f50d6a6c5b7d1dd964db01cd1607e7c60c1ea9e44579a1050e88d",
+          "last_line": "{\"case_id\": \"black-215\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-215/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-215-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-215/stage-r3.log",
+          "sha256": "460cb26b7b3955627d0a2b13265c7521ce4f7e0f444482654a3a5ba5c0b270b5",
+          "last_line": "black-215 {'tests/comments3.py': ['tests/test_black.py::BlackTestCase::test_comments3']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-215/stage-r4.log",
+          "sha256": "460cb26b7b3955627d0a2b13265c7521ce4f7e0f444482654a3a5ba5c0b270b5",
+          "last_line": "black-215 {'tests/comments3.py': ['tests/test_black.py::BlackTestCase::test_comments3']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-224",
+      "pin": {
+        "issue": 224,
+        "archive_path": "black/19/19.json",
+        "metadata_sha256": "2e8cc6a5d9b7fff1608a0ff610609c6df40e6fe0fc96eb5032d2a42039738eac",
+        "fixed_commit": "808754af18f1cea2444c6facf63f3a86952c5d44",
+        "fix_parents": [
+          "86e1c3650741ce9641a14a89db6162f30786f093"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-224-r4-20261129",
+      "attempt_ids": [
+        "study-black-224-r3-20261129",
+        "study-black-224-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-224/git-acquisition.log",
+          "sha256": "af8ec9bde2164a3b134bf5b3d01aff9a1ea30d8ade9a0a712823ffb2a24ad5ff",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-224/run-r3.log",
+          "sha256": "fd909703efdb21fa84c5565deed71ab61517312d2aa57c6106e7c320f9aadc7e",
+          "last_line": "{\"case_id\": \"black-224\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-224/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-224-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-224/run-r4.log",
+          "sha256": "318cfc8ad5d5727f64c11aedceabfb18adc93d66091f7ac720f1980acfe0f4d0",
+          "last_line": "{\"case_id\": \"black-224\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-224/report-r4\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-black-224-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-224/stage-r3.log",
+          "sha256": "d4e042f15fc53cc5359a8bdd247571c285595fada957d84f10f4b8ffb5a7469c",
+          "last_line": "black-224 {'tests/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-224/stage-r4.log",
+          "sha256": "d4e042f15fc53cc5359a8bdd247571c285595fada957d84f10f4b8ffb5a7469c",
+          "last_line": "black-224 {'tests/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-232",
+      "pin": {
+        "issue": 232,
+        "archive_path": "black/18/18.json",
+        "metadata_sha256": "df96db1d4e1d004e42d4a9d3f2e3ab77ff53764a19ac209c3225c5f9dede2c28",
+        "fixed_commit": "d638d56e0e383caeeff048e76b02b50b29367c3d",
+        "fix_parents": [
+          "23a00f051576d2e7edd18b6af382902cc34ea4a2"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-232-r4-20261129",
+      "attempt_ids": [
+        "study-black-232-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-232/git-acquisition.log",
+          "sha256": "c853f800d05a519f4d32a82e6e5cee215ad408195bebfe269bfdc9db9b2d721f",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-232/run-r4.log",
+          "sha256": "22e3941b9599c19eec01760cddadeea3f800c0c95e5e3206a40b65a6c2d1e4ab",
+          "last_line": "{\"case_id\": \"black-232\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-232/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-232-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-232/stage-r4.log",
+          "sha256": "4b9ff81a6ba505f3f09deb52fa86974a84028a03c1cb64ad9922109a0205f54f",
+          "last_line": "black-232 {'tests/cantfit.py': ['tests/test_black.py::BlackTestCase::test_cantfit']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-234",
+      "pin": {
+        "issue": 234,
+        "archive_path": "black/17/17.json",
+        "metadata_sha256": "336ac2540aa56774f6bb48c58c155f96342c80730ab6cc7df15fc1c30cbc1c5a",
+        "fixed_commit": "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9",
+        "fix_parents": [
+          "808754af18f1cea2444c6facf63f3a86952c5d44"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-234-r4-20261129",
+      "attempt_ids": [
+        "study-black-234-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-234/git-acquisition.log",
+          "sha256": "8b8d07966086670a3cf65367a4e1c691aa425fe67f8cce3256bdc83888ef76e1",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-234/run-r4.log",
+          "sha256": "a77caf6c400f11adba59f17bc0d3c6ded5c76c2c101732a64d30ddc8ae5060a6",
+          "last_line": "{\"case_id\": \"black-234\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 2}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-234/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-234-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-234/stage-r4.log",
+          "sha256": "f3fd7441ff835f459ce9ce7ee4dcf1905ef93431242ea820b16ffc01885c3c2e",
+          "last_line": "black-234 {'tests/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff'], 'tests/import_spacing.py': ['tests/test_black.py::BlackTestCase::test_import_spacing']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-237",
+      "pin": {
+        "issue": 237,
+        "archive_path": "black/16/16.json",
+        "metadata_sha256": "d091b5eb3793ff8b6aea4299aeda2c6d2e169ad6cff4b4f221b1649524902c92",
+        "fixed_commit": "91de9ea6e3a83fe29c165814271a9bffdd5e6097",
+        "fix_parents": [
+          "f1f12284e0e9424890b2616b198e69ed7e147116"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-237-r4-20261129",
+      "attempt_ids": [
+        "study-black-237-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-237/git-acquisition.log",
+          "sha256": "dfb31037d20605888055500f98ad9780def36fdd2e7520b7bf064801c213ab5b",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-237/run-r4.log",
+          "sha256": "ce473d7b811d4822709b1fc707b577b2fa52a1e848d663526564fbbdb5d594ac",
+          "last_line": "{\"case_id\": \"black-237\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 2}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-237/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-237-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-237/stage-r4.log",
+          "sha256": "f328b11a9eec60290b63c5699af71d6a25b9a1494e9df7dfa4aa59f41da7aa5c",
+          "last_line": "black-237 {'tests/composition.py': ['tests/test_black.py::BlackTestCase::test_check_diff_use_together', 'tests/test_black.py::BlackTestCase::test_composition']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-238",
+      "pin": {
+        "issue": 238,
+        "archive_path": "black/15/15.json",
+        "metadata_sha256": "61fcef309a54fc2d3b5d2c9f577cd3a2aaaf222f7ec2da7b15d1f71c026fb613",
+        "fixed_commit": "658eb7161d8d0c23bafe4881e70518c33a74a4c1",
+        "fix_parents": [
+          "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-238-r4-20261129",
+      "attempt_ids": [
+        "study-black-238-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-238/git-acquisition.log",
+          "sha256": "e09b34c58155dcf4a53793c6c2db3509547dc0de2f03108b5d8e4042d216647b",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-238/run-r4.log",
+          "sha256": "ca9f0e7a1a50ec41a8329a24a78c636dc1a785d6512ede8590b319bed79f7bbc",
+          "last_line": "{\"case_id\": \"black-238\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-238/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-238-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-238/stage-r4.log",
+          "sha256": "40b4199ebc07ab9d77e16fd26e46cb2005300fdd61c611ec8c4fdec3041590f6",
+          "last_line": "black-238 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-273",
+      "pin": {
+        "issue": 273,
+        "archive_path": "black/14/14.json",
+        "metadata_sha256": "ba00bd4da80a9a8517d494fbb61b6f2640fde6cb9447703e70914d1338e8daf4",
+        "fixed_commit": "23a00f051576d2e7edd18b6af382902cc34ea4a2",
+        "fix_parents": [
+          "7fc6ce990669464f5172b63fafa3724f5f308be3"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-273-r4-20261129",
+      "attempt_ids": [
+        "study-black-273-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-273/git-acquisition.log",
+          "sha256": "9cb25a86401254d47d02477e024395e398fa6c2e82fbccd2f82d212a0ed10766",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-273/run-r4.log",
+          "sha256": "a3919784d9103a27bc3d6ecc2095676c5cde4e3778bca89ee69d3919c6e44fb0",
+          "last_line": "{\"case_id\": \"black-273\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-273/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-273-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-273/stage-r4.log",
+          "sha256": "735e14422204343a62fe68718e6c120f77c2014e0464f060eaed475680385dd7",
+          "last_line": "black-273 {'tests/cantfit.py': ['tests/test_black.py::BlackTestCase::test_cantfit']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-297",
+      "pin": {
+        "issue": 297,
+        "archive_path": "black/13/13.json",
+        "metadata_sha256": "976408b86b3e3ec4693f6feb108f4be8f617bf72942980b2cf1c2fd18b3aaf90",
+        "fixed_commit": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+        "fix_parents": [
+          "728e5a2f1ed16e2cfe0ca5586edac6c10da436c5"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-297-r4-20261129",
+      "attempt_ids": [
+        "study-black-297-r4-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-297/git-acquisition.log",
+          "sha256": "92d837c579356e6095b833a78404c5301ed56727a37e56c15bd60cc5fda5af8b",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-297/run-r4.log",
+          "sha256": "be2d52f0eb5f0e9e195e18d9015b8b95b90873c54269d7133792d271f3afc22e",
+          "last_line": "{\"case_id\": \"black-297\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-297/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-297-r4-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-297/stage-r4.log",
+          "sha256": "91f35c3010d982e9c207347cbe9f663f0e5660e3f6435d81eb9d77995b18abc5",
+          "last_line": "black-297 {'tests/expression.diff': ['tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_piping_diff'], 'tests/expression.py': ['tests/test_black.py::BlackTestCase::test_expression', 'tests/test_black.py::BlackTestCase::test_expression_diff', 'tests/test_black.py::BlackTestCase::test_expression_ff', 'tests/test_black.py::BlackTestCase::test_is_python36', 'tests/test_black.py::BlackTestCase::test_piping_diff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-329",
+      "pin": {
+        "issue": 329,
+        "archive_path": "black/12/12.json",
+        "metadata_sha256": "23350acb8d9de4fbf9bb86cc953795ff9be760e544740d36e9f3fe72d282e2d2",
+        "fixed_commit": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+        "fix_parents": [
+          "013cb2b374cc6d649d25bc35ba592a8f88f484df"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-329-r5-20261129",
+      "attempt_ids": [
+        "study-black-329-r4-20261129",
+        "study-black-329-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-329/git-acquisition.log",
+          "sha256": "707ec85e74bfd993539efaa450dcf3ca4727ac9826a837a227116ea40b9f5c26",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-329/run-r4.log",
+          "sha256": "465d9f7669847cc61584424120875beec01dfac9c5c0bf9f9a3a3c5649c860cf",
+          "last_line": "{\"case_id\": \"black-329\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-329/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-black-329-r4-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-329/run-r5.log",
+          "sha256": "f1800441a7b7bc7f28e8285315ae930ccea135bfdeb3e8bf6dfb09f853091027",
+          "last_line": "{\"case_id\": \"black-329\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-329/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-black-329-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-329/stage-r4.log",
+          "sha256": "95de54d421b87d0d7e3eebda20bff7abebb75a1baf31c6039a8c2905032c5cd8",
+          "last_line": "black-329 {'tests/data/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-329/stage-r5.log",
+          "sha256": "95de54d421b87d0d7e3eebda20bff7abebb75a1baf31c6039a8c2905032c5cd8",
+          "last_line": "black-329 {'tests/data/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-334",
+      "pin": {
+        "issue": 334,
+        "archive_path": "black/11/11.json",
+        "metadata_sha256": "e08638913f3447b84b8b4b05a1880e4dfcbaeac17453744b7303024f70199f4b",
+        "fixed_commit": "e1ef57a29e03fb49688d27ed72c58ce80809f50f",
+        "fix_parents": [
+          "df2ae3bbe6c45298aabb6c04e85cb353205626f1"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-334-r5-20261129",
+      "attempt_ids": [
+        "study-black-334-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-334/git-acquisition.log",
+          "sha256": "0a4496ca9fbb31148c80b24f0923791df83ce22ca7a5971aa8dd9ec750c90e97",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-334/run-r5.log",
+          "sha256": "dcc6282a470b74ba94c8ac0ea56b529f7cac6a282c0545420ddb9c8b665d1277",
+          "last_line": "{\"case_id\": \"black-334\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 2}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-334/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-black-334-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-334/stage-r5.log",
+          "sha256": "2a98a87fbd0d7473cdcf331d95cef5bf27d430d11d1d2d33e6c080cea17a9cc6",
+          "last_line": "black-334 {'tests/data/debug_visitor.out': ['tests/test_black.py::BlackTestCase::test_debug_visitor'], 'tests/data/fmtonoff2.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff2']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-335",
+      "pin": {
+        "issue": 335,
+        "archive_path": "black/10/10.json",
+        "metadata_sha256": "af05de5caa02e4501452e46ef29896d65f133cba684466a056cd58688db5f043",
+        "fixed_commit": "df2ae3bbe6c45298aabb6c04e85cb353205626f1",
+        "fix_parents": [
+          "8a8c58252cc023ae250d6febd24f50a8166450d4"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-335-r5-20261129",
+      "attempt_ids": [
+        "study-black-335-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-335/git-acquisition.log",
+          "sha256": "6eedc5764d6bdc568336db352b17cc187c6256749b29be76e9d397ac335c4130",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-335/run-r5.log",
+          "sha256": "ae38372fdd3321ecf8b9810a20292972e1530038f4d2dc3aa69d5f87fbd65d36",
+          "last_line": "{\"case_id\": \"black-335\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-335/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-black-335-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-335/stage-r5.log",
+          "sha256": "31913bca89ab79654d3a6058c2646c845db1a6977a06522e402ed0cb26a628c1",
+          "last_line": "black-335 {'tests/data/fmtonoff2.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff2']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-371",
+      "pin": {
+        "issue": 371,
+        "archive_path": "black/9/9.json",
+        "metadata_sha256": "3c7244e06b718393556d835fe4bf9ea9f061693a54d2940f1f5df9a60bd11407",
+        "fixed_commit": "d93e72680625a100c7c5701280f1bcf83124ae40",
+        "fix_parents": [
+          "98b6c887da891eb1a4d9401a13ec12f9c5e7f7eb"
+        ]
+      },
+      "status": "excluded",
+      "selected_run": "study-black-371-r5-20261129",
+      "attempt_ids": [
+        "study-black-371-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-371/git-acquisition.log",
+          "sha256": "fc86a81ef27c44b1012dde28371b1db0f48515893799e20c595a60516958884c",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-371/run-r5.log",
+          "sha256": "3a6c80b1ee2e0c87e28ec4069dcd574cb386b94c22835b895fc76f67254b3061",
+          "last_line": "{\"case_id\": \"black-371\", \"exclusion\": \"timeout\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-371/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-black-371-r5-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-371/stage-r5.log",
+          "sha256": "2840ee2e9a65e040bc95a49731982ade9041b401d04f852be04257e1413e5591",
+          "last_line": "black-371 {'tests/data/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-385",
+      "pin": {
+        "issue": 385,
+        "archive_path": "black/8/8.json",
+        "metadata_sha256": "8d2d966436544ed5a76f3597ffeaa130ab31553d9fe0a422f4f5c8c614a0270f",
+        "fixed_commit": "e94a41f92a568706700522aaad48ebd137fe1d8b",
+        "fix_parents": [
+          "df965b055808bbfbe32f4f20ac949b364dafc900"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-385-r5-20261129",
+      "attempt_ids": [
+        "study-black-385-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-385/git-acquisition.log",
+          "sha256": "0cc5d8114b7186435a7d7d69460a0d556f9c75344c164794bb88391e84e1d546",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-385/run-r5.log",
+          "sha256": "1d872d8868e552c8c390c12aa3d9b4a3fd672a86bbfd7278c6deb3fc52fac5af",
+          "last_line": "{\"case_id\": \"black-385\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-385/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-black-385-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-385/stage-r5.log",
+          "sha256": "58dfb485bfcd1e6aa3930bff867319540231576ba1028c3db0ce651d78a8648d",
+          "last_line": "black-385 {'tests/data/fmtonoff.py': ['tests/test_black.py::BlackTestCase::test_fmtonoff']}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-389",
+      "pin": {
+        "issue": 389,
+        "archive_path": "black/7/7.json",
+        "metadata_sha256": "0b491491091a6d47e8b86506fa7ea341439ba1eb77ed3b71da2c4551bc025862",
+        "fixed_commit": "dd8bde6d2fbfe8a7a11093e761a0cb5837efa96a",
+        "fix_parents": [
+          "3bdd42389128bbbe8b64a8e050563f09bff99979"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-389-r5-20261129",
+      "attempt_ids": [
+        "study-black-389-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-389/git-acquisition.log",
+          "sha256": "8379c0cc839876ba5286d8d70915af69e41e3df78bf1a84c3be9726dc7ed6a8c",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-389/run-r5.log",
+          "sha256": "0193c612f70cf2824351aca1c6da1699497825c92e32d42526352afdc47a91ac",
+          "last_line": "{\"case_id\": \"black-389\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 2}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-389/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-black-389-r5-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "black-569",
+      "pin": {
+        "issue": 569,
+        "archive_path": "black/6/6.json",
+        "metadata_sha256": "e5b7be922ded5c6a6b833dcf252aa2845b555c1db53b1f15a1b51f694fb9b2a1",
+        "fixed_commit": "55db05519ebfc502680aa55d289b7e47f6b2c6af",
+        "fix_parents": [
+          "bfc013ab93d0993a6e24235291dddd4c4ecd64ee"
+        ]
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-569/git-acquisition.log",
+          "sha256": "c0d962bcde9ad3787700f0cf9fdfd2304821a998b1a80c642983af72cade237b",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-569/run-r9.log",
+          "sha256": "a6b3828ed280199cac44709dfef32f53ff583b8774dafc11d5405cbf9e4d33f4",
+          "last_line": "could not export artifact 'coverage.json': artifact exceeds remaining export budget"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-569/stage-r6.log",
+          "sha256": "cac70156bf84b49ff0d3ec2e0ed2868db06399f7d3e435b27ae5a056fa7376eb",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-569/runtime-resume/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-569/runtime-resume/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-569/stage-r7.log",
+          "sha256": "e97c8d55f0e3c5f8e908f5e9478286325130a9d3a71d3b7dfc98062a56e4ec09",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-569/runtime-resume-r7/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-569/runtime-resume-r7/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-569/stage-r8.log",
+          "sha256": "0b6ade558f6de7016dea41987cf24150d7793691724df023ef84fcbf346dcb5b",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock verify failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-569/runtime-resume-r8/verified/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock verify failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-569/runtime-resume-r8/verified/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-569/stage-r9.log",
+          "sha256": "b7d44ec1d6cca5907bec853427bf00bfc0771ac081e176e934d5b5d7e5f141a6",
+          "last_line": "black-569 sha256:050483524990a419d85e65c693d06aad797fd412a4855f29bbfe0f2d27753e62"
+        }
+      ]
+    },
+    {
+      "case_id": "black-593",
+      "pin": {
+        "issue": 593,
+        "archive_path": "black/5/5.json",
+        "metadata_sha256": "0b8a06fcee4db4898311b450c28c71176f908f7b88540e5bacd108408fa694c3",
+        "fixed_commit": "f8617f975d56e81cfb4070ce65584f7b29a77e7a",
+        "fix_parents": [
+          "8c8adedc2a74a494c24f93e405b6418ac32f54cd"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-593-r7-20261129",
+      "attempt_ids": [
+        "study-black-593-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-593/git-acquisition.log",
+          "sha256": "87ae0f844c06d1bd6395dbeda66a173c02b58d89d73d04fbaa0c2a1fca386736",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-593/run-r7.log",
+          "sha256": "ae9bbdaa66b145aaf8892d342738dad72d9f0b750e0fc181b4eba890b19adec3",
+          "last_line": "{\"case_id\": \"black-593\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-593/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-black-593-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-593/stage-r6.log",
+          "sha256": "8f5aff4bc79e359b351cfae1c49e150d12ad545951e9e5c2d5e2f2fafccef0c6",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-593/runtime-resume/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-593/runtime-resume/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-593/stage-r7.log",
+          "sha256": "69f6c6bc522782ae2b3cf3f8c33d7289954b1273855394b639cb0796c00f62b3",
+          "last_line": "black-593 sha256:17b6d7d7e72ada9baba991220e637c5b2d86b7f2e4ceb267ff4469e0b4ceb49a"
+        }
+      ]
+    },
+    {
+      "case_id": "black-1596",
+      "pin": {
+        "issue": 1596,
+        "archive_path": "black/3/3.json",
+        "metadata_sha256": "58a0a49042a4163daaff8c1eb0fd16b9e2cd6735a19844d724cb5ab83697811c",
+        "fixed_commit": "7bca930ca3d84bbd01e98937b6b8a493d0254c7c",
+        "fix_parents": [
+          "e3ccabb23c5dc5495bd8f96b5c90c1db6a350d6d"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-black-1596-r7-20261129",
+      "attempt_ids": [
+        "study-black-1596-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1596/git-acquisition.log",
+          "sha256": "a281f558cb81435b04cee82ad887785e01f90aaff4369b01de1e8b2dc49ae7e5",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1596/run-r7.log",
+          "sha256": "c2866ba1534475d165d8597b5c7d5b8f47d78b75a1758c99e7881d539be31d89",
+          "last_line": "{\"case_id\": \"black-1596\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1596/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-black-1596-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1596/stage-r6.log",
+          "sha256": "73b3af8bb5a8e905d1f4a611650a0b43582170869520e0a167f787803ec85890",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1596/runtime-resume/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1596/runtime-resume/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1596/stage-r7.log",
+          "sha256": "ef38da29317bbe3c4ed3bb6e194cabe7f0be8e258e11aac4c14565c6c4c3a27d",
+          "last_line": "black-1596 sha256:0b021a26be801d8f6f83867ca132b553ac9ab50f4fe98198ed026c9b743f5bee"
+        }
+      ]
+    },
+    {
+      "case_id": "black-1632",
+      "pin": {
+        "issue": 1632,
+        "archive_path": "black/2/2.json",
+        "metadata_sha256": "b52bd3d4109964388b965fb2493e425346de2c02b650703bc15224e98fa945c0",
+        "fixed_commit": "20d8ccb54253f8a66321f6708d53e2a05a54079b",
+        "fix_parents": [
+          "62c2b167bcf22683fc11add2f24a132d36e8fd19"
+        ]
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1632/git-acquisition.log",
+          "sha256": "6e5a99c4613fbc9ce4cc82fb08b16f015186d71bad419ef2ca3cff9c07d67122",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1632/run-r9.log",
+          "sha256": "a6b3828ed280199cac44709dfef32f53ff583b8774dafc11d5405cbf9e4d33f4",
+          "last_line": "could not export artifact 'coverage.json': artifact exceeds remaining export budget"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1632/stage-r6.log",
+          "sha256": "e5640d93a0fd50d12dad5a24217475e27a9253abb056f157c81c052cad22633e",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1632/runtime-resume/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1632/runtime-resume/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1632/stage-r7.log",
+          "sha256": "0bf9bbb530bda00cff973a67efd339ab90aa86f7c8a6836880b37080ce248175",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1632/runtime-resume-r7/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1632/runtime-resume-r7/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1632/stage-r8.log",
+          "sha256": "5320558d9fa3a3f38b6e4b1e3cc8155d77f682324227d42af24bd57f2b22a4e5",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock verify failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1632/runtime-resume-r8/verified/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock verify failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1632/runtime-resume-r8/verified/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1632/stage-r9.log",
+          "sha256": "8a75758ac1a5e04f6d9b433a7da85089f659fd9557c94fcc1fa87e3976d4238a",
+          "last_line": "black-1632 sha256:f98d80197d086e5b58671f68640889dbc543181ea5dc3be2c67fd03df2ad5802"
+        }
+      ]
+    },
+    {
+      "case_id": "black-1812",
+      "pin": {
+        "issue": 1812,
+        "archive_path": "black/1/1.json",
+        "metadata_sha256": "1542d8c17d41119ccac3ee9b0b68b17ac2b22b6afbc10d120c6fd377d8fdfcf7",
+        "fixed_commit": "1fc3215e8c8856094b20d497e4e0e3e547ed38eb",
+        "fix_parents": [
+          "7b4ca4bd90c148d72548048f5109537a555aaf77"
+        ]
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1812/git-acquisition.log",
+          "sha256": "3c72c1f795e2cfb16172260096b33db85e3f00212f833fd9e3535dff098cba55",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1812/run-r10.log",
+          "sha256": "a6b3828ed280199cac44709dfef32f53ff583b8774dafc11d5405cbf9e4d33f4",
+          "last_line": "could not export artifact 'coverage.json': artifact exceeds remaining export budget"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1812/run-r7.log",
+          "sha256": "a6b3828ed280199cac44709dfef32f53ff583b8774dafc11d5405cbf9e4d33f4",
+          "last_line": "could not export artifact 'coverage.json': artifact exceeds remaining export budget"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1812/stage-r6.log",
+          "sha256": "4577705ea78eab0e8f96e4080ab065c7b4754deabfc97c818c5d48052531ce34",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1812/runtime-resume/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-1812/runtime-resume/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-1812/stage-r7.log",
+          "sha256": "bc830d0f33343ba89f4d06267a8f835b8bef6eb339aa989c07a69455142f23e9",
+          "last_line": "black-1812 sha256:6936bcd5d9d71d0c84c69b5b85c391e9c29fc58822e9b8f147151c26eda06fd9"
+        }
+      ]
+    },
+    {
+      "case_id": "black-2254",
+      "pin": {
+        "issue": 2254,
+        "archive_path": "black/0/0.json",
+        "metadata_sha256": "2397550f6e9cf88991406436389666d08c3568fae3df4d204ad653400ad4e53d",
+        "fixed_commit": "40fae18134916b8499bd992d8bef4ae23bcd2986",
+        "fix_parents": [
+          "c1c2418368cfcaa4f49edd7ec599fa45cce2d47d"
+        ]
+      },
+      "status": "excluded",
+      "selected_run": "study-black-2254-r7-20261129",
+      "attempt_ids": [
+        "study-black-2254-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-2254/git-acquisition.log",
+          "sha256": "3f7324f06b41a6b478ea18b6c09fe1c70b99749110dcf69bc2235e352f5bb724",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-2254/run-r7.log",
+          "sha256": "7332008cacf089263b7b4821ee78e4c4af99a4c0659f600f80b7265eb1d8f187",
+          "last_line": "{\"case_id\": \"black-2254\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-2254/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-black-2254-r7-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-2254/stage-r6.log",
+          "sha256": "c6cec4138891548bde43ad17327dc9dc0b69ffcddf8db86be466c9cfe58bfcf1",
+          "diagnostics": [
+            "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-2254/runtime-resume/resolved/execution.json"
+          ],
+          "last_line": "scripts.case_wheels.LockError: Offline lock resolve failed. See /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/black-2254/runtime-resume/resolved/execution.json"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/black-2254/stage-r7.log",
+          "sha256": "711c3c46684ccdb09934f5ff88ce826fc80f70ffd14a448b088458f1b075294d",
+          "last_line": "black-2254 sha256:97320b0932db98f41d32c033ec8309a6d3b734af4d93f5118e2c1b837ad5bc70"
+        }
+      ]
+    },
+    {
+      "case_id": "poetry-3224",
+      "pin": {
+        "issue": 3224,
+        "archive_path": "poetry/3/3.json",
+        "metadata_sha256": "c984fadb88392c5d4aa5c193b1ccd9802c1689dca16224fa0bfaca5653944a6e",
+        "fixed_commit": "89e1d7c11c7566e5735173e17a041a4894f870a4",
+        "fix_parents": [
+          "68f2cc7032d738981a4af52fdff159df95e55a12"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-poetry-3224-r2-20261129",
+      "attempt_ids": [
+        "study-poetry-3224-20261129",
+        "study-poetry-3224-r2-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/poetry-3224/run-r2.log",
+          "sha256": "95a71b393447c5ead0c47762b7011ad0912ef5f00e8be6e178db72bd8d910e35",
+          "last_line": "{\"case_id\": \"poetry-3224\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 4}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/poetry-3224/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-poetry-3224-r2-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "poetry-3263",
+      "pin": {
+        "issue": 3263,
+        "archive_path": "poetry/2/2.json",
+        "metadata_sha256": "ffef4a4222339658d8c786be4e22b62e8237823187f20e0c077bb990a60409b9",
+        "fixed_commit": "7c728f0aacb0abf1084c7cc189f2ed24e43386b3",
+        "fix_parents": [
+          "3067fd4af68addc13aad37048637617a0c68e322"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-poetry-3263-r2-20261129",
+      "attempt_ids": [
+        "study-poetry-3263-r2-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/poetry-3263/run-r2.log",
+          "sha256": "b722478cb5aedb57d69034f0a11906313d1b67866cb4936067edfea5f3830038",
+          "last_line": "{\"case_id\": \"poetry-3263\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/poetry-3263/report-r2\", \"revision\": \"2d871c181063cb343da689780e340b34bf321394\", \"run_id\": \"study-poetry-3263-r2-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "poetry-3303",
+      "pin": {
+        "issue": 3303,
+        "archive_path": "poetry/1/1.json",
+        "metadata_sha256": "1e697ce2ff4207011c28453649b86a61ba2b5ebb6e0d515047c77718c86b2aa9",
+        "fixed_commit": "3c9ced2e12618f9a9946a76c0430b8c80c0d0374",
+        "fix_parents": [
+          "931cf120c80d1400cd5b9933db7cf078ab3718f4"
+        ]
+      },
+      "status": "accepted",
+      "selected_run": "study-poetry-3303-r5-20261129",
+      "attempt_ids": [
+        "study-poetry-3303-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/poetry-3303/acquisition-r2.log",
+          "sha256": "2e36294b8c8ddf5299da00ddbfc8392e7c3998931c8d194609cd91c2507fca9e",
+          "last_line": "#9 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/poetry-3303/acquisition.log",
+          "sha256": "7fcb4f55c0cc90ce94c32f83bc3fd22f8690a2e6658f3b5bf9506bfc75e9bb50",
+          "last_line": "ERROR: failed to build: failed to solve: process \"python -I /tmp/acquire.py\" did not complete successfully: exit code: 1"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/poetry-3303/run-r5.log",
+          "sha256": "d50565d5e7981dcd8b8ca3732e39fee8e66d61bebdc6dd8020e2e5f435c6d672",
+          "last_line": "{\"case_id\": \"poetry-3303\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 2}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/poetry-3303/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-poetry-3303-r5-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "poetry-5141",
+      "pin": {
+        "issue": 5141,
+        "archive_path": "poetry/0/0.json",
+        "metadata_sha256": "50cfcea805097456a4587d1bc225a9b454b3624ec98f6bb75fe84afb3be8e210",
+        "fixed_commit": "fb13b3a676f476177f7937ffa480ee5cff9a90a5",
+        "fix_parents": [
+          "eb27f816f643c905eb8e8086691454d4490e3dfe"
+        ]
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/poetry-5141/git-acquisition.log",
+          "sha256": "1eb1e1036479b3208d3eba66888d629dbf93ac336df7f3b9859a17c859c4e41b",
+          "last_line": "#9 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-13509",
+      "pin": {
+        "issue": 13509,
+        "fixes": [
+          {
+            "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+            "fix_parents": [
+              "042b6f00ad691345812e61bb7e86e52476805602"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/indexing/test_floats.py"
+        ],
+        "metadata_sha256": "7b640f9d2518d9f102c050fe58b9f3317f6336dd9a0aa7bcb2c6c4626d64c4f4"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-13509-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-13509-r2-20261129",
+        "study-pandas-13509-r3-20261129",
+        "study-pandas-13509-r4-20261129",
+        "study-pandas-13509-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13509/git-acquisition.log",
+          "sha256": "36c7fb65001d8b1b71322f2b4a572a12f01f11ee86e2a4ae35d0ed8800b968d9",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13509/run-r2.log",
+          "sha256": "b9d8b281807d1919aef51915170087ab161100d6a121e084822ba5ce0f0cb071",
+          "last_line": "{\"case_id\": \"pandas-13509\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-13509/report-r2\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-pandas-13509-r2-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13509/run-r3.log",
+          "sha256": "3f6310ab6daca33148f0dc5bc8114cd164f271349e939122579a5fe630d6f3dc",
+          "last_line": "{\"case_id\": \"pandas-13509\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-13509/report-r3\", \"revision\": \"3760010cd10fd21cee5c9f07364543e43523a74d\", \"run_id\": \"study-pandas-13509-r3-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13509/run-r4.log",
+          "sha256": "d1af7f23031aaa99aaf15be895039fe6c8ae01ca64361f5a5430aff43e2b586a",
+          "last_line": "{\"case_id\": \"pandas-13509\", \"exclusion\": \"suite unstable\", \"labels\": {}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-13509/report-r4\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-pandas-13509-r4-20261129\", \"status\": \"excluded\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13509/run-r5.log",
+          "sha256": "e9235ed3823605ae345cddd81b97f2e6dc768f2f48e78b0b5189424cd21a071e",
+          "last_line": "{\"case_id\": \"pandas-13509\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-13509/report-r5\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-pandas-13509-r5-20261129\", \"status\": \"accepted\"}"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-13598",
+      "pin": {
+        "issue": 13598,
+        "fixes": [
+          {
+            "fixed_commit": "5a521713f3892539b648bc2735d3cc502feb2b48",
+            "fix_parents": [
+              "694fe61f931e1c0f034f93f3e0f1084a8974a1f3"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_strings.py"
+        ],
+        "metadata_sha256": "adf0ba033be0168cd7bc2ba4b0b785a5e99c041dbcd4dabcf813b2a8fb36195d"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-13598-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-13598-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13598/git-acquisition.log",
+          "sha256": "03438149cd990daf60ec37b224114fa27b953997075ea777ddf9993370363395",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13598/run-r5.log",
+          "sha256": "5e34d173a90cd6d81386d9aedfc87a35d5cd78afb725ea51b605e35c743607a3",
+          "last_line": "{\"case_id\": \"pandas-13598\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-13598/report-r5\", \"revision\": \"cdd4d89087130caf18650b8220b085a630771ec1\", \"run_id\": \"study-pandas-13598-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13598/stage-r5.log",
+          "sha256": "38931cb498b3d3c75c7b8363580cf1045ba10394286b533e254e3790d7e88f45",
+          "last_line": "pandas-13598 sandbox image sha256:39cd63ed7e07e15ef31415033880dd7df5905680da2e86a2246d8ed269c840e4"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-13695",
+      "pin": {
+        "issue": 13695,
+        "fixes": [
+          {
+            "fixed_commit": "b05453631270d4b78f79dc272222d5f3fe499ad7",
+            "fix_parents": [
+              "9f635cd74316d26110809bf1bb2a5525ac4d23fe"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tools/tests/test_merge_asof.py"
+        ],
+        "metadata_sha256": "cfbcfffcc156e4cf28601d83d50e36f5938f270227cd3d7361fae13f29845e74"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-13695-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-13695-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13695/git-acquisition.log",
+          "sha256": "ffd7f943d63aeae233e17c1c28d34a2736e9469a2e76368310e621cd6f3ed5b6",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13695/run-r5.log",
+          "sha256": "f66289912a029d24c19598a8afc0cbdc0f34decdc26e816a6424a338d6ea7d14",
+          "last_line": "{\"case_id\": \"pandas-13695\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-13695/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-pandas-13695-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-13695/stage-r5.log",
+          "sha256": "009baf5f07ffb3a45d20cdb6e48d0538fc41c9fc132462cf63d7060bea885496",
+          "last_line": "pandas-13695 sandbox image sha256:213bb9a2acf11ba73b7b57e3af334c682a788619caae81f521d108fc9082736c"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14390",
+      "pin": {
+        "issue": 14390,
+        "fixes": [
+          {
+            "fixed_commit": "286b9b94d97fb2256d228a8970e92eee2ac3078a",
+            "fix_parents": [
+              "7d40f18718ba80e8b8d706eaed2fc4c098686e71"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/io/tests/json/test_pandas.py"
+        ],
+        "metadata_sha256": "e37a69c2f0561f632c65be2332595fdb96380c0172a823a918a8027e5f97f278"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14390-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14390-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14390/git-acquisition.log",
+          "sha256": "8f9dfd984b752bfc6c14a0ed7f35545ce42ac5487ec5cfa2ce7c3094257ccdfc",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14390/run-r5.log",
+          "sha256": "827bd09204e531784712a9cbafd2f6e48facde06cf3679bbfafdbf2d72398a22",
+          "last_line": "{\"case_id\": \"pandas-14390\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14390/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-pandas-14390-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14390/stage-r5.log",
+          "sha256": "9cdc61b6822e325e9d37b591c64f6339b9d7c1f4819862e8a73cab6c937aff8a",
+          "last_line": "pandas-14390 sandbox image sha256:366a6823279ca2648a5cff9a2008ed80d17912b5a1c863f308b5ede061a576cd"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14416",
+      "pin": {
+        "issue": 14416,
+        "fixes": [
+          {
+            "fixed_commit": "fd3be00bc46b416437e8cfafcf5661ec57385e2f",
+            "fix_parents": [
+              "750b6aebf5fb4eef0be7aca67d7ceb97ef503e32"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_combine_concat.py"
+        ],
+        "metadata_sha256": "aa5bb6cc609b03d3832dc66d6312f26f016fc3d48c91ba9336c4207bd23ff49b"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14416-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14416-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14416/git-acquisition.log",
+          "sha256": "9119d7ebacaaefd05869aa4c98f84f607b6e06828090db1854adb7de6def95e4",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14416/run-r5.log",
+          "sha256": "cb58aa7e7021b1893825f3f504e7a0b2731166ebbc6b9259e48377aa87a598fb",
+          "last_line": "{\"case_id\": \"pandas-14416\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14416/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-pandas-14416-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14416/stage-r5.log",
+          "sha256": "370617049803ed902909a3698f76b14d7f9679a9da1bfe37e6974659637451b6",
+          "last_line": "pandas-14416 sandbox image sha256:952d46ee381d6314703f0fd0da54108ec4287f83eb36419e7d4b81426ea49e3b"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14466",
+      "pin": {
+        "issue": 14466,
+        "fixes": [
+          {
+            "fixed_commit": "f99f050aaf29e4b7e9190488904c12bb719f8210",
+            "fix_parents": [
+              "48520083ae27eefb9a918b430523151df9166704"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_groupby.py"
+        ],
+        "metadata_sha256": "2729643d0215ccbd91ab19f3e5e53b179518d0511e6f1eb21d5bac490c7b5cb8"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14466-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14466-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14466/git-acquisition.log",
+          "sha256": "6556d0f9abc0bf41f14d076a8d01b96b91862321d02cb7dc4ae039ebc705ec3f",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14466/run-r5.log",
+          "sha256": "3d73343f41f0237c664b4d3bfd9464cbb6ca7632bd6a5558f9ebfb713d53187b",
+          "last_line": "{\"case_id\": \"pandas-14466\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14466/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-pandas-14466-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14466/stage-r5.log",
+          "sha256": "a0320652a5fb19f37ab88bfea3b15c80ca477080657e92743f49a8d3377687a6",
+          "last_line": "pandas-14466 sandbox image sha256:51305a74590a7b5ddf08a5b9df59d4f5195d807ea84f89291bbcbf8538693258"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14472",
+      "pin": {
+        "issue": 14472,
+        "fixes": [
+          {
+            "fixed_commit": "6ff53c2b47b026f605e415d3cd5f3b0dda7e0774",
+            "fix_parents": [
+              "2e77536bdf90ef20fefd4eab751447918e07668f"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tools/tests/test_util.py"
+        ],
+        "metadata_sha256": "a5f3402819719b932cb809195aeae81e8d00ae8d39f60f1c48e5da29fb702f19"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14472-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14472-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14472/git-acquisition.log",
+          "sha256": "22bce2db0c442f3e2d27783f22d61d3f666bedf123e2f787d117e98d4b4a9100",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14472/run-r5.log",
+          "sha256": "52e5a84f5a2f98286d2441997923884ecc7cd8ace1ab65939dab05fa293d4beb",
+          "last_line": "{\"case_id\": \"pandas-14472\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14472/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-pandas-14472-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14472/stage-r5.log",
+          "sha256": "eaec0cc5fc8401cb45bce45f01ed39d6d02c7093852131d649f381ac761a3dbb",
+          "last_line": "pandas-14472 sandbox image sha256:f9b87f2b3d4e892678268dd6217938c6a03a600573db2a894a58880ecb388da3"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14481",
+      "pin": {
+        "issue": 14481,
+        "fixes": [
+          {
+            "fixed_commit": "fe2ebc15d696f02dc3137c0d0c318c7bca6abb7c",
+            "fix_parents": [
+              "13088842a7218e8e4626ab68f0c4f204f25f0ba4"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/indexes/test_range.py"
+        ],
+        "metadata_sha256": "07f8ed90979298aa44091cef20415ac4ca562a01be44744899285012ad2af41c"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14481-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14481-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14481/git-acquisition.log",
+          "sha256": "c26da4a1ad333b15159e8853d658622674210c8008d93bea75653b9efec56ba9",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14481/run-r5.log",
+          "sha256": "4f77aa4de37ffe1011d00f9b8e8d856af3557a1d27f06df1c5863618467c4118",
+          "last_line": "{\"case_id\": \"pandas-14481\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14481/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14481-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14481/stage-r5.log",
+          "sha256": "36d1d56517f7698b54498f04a79a43a2e4479a02cccf232356ca73ce5b2f6f7f",
+          "last_line": "pandas-14481 sandbox image sha256:531e87e5aa6b8f9368e2067cf69efa2df7ac36ad06274ae29781ba420e218b9b"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14504",
+      "pin": {
+        "issue": 14504,
+        "fixes": [
+          {
+            "fixed_commit": "b5864b0af00ef9406dca5f4988fd79ff8341bbc6",
+            "fix_parents": [
+              "7e6693797674611353c8e3ae6fe405114bb8140c"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tools/tests/test_util.py"
+        ],
+        "metadata_sha256": "381908badb28ebea0163ab985ef886d4403c71e60ef7f1ad72d082ef50222dbc"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14504-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14504-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14504/git-acquisition.log",
+          "sha256": "3e89964dcc7258a8daeac2cbf1c5f192fb276635e4df0133ea9bdec9a774e307",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14504/run-r5.log",
+          "sha256": "ec7bb2e80649f1b633ccbd9cb0669a9325a473c7601cad8a676b9297d880ac30",
+          "last_line": "{\"case_id\": \"pandas-14504\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14504/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14504-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14504/stage-r5.log",
+          "sha256": "4ef3e391f357ee7682a25942746aab3d885f574ce71fb9388ab4cb0b4caf5fdb",
+          "last_line": "pandas-14504 sandbox image sha256:5fb4568cb43a00b1133c8080194359348fcf7e179c54a4bbcdf891cccb43ea0f"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14522",
+      "pin": {
+        "issue": 14522,
+        "fixes": [
+          {
+            "fixed_commit": "0252385a71f8b8738c3223dcc44af001baa79b10",
+            "fix_parents": [
+              "7dd451d881964d958acbd078e8dba505906b01bf"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_categorical.py"
+        ],
+        "metadata_sha256": "07e48f91e5b440f10e526572fad56b8d5c6fa3b8479e5c31c5d0fc0c0207b42f"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14522-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14522-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14522/git-acquisition.log",
+          "sha256": "df24296b9bf12d6676b69e0c62c0a78ca9d244414b808a71b53def727a0a1362",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14522/run-r5.log",
+          "sha256": "146dbc643c6d71c153a93742224f5f0b6213f99cdcab809d5b7f4d0a5622d7fd",
+          "last_line": "{\"case_id\": \"pandas-14522\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14522/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14522-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14522/stage-r5.log",
+          "sha256": "e980f0c1d2686086c15e0c3c383ff9e5da650ff582d97b8a8c2c014abe35e6eb",
+          "last_line": "pandas-14522 sandbox image sha256:96bd45255436f0bf542560e2e39d56d4e26be4186525a8395a824286320a001f"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14580",
+      "pin": {
+        "issue": 14580,
+        "fixes": [
+          {
+            "fixed_commit": "7dd451d881964d958acbd078e8dba505906b01bf",
+            "fix_parents": [
+              "caab85b8520d530c8c67a9e363c8f87905a456e8"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_categorical.py"
+        ],
+        "metadata_sha256": "5632456204609b88f482935128b0a3535321727ecab1532a13f247a9bf41afb4"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14580-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14580-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14580/git-acquisition.log",
+          "sha256": "df70e8af4cf314397f3c7495ddc09e3b5f96e5fbbc2f08244cdb6a332fa42f66",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14580/run-r5.log",
+          "sha256": "fd97d95a44b1b30310606b1524c09298c05c634918f3b24f046f9ea1323aa62d",
+          "last_line": "{\"case_id\": \"pandas-14580\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14580/report-r5\", \"revision\": \"ee80422e6bea5079250c4fa7f3f5ed074946d1dd\", \"run_id\": \"study-pandas-14580-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14580/stage-r5.log",
+          "sha256": "678a9947a5c7be2121b332b23092994806acdad7d1f9f417685c53b02e9ff590",
+          "last_line": "pandas-14580 sandbox image sha256:ccfbb1c99c249f10048edd74b9ab90190f8f4ba5c5e2af97fe610da94278a353"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14617",
+      "pin": {
+        "issue": 14617,
+        "fixes": [
+          {
+            "fixed_commit": "d0a281fd60a2099c932151280af88d5392ea9a84",
+            "fix_parents": [
+              "dd368eb574f7f62f8e8e8d667d68b5d06ae241de"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_analytics.py"
+        ],
+        "metadata_sha256": "ec2b98157f7282400e0abd65ba1e66535d280373ea78e3aa40bbf7779fb28f33"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14617-r7-20261129",
+      "attempt_ids": [
+        "study-pandas-14617-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14617/git-acquisition.log",
+          "sha256": "409dc63b8219becfa72377c1a59016374e63595cc010842982be8ccbc14024d6",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14617/run-r7.log",
+          "sha256": "5e7fc1c351acbabef9b3be3f6b6428913f5ff54e7d006928667b3d9a2b414119",
+          "last_line": "{\"case_id\": \"pandas-14617\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14617/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14617-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14617/stage-r5.log",
+          "sha256": "5dbd977296931fac2afcb86fa79f0cb3b8f8090cf9a606e519338bd0a556a0e2",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-14617 fixed: {standard input}: Fatal error: can't close /scratch/objects/pandas/parser.o: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14617/stage-r6.log",
+          "sha256": "210e60504bce196ec98f49f4d5996eff7b134fcad6b9e3af973f24bb0bab612c",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-14617 fixed: g++: error: gcc: No such file or directory"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14617/stage-r7.log",
+          "sha256": "46d82fef6721e6218c1cc3258ccae42ed8fc153252bc682f87e761910cf6ba3b",
+          "last_line": "pandas-14617 sandbox image sha256:3962607902e1e5e7335752a5511812d7fa3eb83016ba59cff316501ab758af0b"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14621",
+      "pin": {
+        "issue": 14621,
+        "fixes": [
+          {
+            "fixed_commit": "f8bd08e9c2fc6365980f41b846bbae4b40f08b83",
+            "fix_parents": [
+              "46000daf257c8e574ca943a57023deac74460edd"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [],
+        "metadata_sha256": "4b6ea3861e58d68de1a6604e8d84ccba91fbc066c96dce649e6ee17c692f53f0"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14621/git-acquisition.log",
+          "sha256": "35a00dfb38069cf67e39e12dd9be85917c42687b64e315fbfc1b60fd8eb1d99b",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14621/stage-r5.log",
+          "sha256": "63a4533d11455f506f9663da13816dc4c3946de32832f10572fb3d2ac87fd36c",
+          "diagnostics": [
+            "AssertionError: No publisher-pinned pytest modules"
+          ],
+          "last_line": "AssertionError: No publisher-pinned pytest modules"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14652",
+      "pin": {
+        "issue": 14652,
+        "fixes": [
+          {
+            "fixed_commit": "2fc0c68ace1cb447f1fa6f016295575a2024db3d",
+            "fix_parents": [
+              "726efc7cd55744eb88636dd6f11293f18355a10a"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tools/tests/test_tile.py"
+        ],
+        "metadata_sha256": "b76740621991cf96c8d998133421f340a1a3a38786cf2d242536d2f7012b9442"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14652-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14652-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14652/git-acquisition.log",
+          "sha256": "47b2701d4a073068e9f28ba9f48ba696174a6f11622e85998481639fef8a7f26",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14652/run-r5.log",
+          "sha256": "3b95805db4c0a8d6b89b308ab24b96a73c28884356d38110f5a4bf4b48a8e1cd",
+          "last_line": "{\"case_id\": \"pandas-14652\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14652/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14652-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14652/stage-r5.log",
+          "sha256": "de11b8777a9b9940a5bb511563d4cf4fa82eb3a955dede528d7e898247030b77",
+          "last_line": "pandas-14652 sandbox image sha256:e18c25ff0f8eec74f9213a9ce0b1c19a39205f762ac30aca7e47d944588c3ea5"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14682",
+      "pin": {
+        "issue": 14682,
+        "fixes": [
+          {
+            "fixed_commit": "9f2e45378cbce5532a8edf2484d62a802369634e",
+            "fix_parents": [
+              "f862b52e752e7f9003ca754179dec7503fccfffa"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tseries/tests/test_resample.py"
+        ],
+        "metadata_sha256": "3324141d7eb56092573eba8a921b744d3e02a317001dc8c43d2da1e792bc7d92"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14682-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14682-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14682/git-acquisition.log",
+          "sha256": "aeec928125e90a1881487e210ab1daa7ce0611bd49556327dd73a57c0f221c26",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14682/run-r5.log",
+          "sha256": "4f7ef85b0f8c3a0331bbc43da45bc35ed85cf4a94387a9281314e4a08e79d252",
+          "last_line": "{\"case_id\": \"pandas-14682\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14682/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14682-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14682/stage-r5.log",
+          "sha256": "a6aa1e59dcb100c4bda7b53aed4bc03bcddf6312cdd91cead90eeeb846e94e2e",
+          "last_line": "pandas-14682 sandbox image sha256:91e66b782a437f0a06c53cfb26f1e85888917e2207bcd1352e915b90827ca072"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14707",
+      "pin": {
+        "issue": 14707,
+        "fixes": [
+          {
+            "fixed_commit": "6e514dacc131f044deb74f0a562a51ef3b1201eb",
+            "fix_parents": [
+              "4378f82967f59097055eef17ede50aa515525551"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_analytics.py",
+          "pandas/tests/series/test_analytics.py"
+        ],
+        "metadata_sha256": "ed4b00158635f055690f558a826c56ea9363ffeb73d6bf1ca45db3750553cbac"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14707-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14707-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14707/git-acquisition.log",
+          "sha256": "ec4c317e3f2246323e8fdfcf531a7a8ca7e881526536e098de8473fbbcfe5b1a",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14707/run-r5.log",
+          "sha256": "9db5ce736dcf12c922a6a0120172801efca13849e63ba8fef621c2bef48c5668",
+          "last_line": "{\"case_id\": \"pandas-14707\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14707/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14707-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14707/stage-r5.log",
+          "sha256": "df86efefa4cdfda385e5bfd4b4d7a3619e254945f0ef48f0ad8876e0cdc887fe",
+          "last_line": "pandas-14707 sandbox image sha256:03bd338a9f9ab897b32c100aee214acd55c5dd8ce0b4e8d2e30ed380180bbc30"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14721",
+      "pin": {
+        "issue": 14721,
+        "fixes": [
+          {
+            "fixed_commit": "b35c68996d4dfcd565dfbd7e27b53b392efe14cf",
+            "fix_parents": [
+              "5faf32a62b52912bc0c4a26622bfc3d72b5121ff"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_algos.py"
+        ],
+        "metadata_sha256": "c77bb02f29e0ea6d01c3c9d1c56281d10e689c31131bb72546f81c96e31b85e6"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14721-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14721-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14721/git-acquisition.log",
+          "sha256": "7bdca10b9d4fd29a94febb726daa934186ecaf8c1b4ca3215e282bf79bccbd04",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14721/run-r5.log",
+          "sha256": "fe207bd10f19adef6c3c49936a5bc712baff32e534d10fe32b63657c18030024",
+          "last_line": "{\"case_id\": \"pandas-14721\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 3}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14721/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14721-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14721/stage-r5.log",
+          "sha256": "e334d2f65c7c34601ae6a4ce6478877a0f8b58d57e3b22a3898d1805b7f879f2",
+          "last_line": "pandas-14721 sandbox image sha256:67179771b77e9f307905abc6bfe16364704270e1737ed3de7f0115d246690629"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14730",
+      "pin": {
+        "issue": 14730,
+        "fixes": [
+          {
+            "fixed_commit": "6eb705f5350a0eeffd9e7663d7b4bf54acb4d6af",
+            "fix_parents": [
+              "b957f6fd54c32c962f228d1d19548509e1531968"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/indexing/test_indexing.py"
+        ],
+        "metadata_sha256": "017cc1ba329e810eced3afbcc70c40d20c5cdcccae938d1418b2569cf047fa53"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14730-r7-20261129",
+      "attempt_ids": [
+        "study-pandas-14730-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14730/git-acquisition.log",
+          "sha256": "2c2a5320a3e19fefc365f194b74c6f4e9791bdb7394ceacd10f4fafc6ea268ac",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14730/run-r7.log",
+          "sha256": "dcc42046ab353751ab9ebc875a1ac8f92ebfba0432f21105a4568a6c2e379df3",
+          "last_line": "{\"case_id\": \"pandas-14730\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14730/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14730-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14730/stage-r5.log",
+          "sha256": "7d7cf84232922cb0910058455bed89c248713119459c6362bf230e25e68b952a",
+          "diagnostics": [
+            "AssertionError"
+          ],
+          "last_line": "AssertionError"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14730/stage-r7.log",
+          "sha256": "39fbf99f70b4963b7f872fda16ea76c413b8e17e5f3b9a549ac03488e7275b63",
+          "last_line": "pandas-14730 sandbox image sha256:b5fedcf519d4522aaa5dc6e1d0ac3c7fe10c6950d563cfa7f9eb2bfe4833cd13"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14770",
+      "pin": {
+        "issue": 14770,
+        "fixes": [
+          {
+            "fixed_commit": "c0e13d1bccd4a783486eba8cc769db48a7875de8",
+            "fix_parents": [
+              "f23010aa930e4301a6e70efce92ed1afc50dfaaa"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_groupby.py"
+        ],
+        "metadata_sha256": "51b4091e9215585599aa5b5fe76cff77af2ac31c50526b724c1b94bb7ef4c3ad"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14770-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14770-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14770/git-acquisition.log",
+          "sha256": "c15798d5da72c376ef25cb621e4b51f5e688a3e5f1b970431f53399f15ad74e7",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14770/run-r5.log",
+          "sha256": "ce9029044efb3f52492200b3e235c7a34d5e4331d9fb9214dfda839ea8f8831b",
+          "last_line": "{\"case_id\": \"pandas-14770\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14770/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14770-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14770/stage-r5.log",
+          "sha256": "d9d8a2c0f8de46737e80cc9a3715859d5cb29b8b979c39dbc72a54a585571d93",
+          "last_line": "pandas-14770 sandbox image sha256:a70debdb3b5f659a2873254c3782edb6f067cdd66512c1723facaaf276aba24a"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14776",
+      "pin": {
+        "issue": 14776,
+        "fixes": [
+          {
+            "fixed_commit": "f23010aa930e4301a6e70efce92ed1afc50dfaaa",
+            "fix_parents": [
+              "27fcd811f5b5df89eeede049cd048d94a65e7ff4"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_groupby.py"
+        ],
+        "metadata_sha256": "850061db05d430ac3343564cc36d01dd54250ae5c043a1a52fbf57f9c4ed1981"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14776-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14776-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14776/git-acquisition.log",
+          "sha256": "a42254b7593653e5e711ecd88107614e8fa653611cb376ace57dfa07ece381f9",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14776/run-r5.log",
+          "sha256": "5ac504aa50a30668a048898155afc008b544a2600be319fde9a2df682fbe3bd2",
+          "last_line": "{\"case_id\": \"pandas-14776\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14776/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14776-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14776/stage-r5.log",
+          "sha256": "b03bf4585b1bf0764c1fb2f0c672a61df0d9065f030440f8fd69989c6b10df87",
+          "last_line": "pandas-14776 sandbox image sha256:a88e236813de5114ff2ab7679fcb49583920a1806bb48078ff4871ddf24a3539"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14922",
+      "pin": {
+        "issue": 14922,
+        "fixes": [
+          {
+            "fixed_commit": "6bea8275e504a594ac4fee71b5c941fb520c8b1a",
+            "fix_parents": [
+              "97b4295add096fb207faf4c8ac413a3244f5fffd"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_sorting.py"
+        ],
+        "metadata_sha256": "487f2dad61dea24f039257298b5de010c2a3be763ca63a7009703d73062af429"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-14922-r5-20261129",
+      "attempt_ids": [
+        "study-pandas-14922-r5-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14922/git-acquisition.log",
+          "sha256": "d3bb85615a6fdb035f47998cb5683b238bde010ceeb939446b9074d0e6ff54a0",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14922/run-r5.log",
+          "sha256": "b39da34bb254a9522597f47426d8ceef04fb7b9527be006bf6510a2717769d86",
+          "last_line": "{\"case_id\": \"pandas-14922\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-14922/report-r5\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-14922-r5-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14922/stage-r5.log",
+          "sha256": "025501920df61a3593f89e1ae43c2d8352dd6c9f3d60188bb83629bcc529f6f7",
+          "last_line": "pandas-14922 sandbox image sha256:8d63a13dec46b1c8a8d3de772acc08ad35fa763fd0f1de91528c75c9c29e8269"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-14973",
+      "pin": {
+        "issue": 14973,
+        "fixes": [
+          {
+            "fixed_commit": "298b241be32365e3e2c8d53fbad098a05de044c9",
+            "fix_parents": [
+              "4a4635d5825a42b8a82483ec000abf4a63967a1e"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/indexes/test_numeric.py"
+        ],
+        "metadata_sha256": "ec6e86957792dd6bf3bc726c778bede4c16abe0752d329d50055ddfc33e1a82e"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14973/git-acquisition.log",
+          "sha256": "0e7d0384bf8c6b0da50195ac98d3696a041c4923c4b13be00bf56b66d6a70ead",
+          "last_line": "#10 DONE 0.1s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-14973/stage-r5.log",
+          "sha256": "607844f3ffef783f60e5475a93492e61176fd9493aac817609d7b0e93ad619f9",
+          "last_line": "pandas-14973 verified sources"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15021",
+      "pin": {
+        "issue": 15021,
+        "fixes": [
+          {
+            "fixed_commit": "6d2293f7399390800ec00b2cf78afa3b9043bef9",
+            "fix_parents": [
+              "34cdfa48881118a6327fe0e599fb41467ef6ffcc"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tseries/tests/test_resample.py"
+        ],
+        "metadata_sha256": "ef4635ceda0ac63ae6ed17ef6d70e539d6418ac9f293645ae2eec2d5668d1221"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15021/git-acquisition.log",
+          "sha256": "8e94ee75b37a46aa406e4925bd69ae44b0f0fee54c82ba21f2bdcfb7954c8eae",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15055",
+      "pin": {
+        "issue": 15055,
+        "fixes": [
+          {
+            "fixed_commit": "be3f2aea4a8ad3f6bf4eb84e6ca3269abff5fcfb",
+            "fix_parents": [
+              "a1b6587153ebf81b02272fc8a717d2b6c9d0c4aa"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_strings.py"
+        ],
+        "metadata_sha256": "86db356c7a376b36eb86a5ba8024e8afe6c125449495366259a80c596468cbd6"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15055/git-acquisition.log",
+          "sha256": "98c31761ff2ef101395a2892c773dda90b9c6ed813e85766706704696ef8182d",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15155",
+      "pin": {
+        "issue": 15155,
+        "fixes": [
+          {
+            "fixed_commit": "4c65d5fc79ea435bc4e47d8af2914cba324117bd",
+            "fix_parents": [
+              "fd5471208244ae1cb9cb426d6aa02ab408cfacba"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/groupby/test_categorical.py"
+        ],
+        "metadata_sha256": "272f247b21ec441103e264e26a72b12f57fe7369324373f157e823aa4a2e098f"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15155/git-acquisition.log",
+          "sha256": "d6d850701b09b69ea628204ba6f970c61b1b44c58a5e8ccd6441d2caf7f17481",
+          "last_line": "#10 DONE 0.1s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15155/stage-r5.log",
+          "sha256": "e1e55bab6e06e0d1ec10316ce3d32cc0bd530118e8b33cd2a5643796c012df2f",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15155 fixed: /usr/bin/ld: final link failed: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15155/stage-r6.log",
+          "sha256": "277e7def378dea1387cf07e7da850eaef39bfb211408fa7bcb898ca89a37c5d7",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15155 fixed: g++: error: gcc: No such file or directory"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15155/stage-r7.log",
+          "sha256": "071f2cc150ea8edc52047599a03f16eace746bfc4465817475a84db0df7e901b",
+          "last_line": "pandas-15155 verified sources"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15262",
+      "pin": {
+        "issue": 15262,
+        "fixes": [
+          {
+            "fixed_commit": "595580464a256fb883e8baa5b6e62f2013f0cf1a",
+            "fix_parents": [
+              "7e0a71b02d77a8efbadf2e8c804dbff59639061e"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_combine_concat.py"
+        ],
+        "metadata_sha256": "a29abbdf59f0c1d3ab0b2b77a98561e0d5753cf1632ae1714ed71225fec66375"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15262/git-acquisition.log",
+          "sha256": "1b65af8ca6f14ced3de5af65bf6898f12a4f01e567320c603aee2af0931e0ece",
+          "last_line": "#8 DONE 0.1s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15262/stage-r5.log",
+          "sha256": "f2bb46ca4ac1ce647a6ae9d702956ca30260bb93a6cd8ff9cda38f612fc817f1",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15262 fixed: {standard input}: Fatal error: can't close /scratch/objects/pandas/parser.o: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15262/stage-r6.log",
+          "sha256": "fc2db738ddc1ad15a1f812848f0278d7120ef5049a964548d5b0b5931ef03f1c",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15262 fixed: g++: error: gcc: No such file or directory"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15277",
+      "pin": {
+        "issue": 15277,
+        "fixes": [
+          {
+            "fixed_commit": "f742a66a9b1c5c7756ecfefb5d38c5fca14700b2",
+            "fix_parents": [
+              "7d6afc4b22fde9ce32161917c2440947505bf4ad"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_missing.py",
+          "pandas/tests/series/test_missing.py"
+        ],
+        "metadata_sha256": "da14765c31d9cc95c3a0b7f48f2a050b3d9be8894af062c69ea455f64f472e38"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15277/git-acquisition.log",
+          "sha256": "d34e2bbb344e55593699363b274cf38c92b28ee50d142b6b7a1ef01ff5163045",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15277/stage-r5.log",
+          "sha256": "5a27aaa2f521fdb988ec62f2317824880a4cd9228433d535b7bcb006f80686c4",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15277 fixed: /usr/bin/ld: final link failed: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15277/stage-r6.log",
+          "sha256": "6510bef529fd6c07ec9ae89d29f8c43e22a536b005803fe44c2eae529aa57706",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15277 fixed: g++: error: gcc: No such file or directory"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15348",
+      "pin": {
+        "issue": 15348,
+        "fixes": [
+          {
+            "fixed_commit": "61deba5cfc43425e35c8fc61bcad1123c83a6a5a",
+            "fix_parents": [
+              "dcb4e47a0b6620f1efbe5e02ed493e6513fc8763"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_reshape.py"
+        ],
+        "metadata_sha256": "53dea88356773f966529a97e31e7677591fb921d50199797c9a252c7beb4d655"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15348/git-acquisition.log",
+          "sha256": "6d3db9c47f18954282880bb6840b80b77c1e5e255b2a24bbad30c8cbe8b57310",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15348/stage-r5.log",
+          "sha256": "7c0a7bd460a09b9b8256bb5a68c8f4ad7898e9b9d8e0f8f53a35a14fe610fda0",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15348 fixed: {standard input}: Fatal error: can't write 34 bytes to section .text of /scratch/objects/pandas/src/testing.o: 'No space left on device'",
+            "{standard input}: Fatal error: can't close /scratch/objects/pandas/src/testing.o: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15348/stage-r6.log",
+          "sha256": "322f6803f3f7fb93afc5251756489068a956004654ecdfc7b8ee4463255d4a8b",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15348 fixed: g++: error: gcc: No such file or directory"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15420",
+      "pin": {
+        "issue": 15420,
+        "fixes": [
+          {
+            "fixed_commit": "3fe85afef47e9e079a0fa24f826bb6faaa2341d5",
+            "fix_parents": [
+              "924c16667ee3db5d025c0963f99a778de8aad398"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/series/test_analytics.py"
+        ],
+        "metadata_sha256": "c47186165c865f7b5d23182c89a923927cfa4c1dd98c8fd68d310b0a6226b023"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-15420-r7-20261129",
+      "attempt_ids": [
+        "study-pandas-15420-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15420/git-acquisition.log",
+          "sha256": "030e1352677602f9cba343a099c365436835d3b613542a01963d08af8a29ae27",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15420/run-r7.log",
+          "sha256": "7e279aa67873bd895ee0ff239e6541a86d44b4e7654469f5231e7c801dff5d08",
+          "last_line": "{\"case_id\": \"pandas-15420\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 1}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-15420/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-15420-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15420/stage-r5.log",
+          "sha256": "cd98ed51728efd9760de29dfcbf8429489fb9d73587da831f9b7e6c390809a2f",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15420 fixed: {standard input}: Fatal error: can't close /scratch/objects/pandas/parser.o: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15420/stage-r7.log",
+          "sha256": "30449358f80ead9ab8fdd71534ffa41856e5843824ea4a7828fc59811b3223e4",
+          "last_line": "pandas-15420 sandbox image sha256:5d28261b13fccb8ec3e24e599f56478b67d0ce817bf169305b86f593ba5b0b14"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15424",
+      "pin": {
+        "issue": 15424,
+        "fixes": [
+          {
+            "fixed_commit": "821be3991cca866a5cc9cf3407cd9f68c66c0306",
+            "fix_parents": [
+              "be4a63fe791e27c2f8a9ae4f3a419ccc255c1b5b"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/indexing/test_multiindex.py"
+        ],
+        "metadata_sha256": "34e820367f410260880d0257e1e6dd6cb3fad35e8d3fd05e1ba9a428c0d2178a"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-15424-r7-20261129",
+      "attempt_ids": [
+        "study-pandas-15424-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15424/git-acquisition.log",
+          "sha256": "c622ffad88730954efa3d0c1e86e0e776bbc4bb9270ed0a566f71a7c2de0d29c",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15424/run-r7.log",
+          "sha256": "e7ff57b5b0ca3d8effa115160fe53dc5d5fdd923f9206c08917f3a63c5a9c599",
+          "last_line": "{\"case_id\": \"pandas-15424\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 2}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-15424/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-15424-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15424/stage-r5.log",
+          "sha256": "025999210de46ba668597a0ae069b231bf0dda3a69cfcbae4c906b71b4170972",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15424 fixed: {standard input}: Fatal error: can't close /scratch/objects/pandas/parser.o: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15424/stage-r7.log",
+          "sha256": "79018d96367db645cf1b68359c5d1118b0548890bda73b334d13dcf573b8f9cb",
+          "last_line": "pandas-15424 sandbox image sha256:817c225bf080a3eddf3741d7f0f09a5823394a39ae683a3a91641c803c421679"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15426",
+      "pin": {
+        "issue": 15426,
+        "fixes": [
+          {
+            "fixed_commit": "6c17f67aafd7de8af96032aa415fc798fa3b73ca",
+            "fix_parents": [
+              "fb7dc7dcbde1d81dea28b1b83e1c3bd171a7e73d"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/groupby/test_aggregate.py",
+          "pandas/tests/types/test_cast.py"
+        ],
+        "metadata_sha256": "b01e48d39d50e67ce8774ec5c562877c4fdc22b5d07f33f0d138b161b0541edc"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15426/git-acquisition.log",
+          "sha256": "703d1a8ff5574e71a8abeb8a83db47cca202f9e3d83967626dae34753a256d5a",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15426/stage-r5.log",
+          "sha256": "8893826b5a31825e3aa12bb2d9634ebd22b955f5901df2a1ad3e90db1f7da1ab",
+          "diagnostics": [
+            "raise ValueError(f\"Native compilation failed for {case.name} {side}: {result.stdout} {result.stderr}\")",
+            "ValueError: Native compilation failed for pandas-15426 fixed: {standard input}: Fatal error: can't close /scratch/objects/pandas/parser.o: No space left on device"
+          ],
+          "last_line": "subprocess.CalledProcessError: Command '['/opt/mergelens-venv/bin/python', 'setup.py', 'build_ext', '--build-lib=/scratch/native', '--build-temp=/scratch/objects']' returned non-zero exit status 1."
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15426/stage-r7.log",
+          "sha256": "ef32946ba83ee57f2368529ff73ef66ddc1b94a76a27f0ab44df7bfafc541856",
+          "last_line": "pandas-15426 verified sources"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15428",
+      "pin": {
+        "issue": 15428,
+        "fixes": [
+          {
+            "fixed_commit": "d32acaa7fbe95a96a7118a32324beea1e2e8ae32",
+            "fix_parents": [
+              "11c947997e0f7f91a4170ad7ddcc90124b7f5f2a"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/tools/test_tile.py"
+        ],
+        "metadata_sha256": "fba4624bd88c1f6c569ba330504123400da7fa3a9e3f896ec83b3f5053016d9f"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15428/git-acquisition.log",
+          "sha256": "6ffc354b3b4c81bf6809a984fe67a1defad11f0f902b7a4e65adcd975def5d48",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15428/stage-r5.log",
+          "sha256": "d4047ed7c6b0cf4cef0dd0c2ae9b79e46f3f3ce54d7e26f932f9ad76174b2053",
+          "last_line": "pandas-15428 verified sources"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15447",
+      "pin": {
+        "issue": 15447,
+        "fixes": [
+          {
+            "fixed_commit": "c52ff68a536fafc0204c5afea57abb943a6c37ce",
+            "fix_parents": [
+              "a347ecb574f4e53f43400ad50b507c481ce12edb"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/sparse/test_indexing.py"
+        ],
+        "metadata_sha256": "b103862a56211209e38125790847127d69f8171940a6cff0c0fe6019a52ab208"
+      },
+      "status": "accepted",
+      "selected_run": "study-pandas-15447-r7-20261129",
+      "attempt_ids": [
+        "study-pandas-15447-r7-20261129"
+      ],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15447/git-acquisition.log",
+          "sha256": "925b18753215253c79eac983357ea3ee2c7cba3280edbac45158c765f054fb90",
+          "last_line": "#10 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15447/run-r7-preflight.log",
+          "sha256": "6bfaf33c0e23a2a65d0efe41f996869dbe1038d9a996f9dc5815a6746bf6f16b",
+          "diagnostics": [
+            "Expected a regular file for staged input /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-15447/forward.patch"
+          ],
+          "last_line": "Expected a regular file for staged input /home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-15447/forward.patch"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15447/run-r7.log",
+          "sha256": "1ec55785ca6b28e0e20665582c50bb5afb45887f3878825512c1e691d15d5f42",
+          "last_line": "{\"case_id\": \"pandas-15447\", \"exclusion\": null, \"labels\": {\"A\": 0, \"B\": 6}, \"report\": \"/home/ayush_yadav/mergelens/.pytest_cache/post-gate-2026-11-29/pandas-15447/report-r7\", \"revision\": \"da2129dc6724f0e1f128d8bdb93f678d284d83df\", \"run_id\": \"study-pandas-15447-r7-20261129\", \"status\": \"accepted\"}"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15447/stage-r7.log",
+          "sha256": "eb3cbecb300b40417760ebbf6073c71db0d2087beb376521dc13b2ee4591f369",
+          "last_line": "pandas-15447 sandbox image sha256:4ef5e2a3c6959ebb3df56a6dfeb74c04d1d1fd71d25d62722b6af50680429486"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15463",
+      "pin": {
+        "issue": 15463,
+        "fixes": [
+          {
+            "fixed_commit": "b94186d4c58ee055656a84f55618be537db0095a",
+            "fix_parents": [
+              "03eca9dad6c911d7df12377839e8eb3bb6028d98"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_window.py"
+        ],
+        "metadata_sha256": "11cab6e93a5a9ea21cfe9057570500008245bd6bc7e1983832df538be628e39a"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15463/git-acquisition.log",
+          "sha256": "f6732a2dfd8a3e142b369d11e7ec69ec915bf5451c7df8d3f9f96f021d5283f3",
+          "last_line": "#8 DONE 0.0s"
+        },
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15463/stage-r7.log",
+          "sha256": "12ea899e285ff70e4958502532beb6c6de6283d2e838e309eff165b671145a1a",
+          "last_line": "pandas-15463 sandbox image sha256:e037ad28acf103598eb94f64af5b009630c59d50b4a779467131c544d81eb24c"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15488",
+      "pin": {
+        "issue": 15488,
+        "fixes": [
+          {
+            "fixed_commit": "38a34be9108fc76b68e57860506f428d8d67e002",
+            "fix_parents": [
+              "fdee92214dedf87f351f1ae0613d9f25061359b0"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/sparse/test_format.py"
+        ],
+        "metadata_sha256": "15b1e8a0bb8b2dd226c87deb705ac52b70dd745211ee8c4609e86f59af55320b"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15488/git-acquisition.log",
+          "sha256": "a402001857410a521359d612b030f3edb7d01c46d0447d7debcc5fb9bc7168dd",
+          "last_line": "#8 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15604",
+      "pin": {
+        "issue": 15604,
+        "fixes": [
+          {
+            "fixed_commit": "c9d4e0b01f8b47e7c04fb132081dce607c05757c",
+            "fix_parents": [
+              "8daf677b04b6797e7db894b85da7f6e5a4d356c5"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/series/test_sorting.py"
+        ],
+        "metadata_sha256": "37daaf6063a8028cc8e3fed5dfeadb9da4b0923c11014d9f067eefae60f9b473"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15604/git-acquisition.log",
+          "sha256": "1aca42ba071a2b496f33973ae1194509f0422c551180176706eefd34b62e8dbd",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15676",
+      "pin": {
+        "issue": 15676,
+        "fixes": [
+          {
+            "fixed_commit": "2621b31c7dbd68126867266d2b2e32d3e5e222d5",
+            "fix_parents": [
+              "c7c74ad7b2fc33f68e59a7a4f677ce48c2829b18"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/tools/test_merge_asof.py"
+        ],
+        "metadata_sha256": "fbebe9ff9c7aae5dde9a54703ec408f2cc6f4515e1a555a9bca72036fc6f4768"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15676/git-acquisition.log",
+          "sha256": "6b6b080e0a542a84c712ebd0dd816dbb0bcb77fb661aa9b92ff995253422944b",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15822",
+      "pin": {
+        "issue": 15822,
+        "fixes": [
+          {
+            "fixed_commit": "a9406057b5f48d579d9a9136a183a594c4b1f758",
+            "fix_parents": [
+              "1dab800b412be3613e8f666eb1be88458b631312"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/indexing/test_scalar.py"
+        ],
+        "metadata_sha256": "063b1c4dc8021170c1f8de61ed0e1e6aedc0b66bc1ee1d226be42ebb31a91647"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15822/git-acquisition.log",
+          "sha256": "32486c7ce34a2b49d38313f9258cbe6b7f526f627f0fc546d2274ff76c064899",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15845",
+      "pin": {
+        "issue": 15845,
+        "fixes": [
+          {
+            "fixed_commit": "dd5cef560b2fc30aaad04e74134b3f52b64425ce",
+            "fix_parents": [
+              "f114af045f68ed960cba02d234a959301ad97a79"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/test_multilevel.py"
+        ],
+        "metadata_sha256": "a52cecdacb378c22c18048b45befed033505c5536c920eed2d36306a141e72e4"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15845/git-acquisition.log",
+          "sha256": "4d9d10df03b9856e6a27157db704304baf964d63aec9752a442f40a4a268ca30",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-15955",
+      "pin": {
+        "issue": 15955,
+        "fixes": [
+          {
+            "fixed_commit": "9cb2c2db0dd763bb9e6586d3103a564875ed25d5",
+            "fix_parents": [
+              "b4701a6dcb432ba6c5c5b757f4956ae59d282781"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/tools/test_concat.py"
+        ],
+        "metadata_sha256": "e485797c6d7a742767b2cb0652efd40d341ae63b69070cd64d9acf054eaa9c11"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-15955/git-acquisition.log",
+          "sha256": "07f2cc8b49dc46762ac96517df60c3bf1b57ab08483c740d4fe0d98cd682d23f",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-16114",
+      "pin": {
+        "issue": 16114,
+        "fixes": [
+          {
+            "fixed_commit": "4ca4fca839ced3483f37b3ae2434033e2721e1d5",
+            "fix_parents": [
+              "008e9ec4d2df01dc7325d626a196c0128f6976be"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/frame/test_constructors.py"
+        ],
+        "metadata_sha256": "967e4f85dffc9a1e724b7c06b3d354987b0d3b3c9a5cb668c1ceee2554506f37"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-16114/git-acquisition.log",
+          "sha256": "98ba8924ddd13fd154a3af4d6b9220bb0948793ec5679b9917420ace0fc0f18e",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-16362",
+      "pin": {
+        "issue": 16362,
+        "fixes": [
+          {
+            "fixed_commit": "05d0667169e4b770cfad94f4a19c1d6ae9a98536",
+            "fix_parents": [
+              "85080aaf332711dbaebf4b4b266df053ccc6b52c"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/dtypes/test_cast.py"
+        ],
+        "metadata_sha256": "3d295a63925a2386a3f5793cabe653647148763471de9e09363b6bf10a786ca3"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-16362/git-acquisition.log",
+          "sha256": "f1cc30f2b8cf3a3739bc3f73fbf27f2578a4dbaa02c13d9d1c15f69761c5e1f4",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    },
+    {
+      "case_id": "pandas-16466",
+      "pin": {
+        "issue": 16466,
+        "fixes": [
+          {
+            "fixed_commit": "d419be4333dcb8cf643bdd04c7c4e990feae49f9",
+            "fix_parents": [
+              "e3ee1869ce955df5d3daa59d59e08749471e5be5"
+            ]
+          }
+        ],
+        "publisher_pytest_modules": [
+          "pandas/tests/reshape/test_tile.py"
+        ],
+        "metadata_sha256": "6096d940b394997a5ec202a77bf06e44dcbedf8e669beb4cbb982f57412de5ec"
+      },
+      "status": "setup attempted",
+      "selected_run": null,
+      "attempt_ids": [],
+      "setup_receipts": [
+        {
+          "path": ".pytest_cache/post-gate-2026-11-29/pandas-16466/git-acquisition.log",
+          "sha256": "0040fada9278561bf2147ca3e6043a5653bfbd40b7986579e71b441d3aebffb4",
+          "last_line": "#10 DONE 0.0s"
+        }
+      ]
+    }
+  ]
+}
