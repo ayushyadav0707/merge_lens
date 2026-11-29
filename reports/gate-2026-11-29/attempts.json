@@ -3,7 +3,7 @@
   "date_ist": "2026-11-29",
   "accepted_by_project": {
     "black": 5,
-    "poetry": 1
+    "poetry": 5
   },
   "setting_a_positive_case_count_by_project": {
     "black": 0,
@@ -662,6 +662,282 @@
       },
       "report": "attempts/gate-poetry-3079-20261129/REPORT.md",
       "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3079/gate-poetry-3079-20261129"
+    },
+    {
+      "run_id": "gate-poetry-3098-20261129",
+      "revision": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+      "case": {
+        "case_id": "poetry-3098",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "746d741d81f7b2dd39798ac95e867052d8a4d9d0",
+        "buggy_commit": "08ab6ca43d4de4aa3e4df4d46fb027dc46c1fcea",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 459,
+        "flaky_count": 0,
+        "baseline_failing_count": 155,
+        "preexisting_count": 406,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 268,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 459,
+          "positive": 3
+        }
+      },
+      "cost": {
+        "artifact_bytes": 69501550,
+        "case_elapsed_s": 360.9755307509986,
+        "case_id": "poetry-3098",
+        "exclusion_reason": null,
+        "run_id": "gate-poetry-3098-20261129",
+        "sandbox_elapsed_s": 358.59855134499594,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 75.28205649099982
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 69.87546447299974
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 75.55985701700047
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 34.038426864997746
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.5892774450003344
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 101.25346905399783
+        }
+      },
+      "report": "attempts/gate-poetry-3098-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3098/gate-poetry-3098-20261129"
+    },
+    {
+      "run_id": "gate-poetry-3112-20261129",
+      "revision": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+      "case": {
+        "case_id": "poetry-3112",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "1188b31287df42de615d25b1642ec894c2bb0c12",
+        "buggy_commit": "02307ba118ce96437b4ad50b8e376adb88a1901b",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 463,
+        "flaky_count": 0,
+        "baseline_failing_count": 156,
+        "preexisting_count": 596,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 440,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 463,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 85646133,
+        "case_elapsed_s": 377.11653601099897,
+        "case_id": "poetry-3112",
+        "exclusion_reason": null,
+        "run_id": "gate-poetry-3112-20261129",
+        "sandbox_elapsed_s": 374.33808769200186,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 77.96418321999954
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 77.4978085670009
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 80.57813760900171
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 33.819387714000186
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.6494654710004397
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 101.82910511099908
+        }
+      },
+      "report": "attempts/gate-poetry-3112-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3112/gate-poetry-3112-20261129"
+    },
+    {
+      "run_id": "gate-poetry-3115-20261129",
+      "revision": "a985265b6dbc84d90840605c2d3a3ed76c7d03b1",
+      "case": {
+        "case_id": "poetry-3115",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "02307ba118ce96437b4ad50b8e376adb88a1901b",
+        "buggy_commit": "9f7c9f8b15f8228cde459f143aea721dc835eb17",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 461,
+        "flaky_count": 0,
+        "baseline_failing_count": 156,
+        "preexisting_count": 596,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 440,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 461,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 85325642,
+        "case_elapsed_s": 378.33848985299846,
+        "case_id": "poetry-3115",
+        "exclusion_reason": null,
+        "run_id": "gate-poetry-3115-20261129",
+        "sandbox_elapsed_s": 375.96156630000405,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 80.4773041160006
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 79.34717840899975
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 77.3885680880012
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 34.79647516800105
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.55507267700159
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 101.39696784199987
+        }
+      },
+      "report": "attempts/gate-poetry-3115-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3115/gate-poetry-3115-20261129"
+    },
+    {
+      "run_id": "gate-poetry-3213-20261129",
+      "revision": "a985265b6dbc84d90840605c2d3a3ed76c7d03b1",
+      "case": {
+        "case_id": "poetry-3213",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "e878a5d4e7aeaf022201a55254d5878d1972b63c",
+        "buggy_commit": "89e1d7c11c7566e5735173e17a041a4894f870a4",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 479,
+        "flaky_count": 0,
+        "baseline_failing_count": 159,
+        "preexisting_count": 609,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 450,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 479,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 89216204,
+        "case_elapsed_s": 385.06713777700134,
+        "case_id": "poetry-3213",
+        "exclusion_reason": null,
+        "run_id": "gate-poetry-3213-20261129",
+        "sandbox_elapsed_s": 382.6021628839917,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 76.46358020999833
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 77.20227542199791
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 82.546312167
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 38.158681858996715
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.9145326430007117
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 105.31678058299804
+        }
+      },
+      "report": "attempts/gate-poetry-3213-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3213/gate-poetry-3213-20261129"
     }
   ],
   "aborted_without_case_record": [

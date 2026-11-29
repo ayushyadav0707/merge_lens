@@ -1,0 +1,141 @@
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+........................................................................ [ 73%]
+........................................................................ [ 91%]
+.................................                                        [100%]
+393 passed, 7 deselected in 22.80s
+PASS default test suite — pytest exit 0
+....                                                                     [100%]
+4 passed, 396 deselected in 34.63s
+PASS sandbox test suite — pytest exit 0
+PASS snapshot link preservation — target test failed
+PASS snapshot source link rejection — target test failed
+PASS verifier Docker timeout — target test failed
+PASS network flag — target test failed
+PASS local image pull policy — target test failed
+PASS memory limit — target test failed
+PASS swap limit — target test failed
+PASS CPU limit — target test failed
+PASS non-root user — target test failed
+PASS read-only root — target test failed
+PASS read-only mount — target test failed
+PASS repository mount recursion — target test failed
+PASS input mount recursion — target test failed
+PASS private checkout snapshot — target test failed
+PASS snapshot byte cap — target test failed
+PASS snapshot entry cap — target test failed
+PASS reject special checkout files — target test failed
+PASS scratch size — target test failed
+PASS Docker host environment allowlist — target test failed
+PASS isolated Docker configuration — target test failed
+PASS local Docker endpoint — target test failed
+PASS drop container capabilities — target test failed
+PASS disallow new privileges — target test failed
+PASS PID limit — target test failed
+PASS extra mount — target test failed
+PASS allowlist check — target test failed
+PASS safe artifact names — target test failed
+PASS output path isolation — target test failed
+PASS unambiguous bind paths — target test failed
+PASS combined Docker capture cap — target test failed
+PASS bounded input staging — target test failed
+PASS cumulative artifact export cap — target test failed
+PASS refuse symbolic artifacts — target test failed
+PASS refuse hard-linked artifacts — target test failed
+PASS operation deadline — target test failed
+PASS cleanup daemon failure — target test failed
+PASS cleanup timeout — target test failed
+PASS duplicate case_id check — target test failed
+PASS accepted reverse patch success — target test failed
+PASS duplicate JSON key — target test failed
+PASS duplicate saved case_id — target test failed
+PASS manifest read lock — target test failed
+PASS manifest shared reader — target test failed
+PASS manifest append lock — target test failed
+PASS leakage guard — target test failed
+PASS ranking file hash — target test failed
+PASS pre-ranking outcome read — target test failed
+PASS Setting A buggy revision — target test failed
+PASS pinned snapshot contents — target test failed
+PASS reverse patch result matches buggy revision — target test failed
+PASS frozen reproduction patch — target test failed
+PASS staged pilot required test collection — target test failed
+PASS analysis changed file exclusion — target test failed
+PASS analysis fixture provenance — target test failed
+PASS snapshot symbolic link containment — target test failed
+PASS staged pilot exact image — target test failed
+PASS staged pilot lockfile hash — target test failed
+PASS offline wheelhouse confinement — target test failed
+PASS offline resolution wheel hash — target test failed
+PASS offline source archive hash — target test failed
+PASS offline built wheel filename — target test failed
+PASS offline built wheel hash — target test failed
+PASS native toolchain manifest pin — target test failed
+PASS native toolchain pinned files — target test failed
+PASS offline OCI blob digest — target test failed
+PASS runtime verification receipt binding — target test failed
+PASS runtime wheel hash — target test failed
+PASS case report ranking identity — target test failed
+PASS case report fixed test history binding — target test failed
+PASS case report random sample count — target test failed
+PASS staged pilot output disjointness — target test failed
+PASS APFD formula — target test failed
+PASS bootstrap interval — target test failed
+PASS tie-break rule — target test failed
+PASS coverage duration tie-break — target test failed
+PASS rank coverage provenance — target test failed
+PASS rank input content hash — target test failed
+PASS publish rank input provenance — target test failed
+PASS rank permutation — target test failed
+PASS rank deterministic tie-break — target test failed
+PASS rank explanations — target test failed
+PASS toy report label — target test failed
+PASS toy report exact commits — target test failed
+PASS changed-file tie-break — target test failed
+PASS random average — target test failed
+PASS Recall@0 cutoff — target test failed
+PASS bootstrap lower endpoint — target test failed
+PASS large-sample Wilcoxon — target test failed
+PASS preflight TCP timeout — target test failed
+PASS pytest skip check — target test failed
+PASS unreadable JUnit report — target test failed
+PASS invalid JUnit report structure — target test failed
+PASS nonzero pytest suite exit — target test failed
+PASS leftover container verdict — target test failed
+PASS dirty Git verdict — target test failed
+PASS temporary directory cleanup verdict — target test failed
+PASS initial Git status failure verdict — target test failed
+PASS final Git status failure verdict — target test failed
+PASS clean snapshot archive filter — target test failed
+PASS snapshot nested link rejection — target test failed
+PASS mutation site count — target test failed
+PASS mutation file restoration — target test failed
+PASS mutation target failure identity — target test failed
+PASS mutation pytest exit status — target test failed
+PASS runner argument type — target test failed
+PASS runner argument NUL rejection — target test failed
+PASS runner Python invocation form — target test failed
+PASS runner positive timeout — target test failed
+PASS runner maximum timeout — target test failed
+PASS runner image validation — target test failed
+PASS runner duplicate artifact names — target test failed
+PASS scratch inode cap — target test failed
+PASS scratch execution restriction — target test failed
+PASS Docker log file size — target test failed
+PASS Docker log rotation count — target test failed
+PASS explicit Docker environment — target test failed
+PASS cleanup after create attempt — target test failed
+PASS Docker volume cleanup — target test failed
+PASS cleanup when container already absent — target test failed
+PASS toy report dataset label validation — target test failed
+PASS toy report source run identity — target test failed
+PASS toy report source commit validation — target test failed
+PASS toy report Markdown head commit — target test failed
+PASS toy report JSON label — target test failed
+PASS toy report exclusive destination — target test failed
+PASS toy report strict UTF-8 — target test failed
+PASS toy report partial write rollback — target test failed
+PASS no leftover MergeLens containers
+PASS git status clean
+VERIFIED

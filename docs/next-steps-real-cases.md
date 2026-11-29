@@ -65,7 +65,8 @@ Black #1493 subsequently completed as an accepted real-case pilot with
 143 collected tests, three passing baselines, and fixed/reversed
 regression receipts. See [the real-case result](real-case-black-1493.md)
 and [saved report](../reports/black-1493/REPORT.md). The broader gate
-sample and analysis-plan freeze have not started.
+uses the pinned Black and Poetry queues. The analysis plan is still a
+draft. [Gate inventory](gate-inventory.md) · [Gate attempts](gate-runs.md)
 [Legacy harness receipt](environment-locks/python-3.8.3-legacy-harness.json)
 
 ## Revision verification

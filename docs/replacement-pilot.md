@@ -116,12 +116,10 @@ archive and detailed execution evidence remain in
 
 ## Gate potential
 
-The current PyBugHive catalogue lists 38 Black and 11 Poetry issues.
-The CC BY 4.0 v1.0.0 part 1 deposit lists both archives. Treat Black
-and Poetry as candidates for the later gate. Check the counts in that
-exact licensed version and pin the ordered inventory before using it
-for a gate sample. The catalogue counts are candidate counts. The
-reproduction, Setting A yield and accepted-count thresholds remain
-experimental outcomes. The third project remains a later decision.
-[Project catalogue](https://pybughive.github.io/details.html) ·
+The licensed v1.0.0 archive metadata verified 38 Black and 11 Poetry
+candidate issues. The gate uses pinned primary and reserve queues
+from those archives. Black #1493 is the earlier pilot and falls
+outside the registered Black queue. The third project remains a
+post-gate decision.
+[Gate inventory](gate-inventory.md) · [Gate attempts](gate-runs.md) ·
 [Pinned deposit file list](https://zenodo.org/records/8339477)

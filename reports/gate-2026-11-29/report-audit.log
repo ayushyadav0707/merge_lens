@@ -1,0 +1,24 @@
+{
+  "accepted_by_project": {
+    "black": 5,
+    "poetry": 5
+  },
+  "A_positive": {},
+  "attempt_records": 15
+}
+{"black": 5, "poetry": 5}
+gate-black-46-20261129 reports matched byte for byte
+gate-black-46-r2-20261129 reports matched byte for byte
+gate-black-55-20261129 reports matched byte for byte
+gate-black-59-20261129 reports matched byte for byte
+gate-black-60-20261129 reports matched byte for byte
+gate-black-74-20261129 reports matched byte for byte
+gate-black-80-preflight-20261129 reports matched byte for byte
+gate-black-95-20261129 reports matched byte for byte
+gate-poetry-2657-r2-20261129 reports matched byte for byte
+gate-poetry-3077-20261129 reports matched byte for byte
+gate-poetry-3079-20261129 reports matched byte for byte
+gate-poetry-3098-20261129 reports matched byte for byte
+gate-poetry-3112-20261129 reports matched byte for byte
+gate-poetry-3115-20261129 reports matched byte for byte
+gate-poetry-3213-20261129 reports matched byte for byte

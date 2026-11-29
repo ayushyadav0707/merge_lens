@@ -61,12 +61,16 @@
     },
     "poetry": {
       "run_ids": [
-        "gate-poetry-2657-r2-20261129"
+        "gate-poetry-2657-r2-20261129",
+        "gate-poetry-3098-20261129",
+        "gate-poetry-3112-20261129",
+        "gate-poetry-3115-20261129",
+        "gate-poetry-3213-20261129"
       ],
-      "cases": 1,
-      "median_wall_s": 223.9207121870022,
-      "median_coverage_collection_s": 68.12134940499891,
-      "median_context_export_s": 3.7179472720017657,
+      "cases": 5,
+      "median_wall_s": 377.11653601099897,
+      "median_coverage_collection_s": 101.39696784199987,
+      "median_context_export_s": 2.6494654710004397,
       "settings": {
         "A": {
           "positive_cases": 0,
@@ -89,22 +93,22 @@
           }
         },
         "B": {
-          "positive_cases": 1,
+          "positive_cases": 5,
           "apfd": {
             "random": {
-              "mean": 0.5089673366834171,
-              "low": null,
-              "high": null
+              "mean": 0.5508589285168124,
+              "low": 0.4972862818117424,
+              "high": 0.6491101883519435
             },
             "changed-file": {
-              "mean": 0.664572864321608,
-              "low": null,
-              "high": null
+              "mean": 0.35463076744961647,
+              "low": 0.11488526166730359,
+              "high": 0.6111483141650176
             },
             "coverage-based": {
-              "mean": 0.9962311557788944,
-              "low": null,
-              "high": null
+              "mean": 0.9966619694267992,
+              "low": 0.9944541480173898,
+              "high": 0.9985078902761726
             }
           }
         }
@@ -118,12 +122,16 @@
       "gate-black-59-20261129",
       "gate-black-60-20261129",
       "gate-black-95-20261129",
-      "gate-poetry-2657-r2-20261129"
+      "gate-poetry-2657-r2-20261129",
+      "gate-poetry-3098-20261129",
+      "gate-poetry-3112-20261129",
+      "gate-poetry-3115-20261129",
+      "gate-poetry-3213-20261129"
     ],
-    "cases": 6,
-    "median_wall_s": 34.99816333150193,
-    "median_coverage_collection_s": 9.212295560000712,
-    "median_context_export_s": 3.3939451154983544,
+    "cases": 10,
+    "median_wall_s": 130.73523680250037,
+    "median_coverage_collection_s": 39.287599840999974,
+    "median_context_export_s": 2.9392184615007864,
     "settings": {
       "A": {
         "positive_cases": 0,
@@ -146,22 +154,22 @@
         }
       },
       "B": {
-        "positive_cases": 6,
+        "positive_cases": 10,
         "apfd": {
           "random": {
-            "mean": 0.5004344480892114,
-            "low": 0.48921273148148153,
-            "high": 0.5083105283361251
+            "mean": 0.5247933994435915,
+            "low": 0.49496846722313054,
+            "high": 0.5766087075364003
           },
           "changed-file": {
-            "mean": 0.5493809712140951,
-            "low": 0.49849537037037034,
-            "high": 0.5993020658849805
+            "mean": 0.4404866800211045,
+            "low": 0.295946044909635,
+            "high": 0.5752395048157453
           },
           "coverage-based": {
-            "mean": 0.9521882173211739,
-            "low": 0.9028163580246914,
-            "high": 0.9839180470252497
+            "mean": 0.9700207995282144,
+            "low": 0.9367615375658159,
+            "high": 0.9913394069463456
           }
         }
       }
