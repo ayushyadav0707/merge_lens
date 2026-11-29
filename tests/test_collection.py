@@ -26,7 +26,7 @@ def test_collects_exact_node_ids_durations_and_contexts(tmp_path):
                 assert "--cov-context=test" in command
             else:
                 assert kwargs["inputs"][".coverage"].read_bytes() == b"raw database"
-                assert "--show-contexts" in command
+                assert command == ["coverage", "json", "--show-contexts", "-o", "/scratch/coverage.json"]
                 (output / "coverage.json").write_text(json.dumps({"files": {
                     "/repo/pkg.py": {"contexts": {"3": [node + "|run"], "4": [node + "|setup"], "5": [""]}},
                     "/usr/local/lib/other.py": {"contexts": {"2": [node + "|run"]}},
