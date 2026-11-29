@@ -104,6 +104,20 @@ deselections and expected failures retain their usual meaning.
 
 ### Offline wheelhouse and latest WSL verification
 
+#### Delivery freeze
+
+On 29 November 2026, `bash scripts/verify_all.sh` verified commit
+`a25b264b9c7dea006c4291fd38e69ed4595b6b27` in Ubuntu WSL.
+
+```text
+317 passed, 4 deselected in 7.94s
+4 passed, 317 deselected in 23.26s
+VERIFIED
+```
+
+The captured output contains 103 successful mutation checks. The
+verifier also reported a clean worktree and no leftover containers.
+
 Commit `2c78716` pins Typer 0.27.0 in `pyproject.toml` and `uv.lock`.
 The lockfile uses the repository-relative wheelhouse
 `.uv-cache/typer-wheelhouse-0.27.0/`. The wheelhouse is Git-ignored, so

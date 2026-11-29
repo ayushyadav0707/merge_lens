@@ -1,6 +1,14 @@
 
 # Decision log
 
+## Delivery freeze
+
+- Date — 29 November 2026
+- Decision — Freeze the toy implementation and existing mutation checks for delivery.
+- Evidence — `bash scripts/verify_all.sh` on `a25b264b9c7dea006c4291fd38e69ed4595b6b27` ended in `VERIFIED`. The default suite had 317 passes, the live Docker suite had 4 passes, and 103 mutation checks caught their target failures. These counts match the prior progress report.
+- Alternatives considered — Continue the remaining Phase 0 mutation inventory during delivery.
+- What would change this decision — A defect found during delivery verification. The demo's own regression tests are delivery checks.
+
 Date: 27 Nov 2026
 Decision: accept manifest step 1
 Evidence: 111 tests pass; red run before code; sabotaging the duplicate-id check failed 1 test; sabotaging the bool check failed 6 tests
