@@ -4,7 +4,10 @@
 
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
 - **P1 Black #1493 — DONE on 29 November 2026.** The locked Python 3.8.3 image collected 143 tests. Three fixed baselines passed, and the expected regression passed on the fixed tree and failed on the reversed tree. The accepted run has one positive label in Setting B and none in Setting A, so Setting A metrics are undefined. [Case results](real-case-black-1493.md) · [Full report](../reports/black-1493/REPORT.md)
-- **P2 through P9 — NOT-STARTED.** Under the master plan, the 21-day gate clock starts with the first real case on 29 November 2026. The gate sample and analysis plan have not started. [Master plan](../MASTER-FULL.md)
+- **P2 Gate sample — IN-PROGRESS on 29 November 2026.** The pinned PyBugHive archives responded to the acquisition build. The Black coverage reuse and synthetic mutation checks are recorded separately from the gate sample. [Gate preparation](gate-preparation.md)
+- **P3 Analysis plan — DRAFT.** The plan is prepared for the day-12 freeze. [Analysis plan draft](analysis-plan.md)
+- **P4–P6 and P8–P9 — NOT-STARTED.** The gate clock starts with the first real case on 29 November 2026. The downstream studies depend on the gate verdict. [Master plan](../MASTER-FULL.md)
+- **P7 Real CLI — IN-PROGRESS.** Deterministic ranking completed on two Black diffs from one pinned coverage base. The clean-checkout README replay is the remaining exit check for this CLI advance. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live
   **TOY DATA** smoke `source-only-docker-nyu00h0l`. The live smoke
@@ -87,14 +90,12 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 
 ## Open blockers and next three actions
 
-1. Deliver the offline prototype package with the Black pilot reports
-   and receipts. The ZIP's delivery record captures the verifier and demo
-   runs for the packaged commit. [Submission summary](SUBMISSION.md)
-2. Verify and pin the licensed Black and Poetry queues before enrolling
-   gate cases. Confirm the working brief's sample rules against the
-   licensed version's actual coverage. [Gate prospects](replacement-pilot.md#gate-potential)
-3. Prepare the gate readiness checklist and analysis-plan draft under the
-   working brief.
+1. Verify the pinned archive checksums and derive numeric-order Black
+   and Poetry queues from archived issue metadata. [Gate source decision](decision-log.md#agent-decided-pybughive-gate-inventory-source)
+2. Pin the first case environments, imports, and sandbox commands.
+   Record setup outcomes and attempt the cases in queue order.
+3. Review the analysis-plan draft for freeze on day 12 and track
+   reproducibility evidence for the day-21 gate memo. [Analysis plan](analysis-plan.md)
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness

@@ -57,6 +57,21 @@ registered mutations, and container cleanup. Its success line is `VERIFIED`.
 The demo generates a fresh toy benchmark, ranks one case twice, compares
 the rankings, and exports both report formats. It prints the output paths.
 
+To rank a local pytest repository, pass the coverage-bearing base
+revision and a saved case directory containing fixed-state coverage,
+test history, and their provenance file.
+
+```bash
+uv run --offline --locked mergelens rank --repo "$repo" --base "$base" \
+  --head "$head" --stored-data "$case_archive" --format json
+```
+
+For intentionally unparsable Python grammar samples, repeat
+`--analysis-fixture` with each repository-relative path. MergeLens
+checks that each named fixture is tracked and unchanged at both
+revisions before omitting it from AST analysis. The stored tests remain
+in the ranking. [Black CLI checks](docs/gate-preparation.md#real-black-cli-and-coverage-reuse)
+
 ## 4. Read the output
 
 - `rank-first.txt` and `rank-second.txt` show commits, ordered tests, and

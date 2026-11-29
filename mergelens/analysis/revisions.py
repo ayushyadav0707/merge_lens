@@ -147,7 +147,15 @@ def verify_snapshot(
     return sorted(preserved)
 
 
-def _base_trees(directory: Path, commit: str) -> dict[str, ast.Module]:
+def validate_analysis_fixtures(
+    fixtures: frozenset[str], base_files: RevisionFiles, head_files: RevisionFiles,
+) -> None:
+    for path in sorted(fixtures):
+        if not path.endswith(".py") or path not in base_files or base_files[path] != head_files.get(path):
+            raise RevisionError(f"Analysis fixture must be tracked and unchanged at both revisions: {path!r}")
+
+
+def _base_trees(directory: Path, commit: str, fixtures: frozenset[str]) -> dict[str, ast.Module]:
     trees = {}
     for mode, kind, object_id, name in _tree_entries(directory, commit):
         if kind != b"blob" or mode not in {b"100644", b"100755"} or not name.endswith(b".py"):
@@ -156,6 +164,8 @@ def _base_trees(directory: Path, commit: str) -> dict[str, ast.Module]:
         if any(part.startswith(".") or part == "__pycache__" for part in file.parts):
             continue
         path = file.as_posix()
+        if path in fixtures:
+            continue
         source = _git(directory, "cat-file", "blob", object_id.decode("ascii"))
         try:
             trees[path] = ast.parse(source, filename=path)
@@ -164,10 +174,17 @@ def _base_trees(directory: Path, commit: str) -> dict[str, ast.Module]:
     return trees
 
 
-def describe_revision_change(repository: Path, base: str, head: str) -> RevisionChange:
+def describe_revision_change(
+    repository: Path, base: str, head: str, *, analysis_fixtures: tuple[str, ...] = (),
+) -> RevisionChange:
     """Describe base-to-head changes using committed base source and coverage coordinates."""
     directory = _git_directory(repository)
     base_commit, head_commit = _resolve(directory, base), _resolve(directory, head)
+    fixtures = frozenset(analysis_fixtures)
+    if fixtures:
+        validate_analysis_fixtures(
+            fixtures, revision_files(repository, base_commit), revision_files(repository, head_commit),
+        )
 
     # The reverse patch's destination is the base tree, where stored coverage was collected.
     diff = ("diff", "--no-ext-diff", "--no-textconv", "--no-color", "--no-renames", "--no-relative")
@@ -184,7 +201,7 @@ def describe_revision_change(repository: Path, base: str, head: str) -> Revision
         for name in changed.decode("utf-8").split("\0"):
             if name:
                 lines.setdefault(name, frozenset())
-        trees = _base_trees(directory, base_commit)
+        trees = _base_trees(directory, base_commit, fixtures)
     except RevisionError:
         raise
     except ValueError as error:

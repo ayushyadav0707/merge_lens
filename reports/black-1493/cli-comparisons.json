@@ -1,0 +1,44 @@
+[
+  {
+    "id": "black-rank-reuse-20261129",
+    "base": "2471b9256d9d9dfea1124d20072201693b9b0865",
+    "head": "f90f50a7436ca13517933c290ef007e7cb2e7258",
+    "run": "black-1493-r2-20261129",
+    "ranks": 143,
+    "durations_s": [
+      1.1903663010016317,
+      1.1031571839994285,
+      1.1563150380025036
+    ],
+    "fixed_runner_durations_s": [
+      15.287057572000776,
+      14.927458398000454,
+      14.940616845000477
+    ],
+    "coverage_export_runner_elapsed_s": 2.347371457999543,
+    "coverage_sha256": "b0b466f5b1df35df42f4a54c45b12ce1e416f27682ed7a8d426077ab0cc1369e",
+    "ranking_sha256": "f73ead976d0f84344d9e260f926264b2bb7a6bf0ded4ad0bcd5341130adab9f4",
+    "advisory": "Ranking is advisory. No tests are skipped. Unselected tests are not marked safe."
+  },
+  {
+    "id": "black-rank-reuse-ancestor-20261129",
+    "base": "2471b9256d9d9dfea1124d20072201693b9b0865",
+    "head": "d3cc63316b10c3ddc0e6a97a71130f30598ba5ef",
+    "run": "black-1493-r2-20261129",
+    "ranks": 143,
+    "durations_s": [
+      1.546796312002698,
+      1.3644705089973286,
+      1.4675104699999793
+    ],
+    "fixed_runner_durations_s": [
+      15.287057572000776,
+      14.927458398000454,
+      14.940616845000477
+    ],
+    "coverage_export_runner_elapsed_s": 2.347371457999543,
+    "coverage_sha256": "b0b466f5b1df35df42f4a54c45b12ce1e416f27682ed7a8d426077ab0cc1369e",
+    "ranking_sha256": "9befe50364c2fc32ff6a2a482043d46d9b79e4f9391019519e70ce9afb47a860",
+    "advisory": "Ranking is advisory. No tests are skipped. Unselected tests are not marked safe."
+  }
+]

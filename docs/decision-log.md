@@ -1,6 +1,74 @@
 
 # Decision log
 
+## AGENT-DECIDED Second Black CLI comparison
+
+- Date — 29 November 2026.
+- Decision — Acquire exactly one additional upstream Black commit,
+  `d3cc63316b10c3ddc0e6a97a71130f30598ba5ef`, from
+  `https://github.com/psf/black.git` during a dedicated acquisition
+  build. Compare the pilot's fixed revision with the two known ancestors.
+  Reuse its archived fixed coverage and test history for both diffs.
+- Evidence — The saved buggy commit names this SHA as its first parent.
+  Both comparisons have the same coverage-bearing base. The CLI
+  requires unchanged tracked bytes and modes for each explicitly named
+  grammar fixture.
+- Alternatives — A generated second diff would test behaviour on
+  invented changes. A second independent real case must wait for the
+  gate queues and its pinned environment.
+- What would change it — A failed provenance check, changed grammar
+  fixtures, or an unavailable exact upstream commit.
+- Owner confirmation or override — Pending. These comparisons measure
+  CLI behaviour and ranking cost on Black, separately from gate sampling.
+
+## AGENT-DECIDED Mutation feasibility pilot
+
+- Date — 29 November 2026.
+- Decision — Use Python's AST for a bounded source mutation pilot in
+  Black Primer's result summarizer. Negate up to five covered branch
+  conditions, at most one per line, with selection seed 417. Stage each
+  mutant as a separate source snapshot and run only the stable,
+  unchanged Black tests through the pinned image and sandbox. Retain
+  per-mutant test observations and classify setup and collection errors
+  separately from test kills.
+- Evidence — The historical Black run already produced fixed coverage
+  and unchanged test IDs in the exact Python 3.8.3 image. Pure branch
+  negations in the summary function exercise instrumentation and kill
+  accounting with no new environment dependencies.
+- Alternatives — Mutatest 3.1.0 supports Python 3.8 and writes to
+  `__pycache__`. Mutmut 2.4.4 and Cosmic Ray 8.3.7 declare Python
+  3.7 or newer. Supporting their mutation workflows in the sandbox would
+  require separate locked environments and writable staged copies.
+  [Mutatest](https://pypi.org/project/mutatest/3.1.0/) · [Mutmut](https://pypi.org/project/mutmut/2.4.4/) · [Cosmic Ray](https://pypi.org/project/cosmic-ray/8.3.7/)
+- What would change it — Insufficient eligible targets, poor kill yield,
+  or a demonstrated offline integration offering broader operators
+  within the same limits.
+- Owner confirmation or override — Pending. The pilot's yield describes
+  this selected module and operator. Setting M still requires
+  module-stratified sampling and evaluation after the gate.
+
+## AGENT-DECIDED PyBugHive gate inventory source
+
+- Date — 29 November 2026.
+- Decision — Stage inventory inputs from PyBugHive offline dump v1.0.0
+  part 1, DOI `10.5281/zenodo.8339477`. Approve network access during
+  the dedicated acquisition build for `psf-black.zip` and `poetry.zip`
+  under `https://zenodo.org/records/8339477/files/`. Compare the publisher
+  checksums and record SHA-256 for any downloaded archives. Keep bundled
+  environments as reference inputs. Run cases in the MergeLens sandbox.
+- Evidence — The pinned CC BY 4.0 deposit lists both archives. Black
+  #1493 reproduced using its licensed upstream commits. The public
+  catalogue has enough candidate issues for both queues, subject to
+  inspection of the licensed archive contents.
+  [Pinned deposit](https://zenodo.org/records/8339477) · [Catalogue](https://pybughive.github.io/details.html)
+- Alternatives — BugsInPy's metadata terms remain unresolved.
+  PyBugHive's Scrapy catalogue has two issues, below the intended
+  five-case queue per project.
+- What would change it — Fewer than five eligible cases in either pinned
+  file, inconsistent source provenance, or incompatible upstream terms.
+- Owner confirmation or override — Pending. Queue membership and pilot
+  eligibility will be recorded before any case is enrolled.
+
 ## AGENT-DECIDED Bounded coverage artifact transfer for the Black pilot
 
 - Date — 29 November 2026

@@ -47,8 +47,9 @@ def rank_repository(
     *,
     ranker_name: str = "coverage-based",
     stored_data: Path | None = None,
+    analysis_fixtures: tuple[str, ...] = (),
 ) -> RankReport:
-    """Rank a Git change using the toy case's saved base coverage and test records."""
+    """Rank a Git change using saved base coverage and test records."""
     rankers: dict[str, Ranker] = {
         "coverage-based": CoverageRanker(),
         "changed-file": ChangedFileRanker(),
@@ -59,7 +60,7 @@ def rank_repository(
 
     directory = stored_data if stored_data is not None else repository.parent
     try:
-        revisions = describe_revision_change(repository, base, head)
+        revisions = describe_revision_change(repository, base, head, analysis_fixtures=analysis_fixtures)
         tests = load_benchmark_inputs(directory, base_commit=revisions.base_commit)
     except (RevisionError, StoredInputError) as error:
         raise RankError(str(error)) from error

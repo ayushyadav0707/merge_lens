@@ -1,0 +1,79 @@
+{
+  "data": "SYNTHETIC",
+  "run_id": "black-mutation-r2-20261129",
+  "source_run_id": "black-1493-r2-20261129",
+  "fixed": "2471b9256d9d9dfea1124d20072201693b9b0865",
+  "image": "sha256:9d659d6c8f4face58a6efcf51f06d60f7e363278506f66129e530d8a2d0279fb",
+  "module": "src/black_primer/lib.py",
+  "seed": 417,
+  "covered_lines_with_targets": [
+    85,
+    87,
+    95,
+    101,
+    103
+  ],
+  "control_elapsed_s": 2.43130223299886,
+  "test_ids": [
+    "tests/test_primer.py::PrimerCLITests::test_async_main",
+    "tests/test_primer.py::PrimerCLITests::test_handle_debug",
+    "tests/test_primer.py::PrimerCLITests::test_help_output",
+    "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+    "tests/test_primer.py::PrimerLibTests::test_black_run",
+    "tests/test_primer.py::PrimerLibTests::test_gen_check_output",
+    "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+    "tests/test_primer.py::PrimerLibTests::test_process_queue"
+  ],
+  "cases": [
+    {
+      "line": 85,
+      "expression": "results.stats[\"disabled\"] == 1",
+      "sha256": "de975144681660b2c41e0502cd896c3ccbefca9d96fdd63a12d866891d79051a",
+      "status": "killed",
+      "failing_calls": [
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results"
+      ],
+      "elapsed_s": 2.4024916189991927
+    },
+    {
+      "line": 87,
+      "expression": "results.stats[\"wrong_py_ver\"] == 1",
+      "sha256": "f368e728ff4ac26ee29bba69e08af49c061ea0f8207bfec2bff45d8a546c9fb8",
+      "status": "killed",
+      "failing_calls": [
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results"
+      ],
+      "elapsed_s": 2.4537250149987813
+    },
+    {
+      "line": 95,
+      "expression": "results.failed_projects",
+      "sha256": "67ceb5fac10a0b9a152d5241759a6555b3d6a2a675af077f616082128f3e3ac7",
+      "status": "killed",
+      "failing_calls": [
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results"
+      ],
+      "elapsed_s": 2.398550260000775
+    },
+    {
+      "line": 101,
+      "expression": "project_cpe.stderr",
+      "sha256": "301511541a74c889c5d45fdcb45cb05f16661c9f92bcd3bb69c4463c78190e11",
+      "status": "killed",
+      "failing_calls": [
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results"
+      ],
+      "elapsed_s": 2.3723214370002097
+    },
+    {
+      "line": 103,
+      "expression": "project_cpe.stdout",
+      "sha256": "5a8dae64358b765deedfe853b57c2d90dcf62bff8008f3cb290d1e58dd9723b5",
+      "status": "killed",
+      "failing_calls": [
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results"
+      ],
+      "elapsed_s": 2.3543215450008574
+    }
+  ]
+}

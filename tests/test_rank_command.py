@@ -94,6 +94,20 @@ def test_rank_reports_unknown_revision(saved_case):
         rank_repository(saved_case / "git", "HEAD", "unavailable-commit", ranker_name="coverage-based")
 
 
+def test_rank_cli_refuses_to_exclude_a_changed_python_file(saved_case):
+    pytest.importorskip("typer")
+    from typer.testing import CliRunner
+
+    from mergelens.cli import create_app
+
+    result = CliRunner().invoke(create_app(), [
+        "rank", "--repo", str(saved_case / "git"), "--base", "HEAD", "--head", "HEAD^",
+        "--analysis-fixture", "toy3.py",
+    ])
+    assert result.exit_code == 2
+    assert "tracked and unchanged" in result.output
+
+
 def test_rank_rejects_truncated_stored_test_list(saved_case):
     (saved_case / "tests.jsonl").write_text("", encoding="utf-8")
     with pytest.raises(RankError, match="test history hash mismatch"):

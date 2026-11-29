@@ -34,6 +34,7 @@ def toy_revisions(tmp_path_factory, request):
         *(["--bare", str(repository)] if bare else []), initialized=False)
     (checkout / "values.py").write_text("def value():\n    return 1\n", encoding="utf-8")
     (checkout / "test_values.py").write_text("from values import value\n", encoding="utf-8")
+    (checkout / "grammar_sample.py").write_text("from values import value\n", encoding="utf-8")
     (checkout / "obsolete.txt").write_text("old\n", encoding="utf-8")
     git("add", "--all")
     git("commit", "--quiet", "--no-gpg-sign", "--no-verify", "-m", "base")
@@ -72,6 +73,17 @@ def test_revision_analysis_has_no_changed_lines_for_identical_commits(toy_revisi
     assert result.change.lines == {}
     assert result.change.symbols == {}
     assert result.change.imports["test_values.py"] == {"values.py"}
+
+
+def test_revision_analysis_excludes_only_named_unchanged_python_fixtures(toy_revisions):
+    repository, base, head = toy_revisions
+    assert "grammar_sample.py" in describe_revision_change(repository, base, head).change.imports
+    result = describe_revision_change(repository, base, head, analysis_fixtures=("grammar_sample.py",))
+    assert "grammar_sample.py" not in result.change.imports
+    assert result.change.imports["test_values.py"] == {"values.py"}
+    for path in ("test_values.py", "extra.py", "missing.py", "obsolete.txt"):
+        with pytest.raises(RevisionError, match="tracked and unchanged"):
+            describe_revision_change(repository, base, head, analysis_fixtures=(path,))
 
 
 @pytest.mark.parametrize("revision", ["missing", "--help", "HEAD:values.py"])

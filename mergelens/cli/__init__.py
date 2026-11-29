@@ -47,11 +47,17 @@ def create_app():
         head: str = typer.Option(..., "--head", help="Revision to compare with the base."),
         ranker: str = typer.Option("coverage-based", "--ranker", help="coverage-based, changed-file, or random."),
         output_format: str = typer.Option("text", "--format", help="text or json."),
-        stored_data: Path | None = typer.Option(None, "--stored-data", help="Saved toy case directory."),
+        stored_data: Path | None = typer.Option(None, "--stored-data", help="Saved case directory."),
+        analysis_fixture: list[str] | None = typer.Option(
+            None, "--analysis-fixture", help="Repository-relative unchanged Python grammar fixture. Repeat for each file.",
+        ),
     ) -> None:
         """Order every stored test for a Git change."""
         try:
-            report = rank_repository(repository, base, head, ranker_name=ranker, stored_data=stored_data)
+            report = rank_repository(
+                repository, base, head, ranker_name=ranker, stored_data=stored_data,
+                analysis_fixtures=tuple(analysis_fixture or ()),
+            )
             output = format_rank(report, output_format)
         except RankError as error:
             typer.echo(str(error), err=True)

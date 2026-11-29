@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from mergelens.analysis import describe_reverse_change
-from mergelens.analysis.revisions import RevisionError, revision_files, verify_snapshot
+from mergelens.analysis.revisions import RevisionError, revision_files, validate_analysis_fixtures, verify_snapshot
 from mergelens.bench.collection import CollectionError, collect_fixed, collect_observations
 from mergelens.bench.labelling import Baseline, calibrate, classify, label_reversed, stage_label_checkout
 from mergelens.bench.records import TestRecord, append_record
@@ -112,9 +112,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             missing = expected_test_files - fixed_files.keys()
             if missing:
                 raise RevisionError(f"Test file is absent from the pinned fixed tree: {min(missing)!r}")
-            for path in sorted(fixtures):
-                if not path.endswith(".py") or path not in fixed_files or fixed_files[path] != buggy_files.get(path):
-                    raise RevisionError(f"Analysis fixture must be tracked and unchanged at both revisions: {path!r}")
+            validate_analysis_fixtures(fixtures, fixed_files, buggy_files)
             verify_snapshot(case.fixed, fixed_files)
             verify_snapshot(case.buggy_reference, buggy_files)
             patch = case.patch.read_bytes()
