@@ -2,6 +2,7 @@ import base64
 import hashlib
 import json
 import shutil
+import subprocess
 import tarfile
 from io import BytesIO
 from pathlib import Path
@@ -215,7 +216,7 @@ def test_native_toolchain_pin_covers_all_compiler_files(tmp_path, change):
         assert verify_toolchain(toolchain, digest) == compiler
         return
     if change == "manifest":
-        manifest.write_text("{}")
+        manifest.write_text(manifest.read_text() + "\n")
     elif change == "bytes":
         compiler.write_text("wrong compiler\n")
     elif change == "extra":
@@ -259,6 +260,9 @@ def generated_wheel(directory, name, version, requirements=(), module_contents=N
 BUILD_BACKEND = b'''
 import base64
 import hashlib
+import os
+import subprocess
+import sysconfig
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
@@ -266,10 +270,18 @@ from zipfile import ZipFile, ZipInfo
 def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     stem = "source_fixture-1.0"
     info = stem + ".dist-info"
+    source = Path("source_fixture.c")
+    tag, purelib = "py3-none-any", "true"
+    if source.is_file():
+        module = Path("source_fixture" + sysconfig.get_config_var("EXT_SUFFIX"))
+        subprocess.run([os.environ["CC"], "-shared", "-fPIC", str(source), "-o", str(module)], check=True)
+        tag, purelib = "cp38-cp38-linux_x86_64", "false"
+    else:
+        module = Path("source_fixture.py")
     files = {
-        "source_fixture.py": Path("source_fixture.py").read_bytes(),
+        module.name: module.read_bytes(),
         info + "/METADATA": b"Metadata-Version: 2.1\\nName: source-fixture\\nVersion: 1.0\\n\\n",
-        info + "/WHEEL": b"Wheel-Version: 1.0\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n\\n",
+        info + "/WHEEL": f"Wheel-Version: 1.0\\nRoot-Is-Purelib: {purelib}\\nTag: {tag}\\n\\n".encode(),
     }
     record = []
     for path, content in files.items():
@@ -277,7 +289,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
         record.append(f"{path},sha256={value},{len(content)}")
     record.append(info + "/RECORD,,")
     files[info + "/RECORD"] = ("\\n".join(record) + "\\n").encode()
-    filename = stem + "-py3-none-any.whl"
+    filename = stem + "-" + tag + ".whl"
     with ZipFile(Path(wheel_directory) / filename, "w") as archive:
         for path, content in files.items():
             archive.writestr(ZipInfo(path), content)
@@ -285,7 +297,26 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
 '''
 
 
-def generated_sdist(directory, backend_version):
+NATIVE_SOURCE = b"""
+#define PY_SSIZE_T_CLEAN
+#include <Python.h>
+
+static PyObject *answer(PyObject *self, PyObject *unused) {
+    return PyLong_FromLong(42);
+}
+
+static PyMethodDef methods[] = {
+    {"answer", answer, METH_NOARGS, "Return the fixture result."},
+    {NULL, NULL, 0, NULL}
+};
+static struct PyModuleDef module = {PyModuleDef_HEAD_INIT, "source_fixture", NULL, -1, methods};
+PyMODINIT_FUNC PyInit_source_fixture(void) {
+    return PyModule_Create(&module);
+}
+"""
+
+
+def generated_sdist(directory, backend_version, *, native=False):
     directory.mkdir()
     source = directory / "source-fixture-1.0.tar.gz"
     with tarfile.open(source, "w:gz") as archive:
@@ -296,11 +327,144 @@ def generated_sdist(directory, backend_version):
             ).encode(),
             "source_fixture.py": b"RESULT = 42\n",
         }
+        if native:
+            files["source_fixture.c"] = NATIVE_SOURCE
         for path, content in files.items():
             info = tarfile.TarInfo("source-fixture-1.0/" + path)
             info.size = len(content)
             archive.addfile(info, BytesIO(content))
     return source
+
+
+FIXTURE_COMPILER = """#!/usr/local/bin/python
+import subprocess
+import sys
+import sysconfig
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+shared, pic, source, output_flag, output = sys.argv[1:]
+assert (shared, pic, output_flag) == ("-shared", "-fPIC", "-o")
+assembly = Path("/scratch/fixture.s")
+obj = Path("/scratch/fixture.o")
+
+def tool(name, *args):
+    subprocess.run(
+        [str(root / "lib/ld-linux-x86-64.so.2"), "--inhibit-cache", "--library-path",
+         str(root / "lib"), str(root / "bin" / name), *map(str, args)],
+        check=True,
+    )
+
+tool("cc1", "-quiet", "-fPIC", "-O2", "-fno-stack-protector", "-fno-builtin", "-nostdinc",
+     "-I", sysconfig.get_path("include"), "-isystem", root / "gcc-headers",
+     "-isystem", root / "headers/x86_64-linux-gnu", "-isystem", root / "headers",
+     source, "-o", assembly)
+tool("as", "--64", "-o", obj, assembly)
+tool("ld", "-shared", "--hash-style=both", "-o", output, obj)
+"""
+
+
+def pin_local_fixture_toolchain(directory):
+    """Copy the installed WSL compiler and pin each file without downloading packages."""
+    def read(*command):
+        return subprocess.check_output(command, text=True, timeout=30).strip()
+
+    gcc = "/usr/bin/gcc"
+    (directory / "bin").mkdir(parents=True)
+    (directory / "lib").mkdir()
+    for name in ("cc1", "as", "ld"):
+        executable = read(gcc, "-print-prog-name=" + name)
+        installed = Path(shutil.which(executable) or executable).resolve(strict=True)
+        shutil.copy2(installed, directory / "bin" / name)
+        for line in read("/usr/bin/ldd", str(installed)).splitlines():
+            fields = line.split()
+            library = fields[2] if len(fields) > 2 and fields[1] == "=>" else fields[0]
+            if library.startswith("/"):
+                path = Path(library)
+                shutil.copy2(path, directory / "lib" / path.name)
+
+    packages = ("libc6-dev", "linux-libc-dev", "libcrypt-dev")
+    include = Path("/usr/include")
+    for package in packages:
+        for line in read("/usr/bin/dpkg-query", "-L", package).splitlines():
+            path = Path(line)
+            if path.is_relative_to(include) and path.is_file():
+                staged = directory / "headers" / path.relative_to(include)
+                staged.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, staged)
+    shutil.copytree(read(gcc, "-print-file-name=include"), directory / "gcc-headers")
+    compiler = directory / "bin/cc"
+    compiler.write_text(FIXTURE_COMPILER, encoding="ascii")
+    compiler.chmod(0o755)
+    files = {
+        path.relative_to(directory).as_posix(): {
+            "sha256": sha(path.read_bytes()), "executable": bool(path.stat().st_mode & 0o111),
+        } for path in sorted(directory.rglob("*")) if path.is_file()
+    }
+    pin = {
+        "version": 1, "files": files,
+        "gcc": read(gcc, "--version").splitlines()[0],
+        "binutils": read("/usr/bin/ld", "--version").splitlines()[0],
+        "headers": read("/usr/bin/dpkg-query", "-W", *packages).splitlines(),
+    }
+    manifest = directory / "toolchain.json"
+    manifest.write_text(json.dumps(pin, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    return sha(manifest.read_bytes())
+
+
+@pytest.mark.native_wheel
+def test_live_native_wheel_on_python383(tmp_path):
+    from scripts.lock_case_dependencies import run_lock, run_source_build
+
+    harness = Path(__file__).resolve().parents[1] / "docs/environment-locks/python-3.8.3-legacy-harness.json"
+    image = json.loads(harness.read_text())["image_id"]
+    runner = SandboxRunner()
+    toolchain = tmp_path / "toolchain"
+    toolchain_sha256 = pin_local_fixture_toolchain(toolchain)
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    generated_wheel(tools, "fixture-backend", "1.0", module_contents=BUILD_BACKEND)
+    pins = tmp_path / "tools.txt"
+    pins.write_text("fixture-backend==1.0\n")
+    bundle = run_lock(runner, "resolve", tools, pins, tmp_path / "tools-lock", image)
+    source = generated_sdist(tmp_path / "source", "1.0", native=True)
+    wheel = run_source_build(
+        runner, tools, bundle, source, sha(source.read_bytes()), tmp_path / "built", image,
+        toolchain=toolchain, toolchain_sha256=toolchain_sha256,
+    )
+    assert wheel.name == "source_fixture-1.0-cp38-cp38-linux_x86_64.whl"
+    receipt = json.loads((wheel.parent / "source-build.json").read_text())
+    assert receipt["toolchain_sha256"] == toolchain_sha256 and receipt["wheel_sha256"] == sha(wheel.read_bytes())
+    assert receipt["target"]["markers"]["python_full_version"] == "3.8.3"
+
+    runtime = tmp_path / "runtime-wheels"
+    runtime.mkdir()
+    shutil.copyfile(wheel, runtime / wheel.name)
+    requests = tmp_path / "runtime.txt"
+    requests.write_text("source-fixture==1.0\n")
+    lock = run_lock(runner, "resolve", runtime, requests, tmp_path / "runtime-lock", image)
+    run_lock(runner, "verify", runtime, lock, tmp_path / "runtime-verified", image)
+
+    # Native ELF loading requires an executable mount. Keep the scratch mount noexec.
+    fixture = tmp_path / "import-fixture"
+    fixture.mkdir()
+    name = "source_fixture.cpython-38-x86_64-linux-gnu.so"
+    with ZipFile(wheel) as archive:
+        (fixture / name).write_bytes(archive.read(name))
+    dynamic = subprocess.check_output(["/usr/bin/readelf", "-d", str(fixture / name)], text=True, timeout=10)
+    (tmp_path / "elf-dynamic.txt").write_text(dynamic)
+    assert "(NEEDED)" not in dynamic
+    (fixture / "probe.py").write_text(
+        "import source_fixture, sys\n"
+        "assert sys.version_info[:3] == (3, 8, 3)\n"
+        "assert source_fixture.answer() == 42\n"
+        "print('CPython 3.8.3 native answer:', source_fixture.answer())\n"
+    )
+    result = runner.run(["python", "-m", "probe"], fixture, tmp_path / "import", image=image)
+    assert result.status is SandboxStatus.COMPLETED and result.returncode == 0, result.stderr
+    (tmp_path / "import-result.txt").write_text(result.stdout)
+    assert result.stdout == "CPython 3.8.3 native answer: 42\n"
+    assert not runner.list_containers()
 
 
 @pytest.mark.legacy_lock

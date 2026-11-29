@@ -15,6 +15,7 @@ from scripts.case_wheels import LockError, _file_sha256, _SDIST, _SHA256, _WHEEL
 def _run_operation(
     runner, mode: str, wheelhouse: Path, source: Path, output: Path, image: str,
     *, build_input: tuple[Path, str] | None = None,
+    toolchain_input: tuple[Path, str] | None = None,
 ) -> Path:
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
         raise LockError("Use an exact local image ID for dependency locking")
@@ -24,6 +25,8 @@ def _run_operation(
         raise FileExistsError(output)
     destination = output.resolve()
     protected = (source, wheelhouse, build_input[0]) if build_input else (source, wheelhouse)
+    if toolchain_input:
+        protected = (*protected, toolchain_input[0])
     for path in protected:
         path = path.resolve()
         if destination.is_relative_to(path) or path.is_relative_to(destination):
@@ -53,6 +56,10 @@ def _run_operation(
             (repository / "source").mkdir()
             shutil.copyfile(archive, repository / "source" / archive.name)
             command.extend((archive.name, digest))
+        if toolchain_input:
+            toolchain, digest = toolchain_input
+            _stage_repository(toolchain, repository / "toolchain")
+            command.append(digest)
         result = runner.run(
             command, repository, exports,
             artifacts=artifacts, inputs=inputs, image=image,
@@ -76,12 +83,25 @@ def run_lock(runner, mode: str, wheelhouse: Path, source: Path, output: Path, im
 
 def run_source_build(
     runner, wheelhouse: Path, bundle: Path, archive: Path, source_sha256: str, output: Path, image: str,
+    *, toolchain: Path | None = None, toolchain_sha256: str | None = None,
 ) -> Path:
     if not _SHA256.fullmatch(source_sha256):
         raise LockError("Provide the expected source SHA-256")
     if not _SDIST.fullmatch(archive.name) or archive.is_symlink() or not archive.is_file():
         raise LockError("Expected a regular local .tar.gz or .zip source archive")
-    exports = _run_operation(runner, "build", wheelhouse, bundle, output, image, build_input=(archive, source_sha256))
+    if (toolchain is None) != (toolchain_sha256 is None):
+        raise LockError("Supply both the toolchain directory and its manifest SHA-256")
+    toolchain_input = None
+    if toolchain is not None:
+        if not _SHA256.fullmatch(toolchain_sha256 or ""):
+            raise LockError("Provide the expected native toolchain manifest SHA-256")
+        if toolchain.is_symlink() or not toolchain.is_dir():
+            raise LockError("Expected a local native toolchain directory")
+        toolchain_input = (toolchain, toolchain_sha256)
+    exports = _run_operation(
+        runner, "build", wheelhouse, bundle, output, image,
+        build_input=(archive, source_sha256), toolchain_input=toolchain_input,
+    )
     try:
         receipt = json.loads((exports / "source-build.json").read_text(encoding="utf-8"))
     except ValueError as error:
@@ -93,6 +113,8 @@ def run_source_build(
         raise LockError("Invalid built wheel filename")
     if receipt.get("source_sha256") != source_sha256:
         raise LockError("Build receipt source SHA-256 differs from the supplied pin")
+    if receipt.get("toolchain_sha256") != toolchain_sha256:
+        raise LockError("Build receipt toolchain SHA-256 differs from the supplied pin")
     exported = exports / "built-wheel.whl"
     if _file_sha256(exported) != receipt.get("wheel_sha256"):
         raise LockError("Exported wheel SHA-256 differs from the build receipt")
@@ -114,12 +136,15 @@ def main() -> int:
         if mode == "build":
             command.add_argument("--archive", required=True, type=Path, help="Local .tar.gz or .zip source archive.")
             command.add_argument("--source-sha256", required=True, help="Expected SHA-256 of the source archive.")
+            command.add_argument("--toolchain", type=Path, help="Optional local native compiler tree.")
+            command.add_argument("--toolchain-sha256", help="Expected SHA-256 of its toolchain.json manifest.")
     args = parser.parse_args()
     try:
         runner = SandboxRunner()
         if args.mode == "build":
             result = run_source_build(
                 runner, args.wheelhouse, args.source, args.archive, args.source_sha256, args.output, args.image,
+                toolchain=args.toolchain, toolchain_sha256=args.toolchain_sha256,
             )
         else:
             result = run_lock(runner, args.mode, args.wheelhouse, args.source, args.output, args.image)

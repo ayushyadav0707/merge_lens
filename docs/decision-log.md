@@ -1,6 +1,25 @@
 
 # Decision log
 
+## AGENT-DECIDED Pinned native toolchain for the generated wheel
+
+- Date — 29 November 2026
+- Decision — Use a hash-pinned copy of the local WSL compiler
+  components for the generated C extension. Compile inside the
+  Python 3.8.3 sandbox using its Python headers. Keep the scratch mount
+  `noexec` and load the verified native module from the read-only
+  repository mount.
+- Evidence — `native-smoke-1` built and replayed a platform-tagged
+  wheel. It contained an ELF extension with no `NEEDED` entries and
+  returned `42` on Python 3.8.3. `cli-native` reproduced its bytes
+  from the same pins. [Native build evidence](environments.md#offline-native-wheel-smoke)
+- Alternatives considered — Fetch a compiler image, compile the
+  extension outside the sandbox, or allow executable scratch.
+- What would change this decision — A real case build needing a
+  matched target sysroot or other native libraries. Verify and pin
+  that actual toolchain before using it.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Offline source wheel builds
 
 - Date — 29 November 2026

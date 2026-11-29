@@ -133,12 +133,14 @@ def _target(image):
     return {"image_id": image, "pip_version": __version__, "markers": default_environment()}
 
 
-def _pip(*arguments):
+def _pip(*arguments, compiler=None):
+    environment = {"PATH": os.defpath, "PIP_CONFIG_FILE": os.devnull, "HOME": "/scratch", "TMPDIR": "/scratch"}
+    if compiler is not None:
+        environment["CC"] = str(compiler)
     subprocess.run(
         [sys.executable, "-I", "-m", "pip", "--isolated", "--disable-pip-version-check", "--no-cache-dir",
          *arguments],
-        env={"PATH": os.defpath, "PIP_CONFIG_FILE": os.devnull, "HOME": "/scratch", "TMPDIR": "/scratch"},
-        check=True,
+        env=environment, check=True,
     )
 
 
@@ -212,7 +214,34 @@ def verify(wheelhouse, scratch, image):
     })
 
 
-def build(wheelhouse, scratch, image, filename, expected_sha256):
+def verify_toolchain(root, expected_sha256):
+    """Check the complete read-only compiler tree before loading build tools."""
+    manifest = root / "toolchain.json"
+    if root.is_symlink() or manifest.is_symlink() or not manifest.is_file():
+        raise LockError("Expected a regular native toolchain manifest")
+    contents = manifest.read_bytes()
+    if hashlib.sha256(contents).hexdigest() != expected_sha256:
+        raise LockError("Native toolchain manifest SHA-256 differs from the pin")
+    pin = json.loads(contents)
+    if not isinstance(pin, dict) or pin.get("version") != 1:
+        raise LockError("Invalid native toolchain manifest")
+    files = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink() or not (path.is_dir() or path.is_file()):
+            raise LockError(f"Unexpected entry in the native toolchain: {path.relative_to(root)}")
+        if path.is_file() and path != manifest:
+            files[path.relative_to(root).as_posix()] = {
+                "sha256": _file_sha256(path), "executable": bool(path.stat().st_mode & 0o111),
+            }
+    if files != pin.get("files"):
+        raise LockError("Native toolchain files differ from the manifest")
+    compiler = root / "bin/cc"
+    if "bin/cc" not in files or not os.access(compiler, os.X_OK):
+        raise LockError("Native toolchain requires an executable bin/cc")
+    return compiler
+
+
+def build(wheelhouse, scratch, image, filename, expected_sha256, toolchain_sha256=None):
     if not _SDIST.fullmatch(filename or "") or not _SHA256.fullmatch(expected_sha256 or ""):
         raise LockError("Provide a local source archive filename and its SHA-256")
     source = wheelhouse.parent / "source" / filename
@@ -222,6 +251,9 @@ def build(wheelhouse, scratch, image, filename, expected_sha256):
     if digest != expected_sha256:
         raise LockError(f"Source SHA-256 mismatch: {filename}")
 
+    compiler = None
+    if toolchain_sha256 is not None:
+        compiler = verify_toolchain(wheelhouse.parent / "toolchain", toolchain_sha256)
     environment, receipt = _install_locked_environment(wheelhouse, scratch, image)
     destination = scratch / "dist"
     destination.mkdir()
@@ -229,6 +261,7 @@ def build(wheelhouse, scratch, image, filename, expected_sha256):
         "--python", str(environment), "wheel", "--no-index", "--no-deps",
         "--no-build-isolation", "--check-build-dependencies",
         "--wheel-dir", str(destination), str(source),
+        compiler=compiler,
     )
     wheels = list(destination.iterdir())
     if len(wheels) != 1:
@@ -241,6 +274,7 @@ def build(wheelhouse, scratch, image, filename, expected_sha256):
         "source_filename": filename,
         "source_sha256": digest,
         "build_lock_sha256": receipt["lock_sha256"],
+        "toolchain_sha256": toolchain_sha256,
         "filename": wheel.name,
         "wheel_sha256": _file_sha256(wheel),
     })
@@ -252,11 +286,12 @@ def main():
     parser.add_argument("image")
     parser.add_argument("source", nargs="?")
     parser.add_argument("sha256", nargs="?")
+    parser.add_argument("toolchain_sha256", nargs="?")
     args = parser.parse_args()
     wheelhouse, scratch = Path("/repo/wheels"), Path("/scratch")
     try:
         if args.mode == "build":
-            build(wheelhouse, scratch, args.image, args.source, args.sha256)
+            build(wheelhouse, scratch, args.image, args.source, args.sha256, args.toolchain_sha256)
         elif args.mode == "resolve":
             resolve(wheelhouse, scratch, args.image)
         else:

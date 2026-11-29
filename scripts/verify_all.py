@@ -179,6 +179,12 @@ MUTATIONS = (
              'if _file_sha256(exported) != receipt.get("wheel_sha256"):', "if False:",
              "tests/test_case_wheels.py::test_source_build_rejects_inconsistent_output_receipt"
              "[fixture-1.0-py3-none-any.whl-False]"),
+    Mutation("native toolchain manifest pin", "scripts/case_wheels.py",
+             "if hashlib.sha256(contents).hexdigest() != expected_sha256:", "if False:",
+             "tests/test_case_wheels.py::test_native_toolchain_pin_covers_all_compiler_files[manifest]"),
+    Mutation("native toolchain pinned files", "scripts/case_wheels.py",
+             'if files != pin.get("files"):', "if False:",
+             "tests/test_case_wheels.py::test_native_toolchain_pin_covers_all_compiler_files[bytes]"),
     Mutation("staged pilot output disjointness", "mergelens/bench/pilot.py",
              "if output.is_relative_to(source) or source.is_relative_to(output):",
              "if False:",

@@ -34,6 +34,11 @@
   produced identical wheel bytes from a ZIP. Local logs and receipts
   are under `.pytest_cache/p1-source-wheels/`.
   [Offline source builds](environments.md#offline-source-wheel-builds)
+- Generated run `native-smoke-1` built and replayed a `cp38` C-extension
+  wheel with a pinned native toolchain. The extension returned `42` on
+  Python 3.8.3, and `cli-native` produced the same wheel bytes. Evidence
+  is under `.pytest_cache/p1-native-wheel/`.
+  [Offline native builds](environments.md#offline-native-wheel-smoke)
 
 ## Last verification
 
@@ -87,5 +92,6 @@ the working brief and inventory, the interpreter base, legacy harness
 artifact sources, P1 dependency snapshot handling, Setting A with
 source-only reverse patches, pinned snapshot and patch provenance,
 pilot cost measurement scope, offline pilot case inputs, offline
-dependency locks from local wheels, and offline source wheel builds.
-[Decision log](decision-log.md#agent-decided-offline-source-wheel-builds)
+dependency locks from local wheels, offline source wheel builds,
+and the pinned toolchain for the generated native wheel.
+[Decision log](decision-log.md#agent-decided-pinned-native-toolchain-for-the-generated-wheel)

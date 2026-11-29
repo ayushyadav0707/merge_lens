@@ -221,6 +221,64 @@ runner allows 64 MiB each for its checkout and scratch mounts and
 1 MiB for combined artifact export. Measure the real build inputs
 and outputs before choosing the build environment.
 
+## Offline native wheel smoke
+
+The source build accepts `--toolchain` and `--toolchain-sha256` together.
+The sandbox verifies the `toolchain.json` hash, then checks every staged
+file's SHA-256 and executable flag against the manifest. It makes the
+pinned `bin/cc` available to the build backend through `CC` and records
+the toolchain hash in `source-build.json`. The source archive, backend
+wheel lock, and target image retain their separate pins.
+
+The **TOY DATA** smoke `native-smoke-1` copied the installed WSL
+GCC 15.2.0 frontend, GNU Binutils 2.46 assembler and linker, their
+loader and libraries, and the required headers into a local toolchain.
+The manifest pins 1,694 files and has SHA-256
+`a53393013678f2808ae18d261d0d9ef4f3da6214a9fa69aa731beecce3685fab`.
+The fixture compiler uses the Python headers in the Python 3.8.3 image.
+The link step uses only the extension object, and `readelf` reported
+no ELF `NEEDED` entries. The resulting `cp38-cp38-linux_x86_64` wheel
+passed lock replay. Its extension returned `42` on Python 3.8.3
+when loaded from the read-only repository mount, with the writable
+scratch mount retaining `noexec`. The CLI reproduced the same wheel.
+The build, runtime lock, ELF and import evidence is under
+`.pytest_cache/p1-native-wheel/`.
+
+1. Run the smoke on the WSL host with the existing local Python 3.8.3
+   image and installed GCC, Binutils, libc, Linux and libcrypt
+   development headers. The test generates its C source and backend.
+
+   ```bash
+   cd /home/ayush_yadav/mergelens
+   mkdir -p .pytest_cache
+   work=$(mktemp -d "$PWD/.pytest_cache/native-wheel-XXXXXX")
+   .venv/bin/python -B -m pytest -q -m native_wheel \
+     --basetemp "$work" tests/test_case_wheels.py
+   ```
+
+2. Rebuild the generated wheel using the same source, toolchain and
+   build lock. Preserve the manifest and its hash as a pair when
+   reusing that toolchain. A new WSL compiler installation makes a
+   new pin.
+
+   ```bash
+   fixture="$work/test_live_native_wheel_on_pyth0"
+   archive="$fixture/source/source-fixture-1.0.tar.gz"
+   toolchain="$fixture/toolchain"
+   source_hash=$(sha256sum -- "$archive" | cut -d ' ' -f1)
+   toolchain_hash=$(sha256sum -- "$toolchain/toolchain.json" | cut -d ' ' -f1)
+   image=$(.venv/bin/python -B -c 'import json; print(json.load(open("docs/environment-locks/python-3.8.3-legacy-harness.json"))["image_id"])')
+   .venv/bin/python -B -m scripts.lock_case_dependencies build \
+     --image "$image" --wheelhouse "$fixture/tools" --bundle "$fixture/tools-lock/artifacts" \
+     --archive "$archive" --source-sha256 "$source_hash" \
+     --toolchain "$toolchain" --toolchain-sha256 "$toolchain_hash" \
+     --output "$work/cli-build"
+   ```
+
+The local compiler wrapper supports the fixture's compile and link
+operation. The actual case's native dependencies require their own
+validated sysroot, compiler flags and runtime libraries.
+
 ## Rebuild the interpreter base locally
 
 Run with the existing offline host environment in the repository during
