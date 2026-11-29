@@ -1,0 +1,470 @@
+{
+  "doi": "10.5281/zenodo.8339477",
+  "deposit_version": "1.0.0",
+  "metadata_read": "HTTPS byte ranges with ZIP size and CRC validation",
+  "projects": [
+    {
+      "project": "black",
+      "count": 38,
+      "project_metadata_sha256": "034d70fc0233b44b1f60b22370123efbbbfc88144e2e8a2fe359cbf4a09c43ea",
+      "primary": [
+        {
+          "issue": 46,
+          "archive_path": "black/37/37.json",
+          "metadata_sha256": "21af0ae51e9c91a94f3ff777c394376377ad93bd58d9069049d8b7192b119905",
+          "fixed_commit": "df7aacb43eb16f91adcb558905625d75ee804753",
+          "fix_parents": [
+            "92b377556e24616d5980a9010cf558da7fa35d28"
+          ]
+        },
+        {
+          "issue": 55,
+          "archive_path": "black/36/36.json",
+          "metadata_sha256": "47207f032ae5e88411352f1b376af6b66bd167076128cba785f36f4250edbe37",
+          "fixed_commit": "92b377556e24616d5980a9010cf558da7fa35d28",
+          "fix_parents": [
+            "c7c8c4f5018844d69edbc961c922b29f0d6ceeaf"
+          ]
+        },
+        {
+          "issue": 59,
+          "archive_path": "black/35/35.json",
+          "metadata_sha256": "acf879c9521ef3cbe5e39cf7d51efea36fe5e6816b8d718861e3291c8b90cb3b",
+          "fixed_commit": "a970a205bcea73672e85468836b477d3262ee75e",
+          "fix_parents": [
+            "c9f8983936a3e4bf02ae4f71e9ccd0006baa5169"
+          ]
+        },
+        {
+          "issue": 60,
+          "archive_path": "black/34/34.json",
+          "metadata_sha256": "34203b67bf16f2dd1cee64fafc2c7514057eca1bf2d7ab281b730a997453910b",
+          "fixed_commit": "cf6f577928f5a1f4e98b02b8e723311cae830305",
+          "fix_parents": [
+            "7bd6f3cb2ff11d385dbe433e2b03e9f7c94be33e"
+          ]
+        },
+        {
+          "issue": 74,
+          "archive_path": "black/33/33.json",
+          "metadata_sha256": "f2cb7522920d7d3d46d85bb0ffd3e4060244a6c00a1b6ad5f9aed1ebe7ad99a3",
+          "fixed_commit": "e5f8251704c22b143b79474905c6c4b7e10ddb47",
+          "fix_parents": [
+            "1f445a01c8c073058ccd6ca6ceba8f527e6cbf15"
+          ]
+        }
+      ],
+      "reserve": [
+        {
+          "issue": 80,
+          "archive_path": "black/32/32.json",
+          "metadata_sha256": "680fe398fbbb9a38bb081f43ae2a2b2b0d408c964171925a3942e2ad0729431d",
+          "fixed_commit": "fc869039ebcc0c0ff922ea9b2713480c119e5341",
+          "fix_parents": [
+            "611737f9cc186d3e6463ef774fdbda4f77055d4c"
+          ]
+        },
+        {
+          "issue": 95,
+          "archive_path": "black/31/31.json",
+          "metadata_sha256": "fc3f85a5f8a0e5d9160f59517bc80a1a07f6fcc136e5cd65fdb809efe8a0af68",
+          "fixed_commit": "2f260514f67f154d1c8f59bc9ea899406d8a2cfd",
+          "fix_parents": [
+            "4787294622f9053525fb2373db207dd4a35520dc"
+          ]
+        },
+        {
+          "issue": 111,
+          "archive_path": "black/30/30.json",
+          "metadata_sha256": "493f5bbaf17a39228e6f8dabb8040a82c27e8c5b749e2a5884c194f712278fb4",
+          "fixed_commit": "19d69b34e5e90589e4be4185852aab7135d59303",
+          "fix_parents": [
+            "e41844feb74fe266f4cc44f0b5ee57c03e138c2c"
+          ]
+        },
+        {
+          "issue": 112,
+          "archive_path": "black/29/29.json",
+          "metadata_sha256": "3e76df486bdb2aa1228d4edc0ea8676929d90d262a6cc0b17bd7d15de05e24ec",
+          "fixed_commit": "9138a75b759ecb690d63924503f88bfbc82d4862",
+          "fix_parents": [
+            "1909d8cc6b6ef62ea285a69f6d8b25630d85f04a"
+          ]
+        },
+        {
+          "issue": 130,
+          "archive_path": "black/28/28.json",
+          "metadata_sha256": "aff94b3ba17be058d1c5d88cdf1886fbcc5de058b1c13e12ae3ab31f6f87d0d3",
+          "fixed_commit": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+          "fix_parents": [
+            "2e52a2b3ecc0fe025439c3db05a4457ab14f167b"
+          ]
+        }
+      ],
+      "other": [
+        {
+          "issue": 132,
+          "archive_path": "black/27/27.json",
+          "metadata_sha256": "002fb4c0cc0ee10d910033e998e8a0d4cf56472bb2565c6a2b80eb9bac0e0c7f",
+          "fixed_commit": "a764f1bb3b459ee6f2e752e3d67793b119a2144a",
+          "fix_parents": [
+            "f294cc272c3aa5b8d3cd35b9f9283721b7e458d8"
+          ]
+        },
+        {
+          "issue": 133,
+          "archive_path": "black/26/26.json",
+          "metadata_sha256": "54ed924c8d2a6d07c3f93a7d63783c1937619c5c91c6afa7830a4193b270c20a",
+          "fixed_commit": "d73166c42b7de83249d17125cae3c2594a25b2c3",
+          "fix_parents": [
+            "b5b658da0683c3e0806461946d8b492784e26d97"
+          ]
+        },
+        {
+          "issue": 141,
+          "archive_path": "black/25/25.json",
+          "metadata_sha256": "8acc2d92943d045b21f449bd6123c84a53b5757ed2393193b412eb45201bf159",
+          "fixed_commit": "9d671bdbe13ab68cea1bba15001c43e90cf2c1a6",
+          "fix_parents": [
+            "92957a41e3f909c7b813b448f65cd437cf0139f2"
+          ]
+        },
+        {
+          "issue": 154,
+          "archive_path": "black/24/24.json",
+          "metadata_sha256": "efca5445e49fc0cc0b5f3b224dcc57fed29db8af03f645490530e9242f871745",
+          "fixed_commit": "52fda8b0e9e52e94aae6cb3170c9b1b492a2d8b4",
+          "fix_parents": [
+            "29e97d1d4a7717f1bd0ca35cacf2f2ce6d815b0c"
+          ]
+        },
+        {
+          "issue": 183,
+          "archive_path": "black/23/23.json",
+          "metadata_sha256": "a58e02619c0c6abf0bbcf279da995eae768072bfa4e5bb4c1eab19c96d05ad22",
+          "fixed_commit": "cfb003f51c89802b5bca29018fde62c4501a8940",
+          "fix_parents": [
+            "dc0c14240e7423d9ada002835dcc195f8c6d8797"
+          ]
+        },
+        {
+          "issue": 185,
+          "archive_path": "black/22/22.json",
+          "metadata_sha256": "ba272791322317edf4a57c0fdcfd77411bd2419805f00a70921ca5c508826740",
+          "fixed_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+          "fix_parents": [
+            "c6a6cfd3a293a69c29f93beca1c64bd857371e14"
+          ]
+        },
+        {
+          "issue": 193,
+          "archive_path": "black/21/21.json",
+          "metadata_sha256": "965fad605179bfdc91775d23846ec44002af7fe5f0365c756e9119081af5c38d",
+          "fixed_commit": "5a47fd13cc4c9f43270dd12c37577244c1eabfcc",
+          "fix_parents": [
+            "8b64e916f65f2c1023f9abd6243a904bfbcd8fe9"
+          ]
+        },
+        {
+          "issue": 215,
+          "archive_path": "black/20/20.json",
+          "metadata_sha256": "ed342dd5f93a9383e5628f2bfe2ad8ca3540147ab3807929514a6b4db7926192",
+          "fixed_commit": "3ad0f5855c46410652b27b5e09c6f22314241757",
+          "fix_parents": [
+            "665ed8a2403161a987c49e1818f2376840723b96"
+          ]
+        },
+        {
+          "issue": 224,
+          "archive_path": "black/19/19.json",
+          "metadata_sha256": "2e8cc6a5d9b7fff1608a0ff610609c6df40e6fe0fc96eb5032d2a42039738eac",
+          "fixed_commit": "808754af18f1cea2444c6facf63f3a86952c5d44",
+          "fix_parents": [
+            "86e1c3650741ce9641a14a89db6162f30786f093"
+          ]
+        },
+        {
+          "issue": 232,
+          "archive_path": "black/18/18.json",
+          "metadata_sha256": "df96db1d4e1d004e42d4a9d3f2e3ab77ff53764a19ac209c3225c5f9dede2c28",
+          "fixed_commit": "d638d56e0e383caeeff048e76b02b50b29367c3d",
+          "fix_parents": [
+            "23a00f051576d2e7edd18b6af382902cc34ea4a2"
+          ]
+        },
+        {
+          "issue": 234,
+          "archive_path": "black/17/17.json",
+          "metadata_sha256": "336ac2540aa56774f6bb48c58c155f96342c80730ab6cc7df15fc1c30cbc1c5a",
+          "fixed_commit": "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9",
+          "fix_parents": [
+            "808754af18f1cea2444c6facf63f3a86952c5d44"
+          ]
+        },
+        {
+          "issue": 237,
+          "archive_path": "black/16/16.json",
+          "metadata_sha256": "d091b5eb3793ff8b6aea4299aeda2c6d2e169ad6cff4b4f221b1649524902c92",
+          "fixed_commit": "91de9ea6e3a83fe29c165814271a9bffdd5e6097",
+          "fix_parents": [
+            "f1f12284e0e9424890b2616b198e69ed7e147116"
+          ]
+        },
+        {
+          "issue": 238,
+          "archive_path": "black/15/15.json",
+          "metadata_sha256": "61fcef309a54fc2d3b5d2c9f577cd3a2aaaf222f7ec2da7b15d1f71c026fb613",
+          "fixed_commit": "658eb7161d8d0c23bafe4881e70518c33a74a4c1",
+          "fix_parents": [
+            "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9"
+          ]
+        },
+        {
+          "issue": 273,
+          "archive_path": "black/14/14.json",
+          "metadata_sha256": "ba00bd4da80a9a8517d494fbb61b6f2640fde6cb9447703e70914d1338e8daf4",
+          "fixed_commit": "23a00f051576d2e7edd18b6af382902cc34ea4a2",
+          "fix_parents": [
+            "7fc6ce990669464f5172b63fafa3724f5f308be3"
+          ]
+        },
+        {
+          "issue": 297,
+          "archive_path": "black/13/13.json",
+          "metadata_sha256": "976408b86b3e3ec4693f6feb108f4be8f617bf72942980b2cf1c2fd18b3aaf90",
+          "fixed_commit": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+          "fix_parents": [
+            "728e5a2f1ed16e2cfe0ca5586edac6c10da436c5"
+          ]
+        },
+        {
+          "issue": 329,
+          "archive_path": "black/12/12.json",
+          "metadata_sha256": "23350acb8d9de4fbf9bb86cc953795ff9be760e544740d36e9f3fe72d282e2d2",
+          "fixed_commit": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+          "fix_parents": [
+            "013cb2b374cc6d649d25bc35ba592a8f88f484df"
+          ]
+        },
+        {
+          "issue": 334,
+          "archive_path": "black/11/11.json",
+          "metadata_sha256": "e08638913f3447b84b8b4b05a1880e4dfcbaeac17453744b7303024f70199f4b",
+          "fixed_commit": "e1ef57a29e03fb49688d27ed72c58ce80809f50f",
+          "fix_parents": [
+            "df2ae3bbe6c45298aabb6c04e85cb353205626f1"
+          ]
+        },
+        {
+          "issue": 335,
+          "archive_path": "black/10/10.json",
+          "metadata_sha256": "af05de5caa02e4501452e46ef29896d65f133cba684466a056cd58688db5f043",
+          "fixed_commit": "df2ae3bbe6c45298aabb6c04e85cb353205626f1",
+          "fix_parents": [
+            "8a8c58252cc023ae250d6febd24f50a8166450d4"
+          ]
+        },
+        {
+          "issue": 371,
+          "archive_path": "black/9/9.json",
+          "metadata_sha256": "3c7244e06b718393556d835fe4bf9ea9f061693a54d2940f1f5df9a60bd11407",
+          "fixed_commit": "d93e72680625a100c7c5701280f1bcf83124ae40",
+          "fix_parents": [
+            "98b6c887da891eb1a4d9401a13ec12f9c5e7f7eb"
+          ]
+        },
+        {
+          "issue": 385,
+          "archive_path": "black/8/8.json",
+          "metadata_sha256": "8d2d966436544ed5a76f3597ffeaa130ab31553d9fe0a422f4f5c8c614a0270f",
+          "fixed_commit": "e94a41f92a568706700522aaad48ebd137fe1d8b",
+          "fix_parents": [
+            "df965b055808bbfbe32f4f20ac949b364dafc900"
+          ]
+        },
+        {
+          "issue": 389,
+          "archive_path": "black/7/7.json",
+          "metadata_sha256": "0b491491091a6d47e8b86506fa7ea341439ba1eb77ed3b71da2c4551bc025862",
+          "fixed_commit": "dd8bde6d2fbfe8a7a11093e761a0cb5837efa96a",
+          "fix_parents": [
+            "3bdd42389128bbbe8b64a8e050563f09bff99979"
+          ]
+        },
+        {
+          "issue": 569,
+          "archive_path": "black/6/6.json",
+          "metadata_sha256": "e5b7be922ded5c6a6b833dcf252aa2845b555c1db53b1f15a1b51f694fb9b2a1",
+          "fixed_commit": "55db05519ebfc502680aa55d289b7e47f6b2c6af",
+          "fix_parents": [
+            "bfc013ab93d0993a6e24235291dddd4c4ecd64ee"
+          ]
+        },
+        {
+          "issue": 593,
+          "archive_path": "black/5/5.json",
+          "metadata_sha256": "0b8a06fcee4db4898311b450c28c71176f908f7b88540e5bacd108408fa694c3",
+          "fixed_commit": "f8617f975d56e81cfb4070ce65584f7b29a77e7a",
+          "fix_parents": [
+            "8c8adedc2a74a494c24f93e405b6418ac32f54cd"
+          ]
+        },
+        {
+          "issue": 1493,
+          "archive_path": "black/4/4.json",
+          "metadata_sha256": "5c1f408c30d2220919cd31541885dbf29aaba7b18cc192ca3f9b4d852e5acb6d",
+          "fixed_commit": "2471b9256d9d9dfea1124d20072201693b9b0865",
+          "fix_parents": [
+            "f90f50a7436ca13517933c290ef007e7cb2e7258"
+          ]
+        },
+        {
+          "issue": 1596,
+          "archive_path": "black/3/3.json",
+          "metadata_sha256": "58a0a49042a4163daaff8c1eb0fd16b9e2cd6735a19844d724cb5ab83697811c",
+          "fixed_commit": "7bca930ca3d84bbd01e98937b6b8a493d0254c7c",
+          "fix_parents": [
+            "e3ccabb23c5dc5495bd8f96b5c90c1db6a350d6d"
+          ]
+        },
+        {
+          "issue": 1632,
+          "archive_path": "black/2/2.json",
+          "metadata_sha256": "b52bd3d4109964388b965fb2493e425346de2c02b650703bc15224e98fa945c0",
+          "fixed_commit": "20d8ccb54253f8a66321f6708d53e2a05a54079b",
+          "fix_parents": [
+            "62c2b167bcf22683fc11add2f24a132d36e8fd19"
+          ]
+        },
+        {
+          "issue": 1812,
+          "archive_path": "black/1/1.json",
+          "metadata_sha256": "1542d8c17d41119ccac3ee9b0b68b17ac2b22b6afbc10d120c6fd377d8fdfcf7",
+          "fixed_commit": "1fc3215e8c8856094b20d497e4e0e3e547ed38eb",
+          "fix_parents": [
+            "7b4ca4bd90c148d72548048f5109537a555aaf77"
+          ]
+        },
+        {
+          "issue": 2254,
+          "archive_path": "black/0/0.json",
+          "metadata_sha256": "2397550f6e9cf88991406436389666d08c3568fae3df4d204ad653400ad4e53d",
+          "fixed_commit": "40fae18134916b8499bd992d8bef4ae23bcd2986",
+          "fix_parents": [
+            "c1c2418368cfcaa4f49edd7ec599fa45cce2d47d"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "poetry",
+      "count": 11,
+      "project_metadata_sha256": "1c375d58b6b6146d9028fef995c1d2a01e8557ad5ff382bc1ee8e874bf0729d3",
+      "primary": [
+        {
+          "issue": 2657,
+          "archive_path": "poetry/10/10.json",
+          "metadata_sha256": "badd9671cc2afcfff5db4c810ce0f74aa078dbadbde621c9996695477c033ec6",
+          "fixed_commit": "c264bc0ffd26cfcf9a4610dc7cd5f07e1f7a0401",
+          "fix_parents": [
+            "d5a99f004cc3f6b2e82f9b40949f4d24ca4eb3e3"
+          ]
+        },
+        {
+          "issue": 3077,
+          "archive_path": "poetry/9/9.json",
+          "metadata_sha256": "2e644ab46faf4f284409fed36193277e473d13bf13bebda82cff1243d7f7aa80",
+          "fixed_commit": "68f2cc7032d738981a4af52fdff159df95e55a12",
+          "fix_parents": [
+            "5d0c7965a9c1afacd96faeacf722ae361983af36"
+          ]
+        },
+        {
+          "issue": 3079,
+          "archive_path": "poetry/8/8.json",
+          "metadata_sha256": "bab2bf201da9f546ca081bddc89cd7454a5b673dc40e35a46a9293502d8c96b8",
+          "fixed_commit": "4c81bcc60c99963fc67cea41883913a3d3a4cc65",
+          "fix_parents": [
+            "a9387815dbb6297c8caf51a37b4a466269029e49"
+          ]
+        },
+        {
+          "issue": 3098,
+          "archive_path": "poetry/7/7.json",
+          "metadata_sha256": "ec21b03b91f50b60aedd5ed3bb9f134bb737a8987452edf7aba3e6a65c6ef893",
+          "fixed_commit": "746d741d81f7b2dd39798ac95e867052d8a4d9d0",
+          "fix_parents": [
+            "08ab6ca43d4de4aa3e4df4d46fb027dc46c1fcea"
+          ]
+        },
+        {
+          "issue": 3112,
+          "archive_path": "poetry/6/6.json",
+          "metadata_sha256": "72543a2b3eb9d5585fc5a05a895df865ffd084f959ef01dc503f4a092db25a7e",
+          "fixed_commit": "1188b31287df42de615d25b1642ec894c2bb0c12",
+          "fix_parents": [
+            "02307ba118ce96437b4ad50b8e376adb88a1901b"
+          ]
+        }
+      ],
+      "reserve": [
+        {
+          "issue": 3115,
+          "archive_path": "poetry/5/5.json",
+          "metadata_sha256": "3dda83545f21937a285b8789935ced9bff272c896567742ec18dc1958b2e0012",
+          "fixed_commit": "02307ba118ce96437b4ad50b8e376adb88a1901b",
+          "fix_parents": [
+            "9f7c9f8b15f8228cde459f143aea721dc835eb17"
+          ]
+        },
+        {
+          "issue": 3213,
+          "archive_path": "poetry/4/4.json",
+          "metadata_sha256": "8e1be9a6e0b1494d69d532f39f5d18b7a1bcc25052d342ddf517100b6eb01ed2",
+          "fixed_commit": "e878a5d4e7aeaf022201a55254d5878d1972b63c",
+          "fix_parents": [
+            "89e1d7c11c7566e5735173e17a041a4894f870a4"
+          ]
+        },
+        {
+          "issue": 3224,
+          "archive_path": "poetry/3/3.json",
+          "metadata_sha256": "c984fadb88392c5d4aa5c193b1ccd9802c1689dca16224fa0bfaca5653944a6e",
+          "fixed_commit": "89e1d7c11c7566e5735173e17a041a4894f870a4",
+          "fix_parents": [
+            "68f2cc7032d738981a4af52fdff159df95e55a12"
+          ]
+        },
+        {
+          "issue": 3263,
+          "archive_path": "poetry/2/2.json",
+          "metadata_sha256": "ffef4a4222339658d8c786be4e22b62e8237823187f20e0c077bb990a60409b9",
+          "fixed_commit": "7c728f0aacb0abf1084c7cc189f2ed24e43386b3",
+          "fix_parents": [
+            "3067fd4af68addc13aad37048637617a0c68e322"
+          ]
+        },
+        {
+          "issue": 3303,
+          "archive_path": "poetry/1/1.json",
+          "metadata_sha256": "1e697ce2ff4207011c28453649b86a61ba2b5ebb6e0d515047c77718c86b2aa9",
+          "fixed_commit": "3c9ced2e12618f9a9946a76c0430b8c80c0d0374",
+          "fix_parents": [
+            "931cf120c80d1400cd5b9933db7cf078ab3718f4"
+          ]
+        }
+      ],
+      "other": [
+        {
+          "issue": 5141,
+          "archive_path": "poetry/0/0.json",
+          "metadata_sha256": "50cfcea805097456a4587d1bc225a9b454b3624ec98f6bb75fe84afb3be8e210",
+          "fixed_commit": "fb13b3a676f476177f7937ffa480ee5cff9a90a5",
+          "fix_parents": [
+            "eb27f816f643c905eb8e8086691454d4490e3dfe"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,30 @@
 
 # Decision log
 
+## AGENT-DECIDED Changed test data in a source-only reversal
+
+- Date — 29 November 2026.
+- Decision — Keep explicitly named fixed test data in the reversed
+  checkout and record the consuming pytest nodes before running the
+  case. Require committed fixed bytes and modes, confirm that the
+  data differs at the buggy pin, and require all listed consumers to
+  be collected. Only the named consumers lose Setting A eligibility.
+  Their stable outcomes can still contribute to Setting B.
+- Evidence — For Black #46, the upstream fix changes
+  `tests/expression.py`, which contains the before/expected formatter
+  samples. Both `test_expression` and `test_is_python36` read that
+  fixture. The fixture is not a pytest test module. Its fixed version
+  intentionally contains grammar samples and is omitted from AST
+  analysis.
+- Alternatives — Reverse the data with the source, losing the updated
+  regression input. Treating the unchanged test module alone as
+  sufficient for Setting A would give credit to a changed input.
+  Excluding the entire module would discard other unchanged tests.
+- What would change it — Additional consumers in pinned source or an
+  unreliable fixture-dependency mapping. Record any updated mapping
+  before the affected attempt.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Second Black CLI comparison
 
 - Date — 29 November 2026.
@@ -68,6 +92,32 @@
   file, inconsistent source provenance, or incompatible upstream terms.
 - Owner confirmation or override — Pending. Queue membership and pilot
   eligibility will be recorded before any case is enrolled.
+
+## AGENT-DECIDED Gate queues and first environment inputs
+
+- Date — 29 November 2026.
+- Decision — Use Black and Poetry with the five lowest numeric issue
+  IDs as primary slots and the next five as reserves. Keep the prior
+  Black #1493 pilot outside the sample. Approve build-only access to
+  `https://github.com/psf/black.git` and
+  `https://github.com/python-poetry/poetry.git` for the queued exact
+  Git pins. Compare archived and upstream provenance before staging.
+- Evidence — The versioned archive metadata contains 38 Black and
+  11 Poetry issues. Black's archived install instructions specify
+  Python 3.7 and Poetry's specify Python 3.8. The first Black
+  environment uses Docker's Linux amd64 Python 3.7.17 slim Bullseye
+  base pinned to manifest
+  `sha256:ea8897698c0955ba96144bd2b7310ef7884ccce4db7a1f97ffc21fb8b89d1673`.
+  Reuse the already pinned Python 3.8.3 case base for Poetry. Python
+  wheels may be acquired during builds from official PyPI metadata
+  and hash-verified artifact endpoints as for the Black pilot.
+  [Pinned queue](gate-inventory.md) · [Official image](https://hub.docker.com/layers/library/python/3.7.17-slim-bullseye/images/sha256-ea8897698c0955ba96144bd2b7310ef7884ccce4db7a1f97ffc21fb8b89d1673)
+- Alternatives — Using archive folder order would enroll the most
+  recent listed issues first. Counting Black #1493 would include an
+  issue outside the primary and reserve lists.
+- What would change it — A verified provenance mismatch or a dated
+  owner override before affected cases enter the sample.
+- Owner confirmation or override — Pending.
 
 ## AGENT-DECIDED Bounded coverage artifact transfer for the Black pilot
 

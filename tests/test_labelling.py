@@ -64,3 +64,15 @@ def test_fixed_collect_durations_update_records_and_check_stability(tmp_path):
     assert record.duration_s == 0.2
     with pytest.raises(CollectionError, match="fixed"):
         calibrate(baseline, {OLD: Observation("fail", 0.2)})
+
+
+def test_changed_fixed_test_data_limits_only_its_consumers_to_setting_b(tmp_path):
+    fixed, buggy = fixture_states(tmp_path)
+    other = "test_seed.py::test_other"
+    passed, failed = Observation("pass", 0.2), Observation("fail", 0.2)
+    runs = [{OLD: passed, other: passed}] * 3
+    baseline = classify("toy/01", runs, fixed, buggy, fixed_only_tests=frozenset({OLD}))
+    assert baseline.settings == {"A": (other,), "B": (other, OLD)}
+    assert label_reversed(baseline, {OLD: failed, other: passed}) == {
+        "A": {other: False}, "B": {other: False, OLD: True},
+    }

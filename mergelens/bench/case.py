@@ -36,6 +36,7 @@ class StagedCase:
     required_test_files: tuple[str, ...] = ()
     preserve_test_files: tuple[str, ...] = ()
     analysis_fixtures: tuple[str, ...] = ()
+    preserve_test_data: tuple[tuple[str, tuple[str, ...]], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -104,7 +105,9 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
     label_counts, metrics = {}, {}
     exclusion, details = None, ""
     expected_test_files = set(case.required_test_files) | set(case.preserve_test_files)
-    fixtures = frozenset(case.analysis_fixtures)
+    data_files = dict(case.preserve_test_data)
+    fixed_only_tests = frozenset(test for tests in data_files.values() for test in tests)
+    fixtures = frozenset(case.analysis_fixtures) | {path for path in data_files if path.endswith(".py")}
     try:
         try:
             fixed_files = revision_files(case.repository, case.identity.fixed_commit)
@@ -112,7 +115,14 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             missing = expected_test_files - fixed_files.keys()
             if missing:
                 raise RevisionError(f"Test file is absent from the pinned fixed tree: {min(missing)!r}")
-            validate_analysis_fixtures(fixtures, fixed_files, buggy_files)
+            validate_analysis_fixtures(frozenset(case.analysis_fixtures), fixed_files, buggy_files)
+            if len(data_files) != len(case.preserve_test_data):
+                raise RevisionError("Preserved test data paths must be unique")
+            for path, tests in data_files.items():
+                if path not in fixed_files:
+                    raise RevisionError(f"Preserved test data must be tracked in the fixed revision: {path!r}")
+                if fixed_files[path] == buggy_files.get(path) or path in expected_test_files or not tests:
+                    raise RevisionError(f"Preserved test data must differ and name its consuming tests: {path!r}")
             verify_snapshot(case.fixed, fixed_files)
             verify_snapshot(case.buggy_reference, buggy_files)
             patch = case.patch.read_bytes()
@@ -128,10 +138,15 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             missing = expected_test_files - collected_files
             if missing:
                 raise CollectionError("suite unstable", f"Fixed suite did not collect test file {min(missing)!r}")
-            collected_fixtures = collected_files & fixtures
+            collected_fixtures = collected_files & (fixtures | data_files.keys())
             if collected_fixtures:
                 raise CollectionError(
                     "suite unstable", f"Cannot ignore a collected test file: {min(collected_fixtures)!r}",
+                )
+            missing_consumers = fixed_only_tests - run.keys()
+            if missing_consumers:
+                raise CollectionError(
+                    "suite unstable", f"Fixed suite did not collect test data consumer {min(missing_consumers)!r}",
                 )
         reversed_source = directory / "reversed"
         reproduced = reproduce(case.fixed, patch, reversed_source)
@@ -139,25 +154,34 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         if not applied:
             raise CollectionError("patch did not apply", reproduced.details)
         # A source-only patch may leave original fixed test modules in place.
-        fixed_tests = {path: fixed_files[path] for path in case.preserve_test_files}
+        fixed_tests = {path: fixed_files[path] for path in set(case.preserve_test_files) | data_files.keys()}
         try:
             preserved = verify_snapshot(reversed_source, buggy_files, alternates=fixed_tests)
         except (RevisionError, OSError) as error:
             raise CollectionError(
                 "patch did not apply", f"reverse patch did not reproduce the buggy commit: {error}",
             ) from error
+        reverted_test_data = data_files.keys() - set(preserved)
+        if reverted_test_data:
+            raise CollectionError(
+                "patch did not apply", f"reverse patch changed preserved test data: {min(reverted_test_data)!r}",
+            )
         reproduction = {
             "run_id": run_id,
             "case_id": case.identity.case_id,
             "fixed_commit": case.identity.fixed_commit,
             "buggy_commit": case.identity.buggy_commit,
             "patch_sha256": hashlib.sha256(patch).hexdigest(),
-            "preserved_fixed_test_paths": preserved,
+            "preserved_fixed_test_paths": [path for path in preserved if path not in data_files],
         }
+        if data_files:
+            reproduction["preserved_fixed_test_data"] = {path: sorted(tests) for path, tests in sorted(data_files.items())}
         if fixtures:
             reproduction["analysis_fixtures"] = sorted(fixtures)
         _write_json(directory / "reproduction.json", reproduction)
-        baseline = classify(case.identity.case_id, fixed_runs, case.fixed, case.buggy_reference)
+        baseline = classify(
+            case.identity.case_id, fixed_runs, case.fixed, case.buggy_reference, fixed_only_tests=fixed_only_tests,
+        )
         records = baseline.records
         if not baseline.stable:
             raise CollectionError("suite unstable", "the case has no stable tests")

@@ -427,6 +427,18 @@ def test_staged_analysis_fixtures_must_be_tracked_and_unchanged(tmp_path):
     assert runner.calls == []
 
 
+def test_staged_pilot_rejects_unknown_preserved_test_data_before_running(tmp_path):
+    from mergelens.bench.pilot import run_staged_pilot
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    case = replace(case, preserve_test_data=(("missing-data.py", ("test_new_probe.py::test_new_probe",)),))
+    runner = ScriptedRunner(replace(source, directory=case.directory))
+    outcome = run_staged_pilot(runner, case, run_id="invalid-test-data", revision=REVISION, lockfile=lockfile)
+    assert outcome.exclusion == "suite unstable"
+    assert "Preserved test data must be tracked in the fixed revision" in outcome.details
+    assert runner.calls == []
+
+
 @pytest.mark.parametrize("invalid, message", [
     ("image", "exact local image ID"),
     ("lock", "lockfile hash"),

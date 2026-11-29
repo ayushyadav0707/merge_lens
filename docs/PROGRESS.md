@@ -4,10 +4,10 @@
 
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
 - **P1 Black #1493 — DONE on 29 November 2026.** The locked Python 3.8.3 image collected 143 tests. Three fixed baselines passed, and the expected regression passed on the fixed tree and failed on the reversed tree. The accepted run has one positive label in Setting B and none in Setting A, so Setting A metrics are undefined. [Case results](real-case-black-1493.md) · [Full report](../reports/black-1493/REPORT.md)
-- **P2 Gate sample — IN-PROGRESS on 29 November 2026.** The pinned PyBugHive archives responded to the acquisition build. The Black coverage reuse and synthetic mutation checks are recorded separately from the gate sample. [Gate preparation](gate-preparation.md)
+- **P2 Gate sample — IN-PROGRESS on 29 November 2026.** Both PyBugHive source archives passed the publisher checksums. The Black and Poetry primary and reserve queues are pinned. The Black coverage reuse and synthetic mutation checks are recorded separately from the gate sample. [Gate inventory](gate-inventory.md) · [Gate preparation](gate-preparation.md)
 - **P3 Analysis plan — DRAFT.** The plan is prepared for the day-12 freeze. [Analysis plan draft](analysis-plan.md)
 - **P4–P6 and P8–P9 — NOT-STARTED.** The gate clock starts with the first real case on 29 November 2026. The downstream studies depend on the gate verdict. [Master plan](../MASTER-FULL.md)
-- **P7 Real CLI — IN-PROGRESS.** Deterministic ranking completed on two Black diffs from one pinned coverage base. The clean-checkout README replay is the remaining exit check for this CLI advance. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
+- **P7 Real CLI — DONE on 29 November 2026.** Both Black diffs ranked deterministically from one pinned coverage base. A clean-checkout replay matched both saved rankings. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live
   **TOY DATA** smoke `source-only-docker-nyu00h0l`. The live smoke
@@ -55,6 +55,12 @@
 
 ## Last verification
 
+On 29 November 2026, the clean WSL verifier at
+`d65ee870a64f0f4d6d3cd28d1d64605163d4c2b8` returned `VERIFIED`.
+There were 387 default passes, 4 live Docker passes and 126 mutation
+checks. Both Black rankings matched their saved outputs in the clean
+README replay. Logs are under `.pytest_cache/gate-2026-11-29/`.
+
 On 29 November 2026, `bash scripts/verify_all.sh` at
 `2f53daff75913be50f391e47a1b5f5a798d247b4` ended in `VERIFIED`.
 There were 383 default test passes, 4 live Docker test passes, and 126
@@ -90,10 +96,10 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 
 ## Open blockers and next three actions
 
-1. Verify the pinned archive checksums and derive numeric-order Black
-   and Poetry queues from archived issue metadata. [Gate source decision](decision-log.md#agent-decided-pybughive-gate-inventory-source)
-2. Pin the first case environments, imports, and sandbox commands.
-   Record setup outcomes and attempt the cases in queue order.
+1. Attempt Black #46 in the locked Python 3.7.17 environment. Record the
+   outcome and preserve the source-only fixture provenance.
+2. Lock the Poetry #2657 environment and attempt that case. Continue each
+   project in its pinned issue order. [Gate queues](gate-inventory.md)
 3. Review the analysis-plan draft for freeze on day 12 and track
    reproducibility evidence for the day-21 gate memo. [Analysis plan](analysis-plan.md)
 

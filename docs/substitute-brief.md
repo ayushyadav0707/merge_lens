@@ -20,6 +20,11 @@ applicable dataset terms and the pinned case environment.
   provenance. Before enrolling gate cases, establish the applicable
   terms and pin the ordered queues for the projects actually used.
   [Replacement pilot](replacement-pilot.md)
+- The gate uses the pinned PyBugHive v1.0.0 Black and Poetry queues.
+  Black #1493 remains a pilot because its issue ID falls outside the
+  primary and reserve queues. The original BugsInPy queues remain in
+  the inventory record. The gate thresholds stay as written below.
+  [Gate inventory](gate-inventory.md) · [Source decision](decision-log.md#agent-decided-pybughive-gate-inventory-source)
 
 ## Case selection and replacement
 

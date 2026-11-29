@@ -38,6 +38,8 @@ def classify(
     runs: Sequence[Mapping[str, Observation]],
     fixed: Path,
     buggy: Path,
+    *,
+    fixed_only_tests: frozenset[str] = frozenset(),
 ) -> Baseline:
     if len(runs) != 3:
         raise ValueError("baseline classification requires exactly three fixed runs")
@@ -58,7 +60,7 @@ def classify(
         records.append(TestRecord(
             case_id, test, filename,
             median(result.duration_s for result in results if result is not None),
-            is_stable, unchanged[filename], is_flaky,
+            is_stable, unchanged[filename] and test not in fixed_only_tests, is_flaky,
         ))
     return Baseline(tuple(records), tuple(stable), tuple(flaky), tuple(failing))
 
