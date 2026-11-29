@@ -1,0 +1,8 @@
+{
+  "base_reference": "docker.io/library/python@sha256:13af390c7ababf48b675e151c354de224f2ae6ec17ee08fe04ad3df8d0736501",
+  "case_dependency_lock": null,
+  "dockerfile_sha256": "842d66fc8b580ed26c8bd4418066e505ba65d9dc9a177006ff98227f85e6db41",
+  "image_id": "sha256:91d6e21857dc00f322a2487637ec03eeb5d3dfefe6d313d3b90032b6135e2c9d",
+  "platform": "linux/amd64",
+  "python_version": "3.8.3"
+}

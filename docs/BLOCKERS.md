@@ -1,5 +1,13 @@
 # Prototype blockers
 
+## P1 real-case prerequisites
+
+On 29 November 2026, MASTER-FULL.md authorized agent approval of the
+working brief and pinned inventory. P0 built and smoke-tested the
+Python 3.8.3 interpreter base. P1 waits for applicable BugsInPy terms,
+then a case dependency artifact lock and a synthetic legacy harness
+check. [Current progress](PROGRESS.md) · [Owner actions](owner-actions.md)
+
 ## Real-case delivery outcome
 
 FastAPI bug 4 was skipped before setup on 29 November 2026. The substitute

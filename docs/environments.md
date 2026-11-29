@@ -1,0 +1,100 @@
+# P0 environment receipts
+
+## Host and sandbox images
+
+On 29 November 2026, the P0 preflight in `.pytest_cache/p0-e185bd3/`
+found CPython 3.12.16 and 3.14.4 on the host. `uv.lock` has SHA-256
+`b8b21919e1c3457d952679ce4a30cbce62b41528ada0c14880904cde5cf052d2`.
+The host wheelhouse supports the verified Python 3.12 checkout.
+
+Local `docker image inspect` through `SandboxRunner` reported the toy
+image `mergelens-base:py311` at
+`sha256:a40a822fe84d2938303c7c7c54b51a56952e281e4b09cee492ce0a70b74dac36`.
+Its `mergelens/runner/requirements.txt` has SHA-256
+`3dae6c7ae49d75f2b677194a8d14a8446208f67b20ffe107de3284442554125b`.
+The toy image remains the verifier's default.
+
+The 20 P1 and gate inventory candidates specify Python 3.8.3. During
+the approved base-image build step, `docker buildx imagetools inspect
+--raw docker.io/library/python:3.8.3-slim` resolved the Linux amd64
+manifest. `docker buildx build --load --pull --platform linux/amd64
+--network none` built the pinned interpreter base. The runner executed
+an offline synthetic module with stdout `3.8.3` and exit status `0`.
+It reported zero remaining MergeLens containers afterward.
+[Official source](https://hub.docker.com/_/python) · [Source decision](decision-log.md#agent-decided-python-383-interpreter-base)
+
+| Item | Recorded value |
+| --- | --- |
+| Upstream Linux amd64 manifest | `sha256:13af390c7ababf48b675e151c354de224f2ae6ec17ee08fe04ad3df8d0736501` |
+| Local `mergelens-base:py383` image ID from `docker image inspect` | `sha256:91d6e21857dc00f322a2487637ec03eeb5d3dfefe6d313d3b90032b6135e2c9d` |
+| Build recipe SHA-256 | `842d66fc8b580ed26c8bd4418066e505ba65d9dc9a177006ff98227f85e6db41` |
+| Interpreter environment lock SHA-256 | `bb09c8bb7de72e397723c89ab9517cb8ecf8509433845c08761faec433302a6a` |
+
+The environment lock is [python-3.8.3.json](environment-locks/python-3.8.3.json).
+The local build log, generated Dockerfile and smoke evidence are in
+`.pytest_cache/p0-e185bd3/python-3.8.3-um69tq3i/`. The base supplies
+the interpreter. The case dependency artifact lock remains pending.
+Rebuilds record and smoke-test the resulting local image ID.
+
+## Case dependency input hashes
+
+For each inventory row, `git --no-replace-objects -C external/BugsInPy show
+"$pin:projects/$project/bugs/$case/requirements.txt"` supplied the bytes at
+the pinned commit. Host Python's `hashlib.sha256` hashed the raw bytes and
+the text decoded from UTF-16 and encoded as UTF-8 with LF line endings.
+The captured output is in `.pytest_cache/p0-e185bd3/environment-inputs.txt`.
+The digests identify version requests. A resolved artifact lock must cover
+the actual transitive dependencies and wheel hashes for the target platform.
+
+| Project and case IDs | Raw SHA-256 | Normalized SHA-256 |
+| --- | --- | --- |
+| Scrapy 1–5 | `d0c59c2ffe0ade81c4fb3d5d64a132d346e206b1891de0e57895aa146b0de6e0` | `79a9fa567c51125180445a793a9ff62b2f46c9075ef61cbec128736053a1a054` |
+| Scrapy 6–10 | `d8aaad7afd6460a1b932e6292a786d14dbc719abb585c765ac05e21c97517e82` | `bc73fa8d6bfed16f58fd1d8acc14d48a98ab04f7aeb7382f1343cf0a624401c0` |
+| FastAPI 1–3 | `1d6aee524e8baa45f5659fcb3be89e556b037d21e6fa8109595cef0c09eee596` | `d9c98a35295dc6d5cf4164df0fd9d68834537b41222414abaf0c314610dcc098` |
+| FastAPI 4–7 | `b8b1f9c1c7ad13441d7972b6b866d0e1ea367c9cfc3b38aa6e65aeb7eb613e80` | `314b1f27b4e919f82cdb8f3b5bfc97fa587545b77a20d04c758f326a64aa6fca` |
+| FastAPI 8–10 | `56d999acf8b530869e31a89fe73b17c1dc5a1f1292e61f4f3faa5913b0f10fb3` | `81e6260aae0c097f1f83fd2157943e21e59b4166599e767d1474df26b769ad2e` |
+
+The host `ast.parse(..., feature_version=(3, 8))` grammar check passed
+for the pytest harness and runner child copy and export snippets. The
+harness SHA-256 is
+`651e446d580f083403710c441722f17e426c290a58554826a5863282f44784fc`.
+Legacy pytest hooks, coverage context output, and artifact collection
+still need a synthetic runtime check on the case image. Keep the
+project-requested versions and record any later deviations explicitly.
+
+## Rebuild the interpreter base locally
+
+Run with the existing offline host environment in the repository during
+the approved image build window. The Docker client wrapper restricts the
+daemon endpoint to a local Unix socket and isolates client configuration.
+
+```bash
+cd /home/ayush_yadav/mergelens
+mkdir -p .pytest_cache
+work=$(mktemp -d "$PWD/.pytest_cache/python-3.8.3-rebuild-XXXXXX")
+cat > "$work/Dockerfile" <<'EOF'
+FROM docker.io/library/python@sha256:13af390c7ababf48b675e151c354de224f2ae6ec17ee08fe04ad3df8d0736501
+RUN ["/usr/local/bin/python", "-I", "-c", "import sys\nassert sys.version_info[:3] == (3, 8, 3)\nprint(sys.version.split()[0])\n"]
+USER 10001:10001
+EOF
+.venv/bin/python -B - "$work" <<'PY'
+from pathlib import Path
+import sys
+from mergelens.runner import SandboxRunner
+
+work = Path(sys.argv[1])
+runner = SandboxRunner()
+result = runner._docker(
+    "buildx", "build", "--load", "--pull", "--platform", "linux/amd64",
+    "--network", "none", "--file", str(work / "Dockerfile"),
+    "--tag", "mergelens-base:py383", str(work), timeout=480,
+)
+print(result.stdout, end="")
+print(result.stderr, end="", file=sys.stderr)
+if result.returncode:
+    raise SystemExit(result.returncode)
+image = runner._docker("image", "inspect", "--format", "{{.Id}}", "mergelens-base:py383")
+print(image.stdout, end="")
+raise SystemExit(image.returncode)
+PY
+```
