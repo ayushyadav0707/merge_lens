@@ -1,9 +1,13 @@
+import base64
 import hashlib
 import json
+import shutil
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo
 
 import pytest
 
-from mergelens.runner import SandboxResult, SandboxStatus
+from mergelens.runner import SandboxResult, SandboxRunner, SandboxStatus
 
 
 def sha(contents):
@@ -109,3 +113,102 @@ def test_wrapper_uses_a_private_wheelhouse_and_an_exact_image(tmp_path):
         run_lock(Runner(), "resolve", wheels, pins, tmp_path / "bad", "mergelens:latest")
     with pytest.raises(ValueError, match="disjoint"):
         run_lock(Runner(), "resolve", wheels, pins, wheels / "nested", image)
+
+
+def generated_wheel(directory, name, version, requirements=()):
+    module = name.replace("-", "_")
+    stem = f"{module}-{version}"
+    info = f"{stem}.dist-info"
+    files = {
+        f"{module}.py": f"VERSION = {version!r}\n".encode(),
+        f"{info}/METADATA": (
+            f"Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n"
+            + "".join(f"Requires-Dist: {item}\n" for item in requirements) + "\n"
+        ).encode(),
+        f"{info}/WHEEL": b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+    }
+    record = []
+    for path, contents in files.items():
+        digest = base64.urlsafe_b64encode(hashlib.sha256(contents).digest()).rstrip(b"=").decode("ascii")
+        record.append(f"{path},sha256={digest},{len(contents)}")
+    record.append(f"{info}/RECORD,,")
+    files[f"{info}/RECORD"] = ("\n".join(record) + "\n").encode()
+    wheel = directory / f"{stem}-py3-none-any.whl"
+    with ZipFile(wheel, "w") as archive:
+        for path, contents in files.items():
+            archive.writestr(ZipInfo(path), contents)
+    return wheel
+
+
+@pytest.mark.legacy_lock
+def test_live_offline_wheel_lock_on_pinned_python(tmp_path):
+    from scripts.case_wheels import LockError
+    from scripts.lock_case_dependencies import run_lock
+
+    harness = Path(__file__).resolve().parents[1] / "docs/environment-locks/python-3.8.3-legacy-harness.json"
+    image = json.loads(harness.read_text())["image_id"]
+    runner = SandboxRunner()
+    wheels = tmp_path / "wheels"
+    wheels.mkdir()
+    generated_wheel(wheels, "lock-fixture-root", "1.0", (
+        'lock-fixture-leaf==2.0; python_version < "3.9"',
+        'lock-fixture-absent; python_version >= "3.9"',
+    ))
+    generated_wheel(wheels, "lock-fixture-leaf", "1.0")
+    chosen = generated_wheel(wheels, "lock-fixture-leaf", "2.0")
+    requests = tmp_path / "requests.txt"
+    requests.write_text("lock-fixture-root==1.0\n")
+
+    bundle = run_lock(runner, "resolve", wheels, requests, tmp_path / "resolved", image)
+    repeat = run_lock(runner, "resolve", wheels, requests, tmp_path / "repeated", image)
+    for artifact in ("requirements.lock", "wheel-lock.json"):
+        assert (bundle / artifact).read_bytes() == (repeat / artifact).read_bytes()
+    receipt = json.loads((bundle / "wheel-lock.json").read_text())
+    assert receipt["target"]["markers"]["python_full_version"] == "3.8.3"
+    assert receipt["target"]["markers"]["platform_machine"] == "x86_64"
+    assert receipt["target"]["pip_version"] == "25.0.1"
+    assert receipt["requests_sha256"] == sha(requests.read_bytes())
+    assert [(row["name"], row["version"]) for row in receipt["wheels"]] == [
+        ("lock-fixture-leaf", "2.0"), ("lock-fixture-root", "1.0"),
+    ]
+    assert receipt["wheels"][0]["sha256"] == sha(chosen.read_bytes())
+
+    verified = run_lock(runner, "verify", wheels, bundle, tmp_path / "verified", image)
+    proof = json.loads((verified / "verified-lock.json").read_text())
+    assert proof == {"lock_sha256": sha((bundle / "requirements.lock").read_bytes()),
+                     "target": receipt["target"], "wheel_count": 2}
+    assert "No broken requirements found" in (verified.parent / "execution.json").read_text()
+
+    conflicting = tmp_path / "conflict.txt"
+    conflicting.write_text("lock-fixture-root==1.0\nlock-fixture-leaf==1.0\n")
+    with pytest.raises(LockError):
+        run_lock(runner, "resolve", wheels, conflicting, tmp_path / "conflict", image)
+    assert "ResolutionImpossible" in (tmp_path / "conflict/execution.json").read_text()
+    assert not list((tmp_path / "conflict/artifacts").iterdir())
+
+    missing = tmp_path / "missing-wheels"
+    shutil.copytree(wheels, missing, ignore=shutil.ignore_patterns(chosen.name))
+    with pytest.raises(LockError):
+        run_lock(runner, "resolve", missing, requests, tmp_path / "missing", image)
+    assert "No matching distribution found" in (tmp_path / "missing/execution.json").read_text()
+    assert not list((tmp_path / "missing/artifacts").iterdir())
+
+    other = tmp_path / "altered-wheels"
+    shutil.copytree(wheels, other)
+    with (other / chosen.name).open("ab") as stream:
+        stream.write(b"changed")
+    with pytest.raises(LockError):
+        run_lock(runner, "verify", other, bundle, tmp_path / "altered", image)
+    assert "Wheel SHA-256 mismatch" in (tmp_path / "altered/execution.json").read_text()
+    assert not list((tmp_path / "altered/artifacts").iterdir())
+
+    url_wheels = tmp_path / "url-wheels"
+    url_wheels.mkdir()
+    generated_wheel(url_wheels, "lock-fixture-root", "1.0", (
+        "lock-fixture-leaf @ https://example.invalid/package.whl",
+    ))
+    with pytest.raises(LockError):
+        run_lock(runner, "resolve", url_wheels, requests, tmp_path / "direct-url", image)
+    assert "Direct URL requirement" in (tmp_path / "direct-url/execution.json").read_text()
+    assert not list((tmp_path / "direct-url/artifacts").iterdir())
+    assert not runner.list_containers()

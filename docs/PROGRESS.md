@@ -25,6 +25,10 @@
   recorded two positives in Setting A and three in Setting B. Local
   evidence and the replay script are under `.pytest_cache/p1-staged-pilot/`.
   [Staged case procedure](next-steps-real-cases.md#offline-single-case-execution)
+- Offline wheel resolution and hash-verified replay passed on the
+  Python 3.8.3 harness with generated inputs in `legacy-lock-smoke-2`.
+  Its lock, replay receipt and negative cases are under
+  `.pytest_cache/p1-wheel-lock/`. [Offline lock workflow](environments.md#offline-case-dependency-locks)
 
 ## Last verification
 
@@ -65,8 +69,8 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
    applicable rights basis. [Owner actions](owner-actions.md)
 2. Once the dataset condition is cleared, inspect FastAPI bug 4's package
    metadata and resolve the snapshot conflict prospectively. Record
-   compatibility decisions and build the case image from a
-   platform-specific artifact lock.
+   compatibility decisions, stage the approved wheels, and replay the
+   resulting lock before building the case image.
 3. Stage the approved case inputs under the working brief's timeboxes.
    Verify the expected regression node and explicit test paths, then use
    the offline pilot entry point to archive the result and evidence.
@@ -75,5 +79,6 @@ Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
 artifact sources, P1 dependency snapshot handling, Setting A with
 source-only reverse patches, pinned snapshot and patch provenance,
-pilot cost measurement scope, and offline pilot case inputs.
-[Decision log](decision-log.md#agent-decided-offline-pilot-case-inputs)
+pilot cost measurement scope, offline pilot case inputs, and offline
+dependency locks from local wheels.
+[Decision log](decision-log.md#agent-decided-offline-dependency-locks-from-local-wheels)

@@ -163,6 +163,12 @@ MUTATIONS = (
              "if False:",
              "tests/test_toy_benchmark.py::test_staged_pilot_refuses_invalid_environment_or_output_before_running"
              "[lock-lockfile hash]"),
+    Mutation("offline wheelhouse confinement", "scripts/case_wheels.py",
+             " or path.parent != wheelhouse", "",
+             "tests/test_case_wheels.py::test_resolver_report_must_reference_intact_local_wheels[outside]"),
+    Mutation("offline resolution wheel hash", "scripts/case_wheels.py",
+             "if reported is not None and reported != digest:", "if False:",
+             "tests/test_case_wheels.py::test_resolver_report_must_reference_intact_local_wheels[hash]"),
     Mutation("staged pilot output disjointness", "mergelens/bench/pilot.py",
              "if output.is_relative_to(source) or source.is_relative_to(output):",
              "if False:",

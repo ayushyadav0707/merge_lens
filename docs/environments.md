@@ -104,6 +104,70 @@ Resolving a case image requires an explicit compatibility decision and
 transitive artifact lock. The metadata probe downloaded no case dependency
 artifacts. [FastAPI release metadata](https://pypi.org/pypi/fastapi/0.55.1/json) · [Uvicorn release metadata](https://pypi.org/pypi/uvicorn/0.11.5/json)
 
+## Offline case dependency locks
+
+The resolver uses pip in the exact local target image. Give it a UTF-8
+file of unique `name==version` requests and a directory of local wheels.
+Comments and blank lines are allowed. Include the case and harness pins
+when resolving the final environment together. Pip ignores installed
+packages during resolution, evaluates dependency markers on the target,
+and selects a complete wheel closure. Direct URL dependencies are
+rejected before pip runs. A successful result records each wheel's
+filename and SHA-256, the request hash, and the target's image, pip
+version and marker environment.
+
+Verification compares the lock and wheel hashes to the receipt and
+installs the selected wheels into a fresh virtual environment with
+`--require-hashes`. Both operations use the sandbox's local-image and
+network isolation settings. Verification finishes with `pip check`
+and writes `verified-lock.json`. These receipts identify and verify the
+staged bytes. Source provenance still comes from the approved inputs.
+
+1. Reproduce the generated smoke using the Python 3.8.3 image already
+   recorded in this checkout. Pytest retains the generated wheelhouse
+   and the result and failure logs under the chosen run directory.
+
+   ```bash
+   cd /home/ayush_yadav/mergelens
+   mkdir -p .pytest_cache
+   work=$(mktemp -d "$PWD/.pytest_cache/wheel-lock-smoke-XXXXXX")
+   .venv/bin/python -B -m pytest -q -m legacy_lock --basetemp "$work" tests/test_case_wheels.py
+   ```
+
+2. Resolve the generated inputs into a fresh directory with the harness
+   image ID from the recorded environment receipt. Once the approved case
+   wheels are ready, set `requests` and `wheelhouse` to their paths.
+
+   ```bash
+   fixture="$work/test_live_offline_wheel_lock_o0"
+   requests="$fixture/requests.txt"
+   wheelhouse="$fixture/wheels"
+   image=$(.venv/bin/python -B -c 'import json; print(json.load(open("docs/environment-locks/python-3.8.3-legacy-harness.json"))["image_id"])')
+   .venv/bin/python -B -m scripts.lock_case_dependencies resolve \
+     --image "$image" --wheelhouse "$wheelhouse" --requests "$requests" \
+     --output "$work/resolution"
+   ```
+
+3. Replay the bundle against the same staged wheelhouse and target.
+
+   ```bash
+   .venv/bin/python -B -m scripts.lock_case_dependencies verify \
+     --image "$image" --wheelhouse "$wheelhouse" \
+     --bundle "$work/resolution/artifacts" --output "$work/replay"
+   ```
+
+The generated run `legacy-lock-smoke-2` reproduced the same lock and
+receipt twice, verified a fresh installation, and rejected conflicting
+pins, a missing wheel, an altered wheel, and a direct URL requirement.
+The command-line replay is recorded as `cli-smoke.log` in the same
+`.pytest_cache/p1-wheel-lock/` evidence directory.
+
+FastAPI bug 4 still needs its approved dependency resolution and wheels
+for source-only releases. This workflow expects already-built wheels.
+The full case wheelhouse and installation have yet to be measured
+against the existing 64 MiB sandbox checkout and scratch limits. Case
+image assembly and provenance follow successful review of those inputs.
+
 ## Rebuild the interpreter base locally
 
 Run with the existing offline host environment in the repository during

@@ -1,6 +1,27 @@
 
 # Decision log
 
+## AGENT-DECIDED Offline dependency locks from local wheels
+
+- Date — 29 November 2026
+- Decision — Resolve exact requests and their transitive dependencies from
+  already-built local wheels on the pinned target image. Record the chosen
+  wheel bytes and marker environment. Replay with hash enforcement in a
+  fresh virtual environment before using a case lock.
+- Evidence — Generated run `legacy-lock-smoke-2` selected its
+  Python-conditional transitive wheel, produced byte-identical artifacts
+  on repeat resolution and passed `pip check` on replay. The same run
+  rejected conflicting, missing, altered and direct-URL inputs.
+  [Offline lock workflow](environments.md#offline-case-dependency-locks)
+- Alternatives considered — Resolve on the host Python, verify against
+  packages already installed in the harness, or allow pip to build source
+  distributions while resolving.
+- What would change this decision — A verified need for a separate
+  offline source-wheel build or a larger wheelhouse than the runtime
+  sandbox can stage. Record the applicable toolchain and build boundary
+  before assembling the real case image.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Offline pilot case inputs
 
 - Date — 29 November 2026
