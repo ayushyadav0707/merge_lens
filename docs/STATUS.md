@@ -334,8 +334,9 @@ checks. Git cleanliness was the sole failing check before committing.
 
 The toy runner mounts a descriptor-checked private checkout capped at
 64 MiB and 8,192 entries. Scratch is a 64 MiB, 4,096-inode tmpfs. A Docker
-client invocation can capture up to 2 MiB of combined output. Staged
-inputs and exported artifacts each have a 1 MiB aggregate limit per
+client invocation can capture up to 12 MiB of combined output. Staged
+inputs have a 1 MiB aggregate limit. Exported artifacts have an 8 MiB
+aggregate limit per
 invocation. Exports reject links and are validated before host writes.
 Container operations share the case deadline. Cleanup gets a separate
 bounded attempt and reports errors.

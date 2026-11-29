@@ -217,8 +217,9 @@ Run `source-build-smoke-1` confirmed the tarball workflow, and
 Both receipts are under `.pytest_cache/p1-source-wheels/`.
 The smoke covers a pure-Python package. Native source releases still
 need their compiler and system dependencies pinned and verified. The
-runner allows 64 MiB each for its checkout and scratch mounts and
-1 MiB for combined artifact export. Measure the real build inputs
+runner allows 64 MiB each for its checkout and scratch mounts,
+8 MiB for combined artifact export, and 12 MiB of combined Docker client
+capture. Measure the real build inputs
 and outputs before choosing the build environment.
 
 ## Offline native wheel smoke

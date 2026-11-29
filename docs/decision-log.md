@@ -1,6 +1,55 @@
 
 # Decision log
 
+## AGENT-DECIDED Bounded coverage artifact transfer for the Black pilot
+
+- Date — 29 November 2026
+- Decision — Allow up to 8 MiB of aggregate artifacts and 12 MiB of
+  combined Docker client output per invocation. Keep both limits finite
+  and apply the existing total-budget and cleanup checks.
+- Evidence — The Black #1493 fixed suite passed 143 tests across three
+  baseline runs. Its full per-test coverage JSON was 5,324,126 bytes.
+  Export failed under the toy-era 1 MiB artifact cap. The new regression
+  test verifies transfer of a 5.6 MB artifact with its base64 output
+  bounded. [Pilot coverage evidence](replacement-pilot.md#local-preparation-evidence)
+- Alternatives considered — Filtering coverage to only the changed
+  production file would alter the stored coverage data. Compressing it
+  would require another in-sandbox export helper. The measured full
+  coverage file fits within the larger explicit artifact limit.
+- What would change this decision — A real case exceeds the new cap or
+  repeated case output shows that the broader transfer allowance is
+  unnecessary.
+- Owner confirmation or override — The owner requested completion of
+  the Black pilot and may overrule these runner limits.
+
+## AGENT-DECIDED Black #1493 dependency acquisition and mounted source
+
+- Date — 29 November 2026
+- Decision — Use the existing pinned Python 3.8.3 harness on Linux
+  amd64. During a dedicated acquisition build, use only the official
+  PyPI release metadata at `https://pypi.org` and the corresponding
+  wheel URLs at `https://files.pythonhosted.org`. Request exact versions
+  of the Black runtime dependencies, the BlackD extra used by upstream
+  CI, and the transitive dependencies. Verify the release SHA-256 values
+  and stage only compatible wheels. Resolve, replay, and assemble the
+  runtime offline.
+- Evidence — The pinned Black CI used Python 3.8 and installed `.[d]`.
+  Its Git tree includes `src/black` and the other packages, while the
+  original packaging build generates the untracked `_black_version`
+  module. Supply the shared pilot version `0+g2471b925` and a plain
+  `/repo/src` path entry in a local, hash-locked support wheel. Check the
+  imported paths and expected pytest node before any benchmark run.
+  [Pinned environment inputs](replacement-pilot.md#environment-preparation)
+- Alternatives considered — Installing a Black release wheel would
+  risk testing its installed implementation after reversing the
+  checkout. The support wheel lets both runs import the mounted source.
+- What would change this decision — An unsatisfied pin, missing target
+  wheel, or failure of the source-origin or collection check. Record
+  any revised inputs before reading reversed outcomes.
+- Owner confirmation or override — The owner requested the dependency
+  lock, offline build and pilot. The owner may overrule the environment
+  choice.
+
 ## AGENT-DECIDED Black replacement pilot source
 
 - Date — 29 November 2026
