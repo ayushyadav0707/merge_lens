@@ -1,6 +1,28 @@
 
 # Decision log
 
+## AGENT-DECIDED Early freeze and ADJUST gate verdict
+
+- Date — 29 November 2026 IST.
+- Decision — Close the gate on the owner's instruction to advance
+  the checkpoints. Apply the recorded thresholds and return ADJUST.
+  Use Setting B APFD as primary on new real cases and retain Setting A
+  yield and defined scores as secondary. Use the draft's relative
+  cutoffs in the frozen plan.
+- Evidence — The ten-case sample finished across Black and Poetry.
+  Setting A had zero positive cases. Setting B had positives in all
+  ten. Its baseline coverage APFD was 0.970, leaving limited headroom.
+  [Gate memo](gates/gate-memo.md) · [Frozen plan](analysis-plan.md)
+- Alternatives — GO requires six Setting A-positive cases. STOP or
+  SWITCH applies when the sample minimum is unmet or setup still
+  dominates. Retaining Setting A as primary would yield no scorable
+  cases in the feasibility sample.
+- What would change it — Corrected provenance or labels could justify
+  rerunning the decision rule. Any future endpoint change requires
+  a dated deviation before affected analyses. [Deviation record](deviations.md)
+- Owner confirmation or override — The owner advanced the calendar
+  checkpoints. The owner may overrule the recorded scope prospectively.
+
 ## AGENT-DECIDED Scoped coverage export for an oversized case
 
 - Date — 29 November 2026.

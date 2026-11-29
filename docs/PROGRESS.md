@@ -5,8 +5,9 @@
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
 - **P1 Black #1493 — DONE on 29 November 2026.** The locked Python 3.8.3 image collected 143 tests. Three fixed baselines passed, and the expected regression passed on the fixed tree and failed on the reversed tree. The accepted run has one positive label in Setting B and none in Setting A, so Setting A metrics are undefined. [Case results](real-case-black-1493.md) · [Full report](../reports/black-1493/REPORT.md)
 - **P2 Gate sample — DONE on 29 November 2026.** Five Black and five Poetry cases were accepted from the checksummed PyBugHive queues. All ten produced positives in Setting B. Setting A had no positive cases and its scores are undefined. The coverage reuse and synthetic feasibility checks are recorded separately. [Gate inventory](gate-inventory.md) · [Gate attempts](gate-runs.md) · [Gate preparation](gate-preparation.md)
-- **P3 Analysis plan — DRAFT.** The plan is prepared for the day-12 freeze. [Analysis plan draft](analysis-plan.md)
-- **P4–P6 and P8–P9 — NOT-STARTED.** The gate clock starts with the first real case on 29 November 2026. The downstream studies depend on the gate verdict. [Master plan](../MASTER-FULL.md)
+- **P3 Analysis plan — DONE on 29 November 2026 IST.** The owner moved up the freeze. The plan records the adjusted Setting B primary endpoint and a SHA-256 digest for future runs. [Frozen plan](analysis-plan.md) · [Checksum](analysis-plan.sha256)
+- **P4 Gate verdict — ADJUST on 29 November 2026 IST.** Ten cases met the sample minimum. Zero Setting A-positive cases fell below the threshold of six. New cases may proceed under the adjusted plan. [Gate memo](gates/gate-memo.md) · [Deviations](deviations.md)
+- **P5–P6 and P8–P9 — NOT-STARTED.** Benchmark expansion and conditional mutation/ML work can proceed under the frozen plan. [Master plan](../MASTER-FULL.md)
 - **P7 Real CLI — DONE on 29 November 2026.** Both Black diffs ranked deterministically from one pinned coverage base. A clean-checkout replay matched both saved rankings. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live
@@ -105,14 +106,12 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 
 ## Open blockers and next three actions
 
-1. Freeze the analysis plan on day 12, 10 December 2026 IST, and bind
-   its digest to later study runs. [Analysis plan](analysis-plan.md)
-2. Assemble the gate memo from the archived sample, costs, and label
-   yield. Apply the decision criteria on day 21, 19 December 2026 IST.
-   [Gate attempts](gate-runs.md)
-3. Proceed with benchmark expansion and evaluation if the gate permits
-   it. Use the dated deviation record if the gate changes the research
-   question or primary setting.
+1. Add the frozen-plan binding and scoring cutoffs to the post-gate
+   benchmark entry point. [Frozen plan](analysis-plan.md)
+2. Select and pin the third project and new case queues under the
+   recorded criteria. Keep the gate cases descriptive.
+3. Expand the real sample and evaluate the three baselines and any
+   eligible candidate under the frozen study design. [Gate memo](gates/gate-memo.md)
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness

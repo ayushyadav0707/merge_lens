@@ -68,10 +68,10 @@ and leave unmeasured manifest fields null where the schema permits them.
 - Setting A uses stable tests that existed at the buggy revision and are
   unchanged. Setting B uses all stable tests. Setting M awaits separate
   approval after the gate.
-- The proposed primary result is APFD in Setting A against all baselines.
-  Recall@K, recall at time budget, time to first failure, and missed-failure
-  rate use the provisional toy definitions until the owner approves the
-  analysis plan on day 12.
+- The pre-gate proposal used Setting A APFD. The recorded ADJUST
+  decision uses Setting B APFD for the new evaluation cases. The
+  frozen plan defines its cutoffs and preserves Setting A as secondary.
+  [Frozen plan](analysis-plan.md) · [Deviation record](deviations.md)
 - Compute ranking inputs from the fixed revision and save rankings before
   collecting reversed-state outcomes. Resolve split rules and metric
   cutoffs in the approved plan. [Evaluation and provisional definitions](STATUS.md#step-7-evaluation)
@@ -80,7 +80,8 @@ and leave unmeasured manifest fields null where the schema permits them.
 
 The proposed minimum sample is ten reproduced cases across the two pilot
 projects. Close the gate on day 21. Apply the STOP or SWITCH condition first,
-then assess GO or ADJUST. [Project workflow](MergeLens%20Workflow.md)
+then assess GO or ADJUST. For this gate, the owner advanced the closing
+date after the sample completed. [Project workflow](MergeLens%20Workflow.md) · [Gate memo](gates/gate-memo.md)
 
 | Decision | Proposed condition |
 | --- | --- |

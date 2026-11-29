@@ -1,0 +1,443 @@
+{
+  "data": "REAL DATA",
+  "setting": "B",
+  "purpose": "descriptive gate evidence",
+  "prefix": "ceil(n * fraction)",
+  "case_bootstrap_seed": 953,
+  "curves": {
+    "black": {
+      "run_ids": [
+        "gate-black-46-r2-20261129",
+        "gate-black-55-20261129",
+        "gate-black-59-20261129",
+        "gate-black-60-20261129",
+        "gate-black-95-20261129"
+      ],
+      "rankers": {
+        "random": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.1274,
+            "low": 0.1092,
+            "high": 0.1398,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 0.25680000000000003,
+            "low": 0.2366,
+            "high": 0.273,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 0.5192,
+            "low": 0.49539999999999995,
+            "high": 0.5396000000000001,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 0.7884,
+            "low": 0.7722,
+            "high": 0.8046000000000001,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          }
+        },
+        "changed-file": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 0.6,
+            "low": 0.2,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          }
+        },
+        "coverage-based": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.8,
+            "low": 0.4,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          }
+        }
+      }
+    },
+    "poetry": {
+      "run_ids": [
+        "gate-poetry-2657-r2-20261129",
+        "gate-poetry-3098-20261129",
+        "gate-poetry-3112-20261129",
+        "gate-poetry-3115-20261129",
+        "gate-poetry-3213-20261129"
+      ],
+      "rankers": {
+        "random": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.1042,
+            "low": 0.0968,
+            "high": 0.1106,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 0.25273333333333337,
+            "low": 0.24553333333333333,
+            "high": 0.26466666666666666,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 0.5056,
+            "low": 0.493,
+            "high": 0.5162,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 0.7535999999999999,
+            "low": 0.7442,
+            "high": 0.763,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          }
+        },
+        "changed-file": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 0.06666666666666667,
+            "low": 0.0,
+            "high": 0.2,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 0.3333333333333333,
+            "low": 0.0,
+            "high": 0.7333333333333333,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 0.4,
+            "low": 0.0,
+            "high": 0.8,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          }
+        },
+        "coverage-based": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 5,
+            "resamples": 10000
+          }
+        }
+      }
+    },
+    "pooled": {
+      "run_ids": [
+        "gate-black-46-r2-20261129",
+        "gate-black-55-20261129",
+        "gate-black-59-20261129",
+        "gate-black-60-20261129",
+        "gate-black-95-20261129",
+        "gate-poetry-2657-r2-20261129",
+        "gate-poetry-3098-20261129",
+        "gate-poetry-3112-20261129",
+        "gate-poetry-3115-20261129",
+        "gate-poetry-3213-20261129"
+      ],
+      "rankers": {
+        "random": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.11579999999999999,
+            "low": 0.1045,
+            "high": 0.1274,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 0.2547666666666667,
+            "low": 0.24386666666666668,
+            "high": 0.26513333333333333,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 0.5124000000000001,
+            "low": 0.4986,
+            "high": 0.5256000000000001,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 0.771,
+            "low": 0.7574,
+            "high": 0.7859,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          }
+        },
+        "changed-file": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 0.03333333333333333,
+            "low": 0.0,
+            "high": 0.1,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 0.4666666666666667,
+            "low": 0.16666666666666666,
+            "high": 0.7666666666666667,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 0.7,
+            "low": 0.4,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          }
+        },
+        "coverage-based": {
+          "0": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "10": {
+            "mean": 0.9,
+            "low": 0.7,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "25": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "50": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "75": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          },
+          "100": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0,
+            "cases": 10,
+            "resamples": 10000
+          }
+        }
+      }
+    }
+  }
+}

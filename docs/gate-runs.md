@@ -66,9 +66,7 @@ cmp "$replay/report/report.json" reports/gate-2026-11-29/attempts/gate-black-46-
 
 ## Gate calendar
 
-The plan freeze is due on day 12, 10 December 2026 IST. The day-21
-decision is due on 19 December 2026 IST. The accepted sample meets
-the case-count threshold. Its Setting A yield is below the six-case
-GO threshold. The day-21 memo will apply the remaining decision criteria
-to the recorded outcomes.
-[Analysis plan draft](analysis-plan.md) · [Gate criteria](substitute-brief.md#day-21-gate)
+The owner moved both checkpoints to 29 November 2026 IST after the
+sample completed. The verdict is ADJUST. The gate uses the original
+sample and label-yield thresholds.
+[Frozen analysis plan](analysis-plan.md) · [Gate memo](gates/gate-memo.md)
