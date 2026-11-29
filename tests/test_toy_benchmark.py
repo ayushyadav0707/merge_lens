@@ -7,9 +7,11 @@ import os
 import subprocess
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
+from mergelens.bench import toy
 from mergelens.bench.reproduce import git_environment, reproduce
 from mergelens.bench.toy import create_case, run_case, toy_cases
 from mergelens.report.toy import write_report
@@ -307,6 +309,39 @@ def test_zero_positive_case_keeps_undefined_rows_for_both_settings(tmp_path):
     assert report["zero_positive_cases"] == {"A": 1, "B": 1}
     assert report["summaries"]["A"]["random"]["apfd"] is None
     assert report["paired_apfd"] == {"A": [], "B": []}
+
+
+@pytest.mark.parametrize("positive, reason", [(True, None), (False, "no failing test")])
+def test_case_evidence_measures_wall_time_and_saved_artifacts(tmp_path, monkeypatch, positive, reason):
+    spec = next(case for case in toy_cases() if case.add_probe)
+    case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
+    clock = iter(index * 0.25 for index in range(30))
+    monkeypatch.setattr(toy, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+
+    outcome = run_case(ScriptedRunner(case, positive=positive), case, "measured-case")
+
+    assert outcome.exclusion == reason
+    commands = list((case.directory / "observations").rglob("execution.json"))
+    assert len(commands) == 6
+    assert all(json.loads(path.read_text())["elapsed_s"] == 0.25 for path in commands)
+    artifacts = [
+        path for folder in ("observations", "ordering")
+        for path in (case.directory / folder).rglob("*") if path.is_file()
+    ]
+    artifacts.extend(case.directory / name for name in (
+        "reproduction.json", "rank-inputs.json", "tests.jsonl", "labels.json",
+    ))
+    if reason:
+        artifacts.append(case.directory / "exclusion.json")
+    assert json.loads((case.directory / "case-evidence.json").read_text()) == {
+        "run_id": "measured-case",
+        "case_id": spec.case_id,
+        "status": "accepted" if reason is None else "excluded",
+        "exclusion_reason": reason,
+        "case_elapsed_s": 3.25,
+        "sandbox_elapsed_s": 1.5,
+        "artifact_bytes": sum(len(path.read_bytes()) for path in artifacts),
+    }
 
 
 @pytest.mark.sandbox
