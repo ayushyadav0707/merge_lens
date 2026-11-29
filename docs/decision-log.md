@@ -1,6 +1,23 @@
 
 # Decision log
 
+## AGENT-DECIDED Offline image assembly from a verified lock
+
+- Date — 29 November 2026
+- Decision — Supply the pinned local Docker image to BuildKit as a
+  hash-checked OCI layout. Assemble only the verified wheel closure
+  with networking disabled. Install into an isolated non-root venv
+  and record the resulting local image ID for sandbox execution.
+- Evidence — **TOY DATA** run `runtime-smoke-6orbe11l` used the
+  assembled image for a native import, pytest observation and coverage
+  export on Python 3.8.3. [Image assembly](environments.md#offline-runtime-image-assembly)
+- Alternatives considered — Resolve a base tag during image assembly
+  or install directly into the base image's Python environment.
+- What would change this decision — An approved environment requiring
+  different Python, system packages or verified native runtime
+  libraries. Record its exact base and dependency inputs.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Pinned native toolchain for the generated wheel
 
 - Date — 29 November 2026

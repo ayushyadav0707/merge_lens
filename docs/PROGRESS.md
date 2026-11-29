@@ -39,6 +39,10 @@
   Python 3.8.3, and `cli-native` produced the same wheel bytes. Evidence
   is under `.pytest_cache/p1-native-wheel/`.
   [Offline native builds](environments.md#offline-native-wheel-smoke)
+- **TOY DATA** run `runtime-smoke-6orbe11l` assembled a local
+  Python 3.8.3 image from 13 verified wheels. The native import,
+  pytest observation and per-test coverage export passed using the
+  assembled image. [Runtime image assembly](environments.md#offline-runtime-image-assembly)
 
 ## Last verification
 
@@ -81,8 +85,8 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 2. Once the dataset condition is cleared, inspect FastAPI bug 4's package
    metadata and resolve the snapshot conflict prospectively. Record
    compatibility decisions, prepare the approved source wheels with
-   recorded build tools where needed, and replay the resulting lock
-   before building the case image.
+   recorded build tools where needed, and assemble the case image from
+   the replayed lock.
 3. Stage the approved case inputs under the working brief's timeboxes.
    Verify the expected regression node and explicit test paths, then use
    the offline pilot entry point to archive the result and evidence.
@@ -93,5 +97,6 @@ artifact sources, P1 dependency snapshot handling, Setting A with
 source-only reverse patches, pinned snapshot and patch provenance,
 pilot cost measurement scope, offline pilot case inputs, offline
 dependency locks from local wheels, offline source wheel builds,
-and the pinned toolchain for the generated native wheel.
-[Decision log](decision-log.md#agent-decided-pinned-native-toolchain-for-the-generated-wheel)
+the pinned toolchain for the generated native wheel, and offline
+image assembly from a verified lock.
+[Decision log](decision-log.md#agent-decided-offline-image-assembly-from-a-verified-lock)

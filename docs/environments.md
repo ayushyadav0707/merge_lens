@@ -279,6 +279,56 @@ The local compiler wrapper supports the fixture's compile and link
 operation. The actual case's native dependencies require their own
 validated sysroot, compiler flags and runtime libraries.
 
+## Offline runtime image assembly
+
+Assembly takes a verified wheel bundle, its replay receipt, the local
+wheelhouse and the exact local base image ID. It stages the selected
+wheels after checking their hashes against the lock. Docker exports the
+base to a local OCI layout. Assembly verifies the layout's blob hashes
+and image ID before passing it to BuildKit as a local named context.
+BuildKit loads the result into the local daemon and runs the install
+steps without networking.
+
+The image installs the lock into `/opt/mergelens-venv` as UID `10001`,
+uses `--require-hashes` and `--no-deps`, and runs `pip check`. The
+final stage copies the verified environment and the MergeLens pytest
+plugin. The assembly archives the Dockerfile, build log, bundle and
+replay hashes, and the exact resulting image ID in `runtime-image.json`.
+
+1. Replay the wheel lock on the same base image. The generated
+   `runtime-smoke-6orbe11l` run contains the wheelhouse, bundle and
+   replay receipt for a compiled fixture and the legacy pytest harness.
+
+2. Assemble from those inputs into a new directory.
+
+   ```bash
+   cd /home/ayush_yadav/mergelens
+   fixture="$PWD/.pytest_cache/p1-runtime-image/runtime-smoke-6orbe11l"
+   work=$(mktemp -d "$PWD/.pytest_cache/runtime-image-XXXXXX")
+   image=$(.venv/bin/python -B -c 'import json; print(json.load(open("docs/environment-locks/python-3.8.3-legacy-harness.json"))["image_id"])')
+   .venv/bin/python -B -m scripts.assemble_case_image \
+     --image "$image" --wheelhouse "$fixture/wheels" \
+     --bundle "$fixture/resolved/artifacts" \
+     --replay "$fixture/verified/artifacts/verified-lock.json" \
+     --output "$work/assembly"
+   ```
+
+3. Use the resulting `image_id` with `SandboxRunner` for execution.
+   Reproduce the generated assembly and sandbox smoke in this checkout
+   with the saved local smoke script.
+
+   ```bash
+   .venv/bin/python -B -c 'import runpy; runpy.run_path(".pytest_cache/p1-runtime-image/replay-smoke.py", run_name="__main__")'
+   ```
+
+**TOY DATA** run `runtime-smoke-6orbe11l` installed 13 wheels on
+Python 3.8.3. The sandbox ran `test_native.py::test_native` as UID
+`10001` from the installed environment. The test imported the compiled
+fixture and returned `42`. The per-test coverage export also passed.
+The build and runtime receipts are under
+`.pytest_cache/p1-runtime-image/runtime-smoke-6orbe11l/`. The case
+image still depends on the approved FastAPI environment inputs.
+
 ## Rebuild the interpreter base locally
 
 Run with the existing offline host environment in the repository during
