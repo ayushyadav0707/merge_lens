@@ -80,7 +80,7 @@ def stage_label_checkout(fixed: Path, buggy: Path, destination: Path, stable: Se
         raise FileExistsError(destination)
     if any(destination.resolve().is_relative_to(tree.resolve()) for tree in (fixed, buggy)):
         raise ValueError("label checkout must be separate from fixed and reversed snapshots")
-    shutil.copytree(buggy, destination)
+    shutil.copytree(buggy, destination, symlinks=True)
     for filename in sorted({_test_file(test) for test in stable}):
         target = destination / filename
         target.parent.mkdir(parents=True, exist_ok=True)

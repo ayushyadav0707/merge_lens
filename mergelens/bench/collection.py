@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -157,15 +158,24 @@ def _coverage_contexts(payload: dict, test_ids: Iterable[str]) -> dict[str, dict
     return {test: {file: frozenset(numbers) for file, numbers in paths.items()} for test, paths in lines.items()}
 
 
-def collect_fixed(runner: SandboxRunner, repository: Path, output: Path) -> FixedCollection:
+def collect_fixed(
+    runner: SandboxRunner, repository: Path, output: Path, *, include_paths: tuple[str, ...] = (),
+) -> FixedCollection:
+    for name in include_paths:
+        path = PurePosixPath(name)
+        if not re.fullmatch(r"[A-Za-z0-9_./ -]+", name) or path.is_absolute() or ".." in path.parts:
+            raise CollectionError("suite unstable", f"Invalid coverage export path: {name!r}")
     raw = output / "fixed-tests"
     observations = collect_observations(runner, repository, raw, coverage=True)
     if not (raw / ".coverage").is_file():
         raise CollectionError("suite unstable", "pytest-cov did not emit its coverage database")
     exported = output / "coverage"
     # The runner sets COVERAGE_FILE, which coverage.py 5.1 also honors.
+    command = ["coverage", "json", "--show-contexts", "-o", "/scratch/coverage.json"]
+    if include_paths:
+        command.extend(("--include", ",".join(f"/repo/{name}" for name in include_paths)))
     result = runner.run(
-        ["coverage", "json", "--show-contexts", "-o", "/scratch/coverage.json"],
+        command,
         repository, exported, artifacts=["coverage.json"], inputs={".coverage": raw / ".coverage"},
     )
     _execution_ok(result, {0})

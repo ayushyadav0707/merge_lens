@@ -1,8 +1,9 @@
+import hashlib
 import subprocess
 
 import pytest
 
-from mergelens.analysis.revisions import RevisionError, describe_revision_change, resolve_revision
+from mergelens.analysis.revisions import RevisionError, describe_revision_change, resolve_revision, verify_snapshot
 from mergelens.bench.reproduce import git_environment
 
 
@@ -96,6 +97,22 @@ def test_resolve_revision_rejects_noncommit_arguments(toy_revisions, revision):
 def test_revision_analysis_refuses_to_discover_a_parent_repository(tmp_path):
     with pytest.raises(RevisionError, match="Git repository"):
         resolve_revision(tmp_path, "HEAD")
+
+
+def test_snapshot_verifies_only_the_pinned_repository_relative_link(tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    link = docs / "generated.md"
+    target = "_build/generated.md"
+    link.symlink_to(target)
+    blob = hashlib.sha1(f"blob {len(target)}\0{target}".encode()).hexdigest()
+    assert verify_snapshot(tmp_path, {"docs/generated.md": (None, blob)}) == []
+    link.unlink()
+    outside = "../../external.md"
+    link.symlink_to(outside)
+    blob = hashlib.sha1(f"blob {len(outside)}\0{outside}".encode()).hexdigest()
+    with pytest.raises(RevisionError, match="inside the snapshot"):
+        verify_snapshot(tmp_path, {"docs/generated.md": (None, blob)})
 
 
 def test_revision_analysis_disables_lazy_fetch_and_external_diff(toy_revisions, monkeypatch):

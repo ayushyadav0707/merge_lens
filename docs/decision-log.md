@@ -1,6 +1,47 @@
 
 # Decision log
 
+## AGENT-DECIDED Scoped coverage export for an oversized case
+
+- Date — 29 November 2026.
+- Decision — Retry Poetry #2657 with a per-test context export for
+  all Python paths touched by the pinned source patch. Collect the
+  full fixed-suite coverage database and use the same stable test
+  population and fixed durations. Record the export scope before
+  ranking. The general-purpose rank CLI requires full-coverage inputs.
+- Evidence — The original run reached full fixed coverage collection.
+  The 1,028,096-byte coverage database fit, but exporting all JSON
+  contexts hit `artifact exceeds remaining export budget`. The
+  production-tree export also exceeded the cap. The affected module's
+  per-test context export was 25,178 bytes.
+- Alternatives — Raising the transfer cap would weaken the established
+  artifact bound. A compressed full exporter could retain reuse across
+  diffs but would change the runner and stored-artifact contracts.
+- What would change it — A scoped export that still exceeds the bound,
+  an unsupported path, or a ranker that needs coverage outside the
+  patch coordinates.
+- Owner confirmation or override — Pending. This decision applies
+  before the analysis-plan freeze and uses only fixed-state evidence.
+
+## AGENT-DECIDED Relative documentation links at pinned revisions
+
+- Date — 29 November 2026.
+- Decision — Permit an explicit list of unchanged Markdown or
+  reStructuredText documentation links under `docs/` in staged
+  cases. Require exact Git link blobs at both pins, relative targets,
+  and resolution inside the snapshot. Keep them as links during
+  staging. Record their paths in the reproduction receipt.
+- Evidence — Black #74 and #80 contain absolute workstation-specific
+  links and failed the original source-provenance check. The next
+  reserve, Black #95, pins unchanged repository-relative links,
+  including generated documentation paths that can be dangling locally.
+- Alternatives — Copying target files in place of the links would
+  change tracked bytes and modes. Allowing arbitrary symlinks would
+  broaden the sandbox trust boundary.
+- What would change it — A changed, non-documentation, untracked or
+  externally resolving link. Those inputs are rejected.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Changed test data in a source-only reversal
 
 - Date — 29 November 2026.
@@ -108,10 +149,12 @@
   environment uses Docker's Linux amd64 Python 3.7.17 slim Bullseye
   base pinned to manifest
   `sha256:ea8897698c0955ba96144bd2b7310ef7884ccce4db7a1f97ffc21fb8b89d1673`.
-  Reuse the already pinned Python 3.8.3 case base for Poetry. Python
-  wheels may be acquired during builds from official PyPI metadata
-  and hash-verified artifact endpoints as for the Black pilot.
-  [Pinned queue](gate-inventory.md) · [Official image](https://hub.docker.com/layers/library/python/3.7.17-slim-bullseye/images/sha256-ea8897698c0955ba96144bd2b7310ef7884ccce4db7a1f97ffc21fb8b89d1673)
+  The verified Poetry #2657 archive records Python 3.8.17. Match it
+  with Docker's Linux amd64 Python 3.8.17 slim Bullseye image, manifest
+  `sha256:c7130a9f3b8e8fa05b093176445ae20d695482c3cca664ee1a69557a05c55e27`.
+  Acquire Python wheels or source distributions during builds from
+  official PyPI metadata and hash-verified artifact endpoints.
+  [Pinned queue](gate-inventory.md) · [Black Python image](https://hub.docker.com/layers/library/python/3.7.17-slim-bullseye/images/sha256-ea8897698c0955ba96144bd2b7310ef7884ccce4db7a1f97ffc21fb8b89d1673) · [Poetry Python image](https://hub.docker.com/layers/library/python/3.8.17-slim-bullseye/images/sha256-c7130a9f3b8e8fa05b093176445ae20d695482c3cca664ee1a69557a05c55e27)
 - Alternatives — Using archive folder order would enroll the most
   recent listed issues first. Counting Black #1493 would include an
   issue outside the primary and reserve lists.

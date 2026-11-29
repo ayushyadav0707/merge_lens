@@ -24,7 +24,7 @@ class RevisionChange:
     change: Change
 
 
-type RevisionFiles = dict[str, tuple[bool, str]]
+type RevisionFiles = dict[str, tuple[bool | None, str]]
 
 
 def _git_directory(repository: Path) -> Path:
@@ -92,14 +92,19 @@ def _tree_entries(directory: Path, commit: str):
             yield mode, kind, object_id, name
 
 
-def revision_files(repository: Path, commit: str) -> RevisionFiles:
-    """Read regular files and modes at a pinned local commit."""
+def revision_files(
+    repository: Path, commit: str, *, allowed_symlinks: frozenset[str] = frozenset(),
+) -> RevisionFiles:
+    """Read regular files and any explicitly allowed link blobs at a pinned commit."""
     directory = _git_directory(repository)
     if _resolve(directory, commit) != commit:
         raise RevisionError("Snapshot verification requires an exact commit ID")
     files = {}
     for mode, kind, object_id, name in _tree_entries(directory, commit):
         path = os.fsdecode(name)
+        if kind == b"blob" and mode == b"120000" and path in allowed_symlinks:
+            files[path] = (None, object_id.decode("ascii"))
+            continue
         if kind != b"blob" or mode not in {b"100644", b"100755"}:
             raise RevisionError(f"Unsupported Git tree entry {path!r}")
         files[path] = (mode == b"100755", object_id.decode("ascii"))
@@ -112,6 +117,7 @@ def verify_snapshot(
     """Check snapshot bytes and modes and return any permitted alternate paths used."""
     if snapshot.is_symlink() or not snapshot.is_dir():
         raise RevisionError(f"Expected a snapshot directory: {snapshot}")
+    snapshot = snapshot.resolve()
     alternates = alternates or {}
     directories = {
         parent.as_posix() for name in files.keys() | alternates.keys() for parent in PurePosixPath(name).parents
@@ -128,14 +134,34 @@ def verify_snapshot(
             expected = files.get(name)
             alternate = alternates.get(name)
             target = expected or alternate
-            if target is None or not stat.S_ISREG(mode):
+            if target is None:
                 raise RevisionError(f"Unexpected snapshot entry {name!r}")
-            with path.open("rb") as source:
-                size = os.fstat(source.fileno()).st_size
-                digest = hashlib.sha1() if len(target[1]) == 40 else hashlib.sha256()
-                digest.update(f"blob {size}\0".encode("ascii"))
-                hashlib.file_digest(source, lambda: digest)
-            observed = (bool(mode & stat.S_IXUSR), digest.hexdigest())
+            digest = hashlib.sha1() if len(target[1]) == 40 else hashlib.sha256()
+            if stat.S_ISLNK(mode) and target[0] is None:
+                link_target = os.readlink(path)
+                link = Path(link_target)
+                try:
+                    stays_inside = (
+                        not link.is_absolute()
+                        and Path(os.path.normpath(path.parent / link)).is_relative_to(snapshot)
+                        and path.resolve().is_relative_to(snapshot)
+                    )
+                except (OSError, RuntimeError):
+                    stays_inside = False
+                if not stays_inside:
+                    raise RevisionError(f"Symbolic link must resolve inside the snapshot: {name!r}")
+                link_bytes = os.fsencode(link_target)
+                digest.update(f"blob {len(link_bytes)}\0".encode("ascii"))
+                digest.update(link_bytes)
+                observed = (None, digest.hexdigest())
+            elif stat.S_ISREG(mode) and target[0] is not None:
+                with path.open("rb") as source:
+                    size = os.fstat(source.fileno()).st_size
+                    digest.update(f"blob {size}\0".encode("ascii"))
+                    hashlib.file_digest(source, lambda: digest)
+                observed = (bool(mode & stat.S_IXUSR), digest.hexdigest())
+            else:
+                raise RevisionError(f"Unexpected snapshot entry {name!r}")
             if observed != expected:
                 if observed != alternate:
                     raise RevisionError(f"Snapshot entry differs from the pinned revision: {name!r}")

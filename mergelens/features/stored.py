@@ -45,6 +45,8 @@ def _read_provenance(path: Path) -> dict:
         provenance = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_json_object)
     except (OSError, ValueError, RecursionError) as error:
         raise StoredInputError(f"invalid stored ranking input provenance: {error}") from error
+    if isinstance(provenance, dict) and "coverage_scope" in provenance:
+        raise StoredInputError("Ranking a Git diff requires full base coverage. This archive has case-scoped coverage.")
     if (
         not isinstance(provenance, dict)
         or provenance.keys() != {"version", "base_commit", "coverage_sha256", "test_history_sha256"}
@@ -75,7 +77,9 @@ def _verified_bytes(path: Path, kind: str, expected_sha256: str) -> bytes:
     return contents
 
 
-def save_benchmark_inputs(case_directory: Path, base_commit: str, records: Sequence[TestRecord]) -> None:
+def save_benchmark_inputs(
+    case_directory: Path, base_commit: str, records: Sequence[TestRecord], *, coverage_scope: tuple[str, ...] = (),
+) -> None:
     """Bind new ranking inputs to the commit used for fixed-state collection."""
     if not isinstance(base_commit, str) or not _GIT_OBJECT_ID.fullmatch(base_commit):
         raise StoredInputError("ranking input base_commit must be a full Git object ID")
@@ -92,6 +96,8 @@ def save_benchmark_inputs(case_directory: Path, base_commit: str, records: Seque
         "coverage_sha256": sha256(_read_bytes(coverage, "coverage")).hexdigest(),
         "test_history_sha256": sha256(history_data).hexdigest(),
     }
+    if coverage_scope:
+        binding["coverage_scope"] = list(coverage_scope)
     try:
         with (root / _HISTORY).open("xb") as history:
             history.write(history_data)

@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from mergelens.analysis import describe_reverse_change
+from mergelens.analysis import describe_reverse_change, reverse_changed_lines
 from mergelens.analysis.revisions import RevisionError, revision_files, validate_analysis_fixtures, verify_snapshot
 from mergelens.bench.collection import CollectionError, collect_fixed, collect_observations
 from mergelens.bench.labelling import Baseline, calibrate, classify, label_reversed, stage_label_checkout
@@ -37,6 +37,8 @@ class StagedCase:
     preserve_test_files: tuple[str, ...] = ()
     analysis_fixtures: tuple[str, ...] = ()
     preserve_test_data: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    documentation_symlinks: tuple[str, ...] = ()
+    coverage_for_changed_python: bool = False
 
 
 @dataclass(frozen=True)
@@ -106,12 +108,18 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
     exclusion, details = None, ""
     expected_test_files = set(case.required_test_files) | set(case.preserve_test_files)
     data_files = dict(case.preserve_test_data)
+    links = frozenset(case.documentation_symlinks)
     fixed_only_tests = frozenset(test for tests in data_files.values() for test in tests)
     fixtures = frozenset(case.analysis_fixtures) | {path for path in data_files if path.endswith(".py")}
     try:
         try:
-            fixed_files = revision_files(case.repository, case.identity.fixed_commit)
-            buggy_files = revision_files(case.repository, case.identity.buggy_commit)
+            fixed_files = revision_files(case.repository, case.identity.fixed_commit, allowed_symlinks=links)
+            buggy_files = revision_files(case.repository, case.identity.buggy_commit, allowed_symlinks=links)
+            for path in sorted(links):
+                entry = fixed_files.get(path)
+                if (not path.startswith("docs/") or not path.endswith((".md", ".rst"))
+                        or entry is None or entry[0] is not None or entry != buggy_files.get(path)):
+                    raise RevisionError(f"Documentation link must be tracked and unchanged: {path!r}")
             missing = expected_test_files - fixed_files.keys()
             if missing:
                 raise RevisionError(f"Test file is absent from the pinned fixed tree: {min(missing)!r}")
@@ -128,11 +136,20 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             patch = case.patch.read_bytes()
         except (RevisionError, OSError) as error:
             raise CollectionError("suite unstable", f"could not verify case inputs: {error}") from error
+        scope = ()
+        if case.coverage_for_changed_python:
+            try:
+                scope = tuple(sorted(path for path in reverse_changed_lines(patch.decode("utf-8"))
+                                     if path.endswith(".py")))
+            except ValueError as error:
+                raise CollectionError("patch did not apply", f"could not determine coverage export scope: {error}") from error
+            if not scope:
+                raise CollectionError("suite unstable", "No changed Python files for a scoped coverage export")
         fixed_runs = [
             collect_observations(timed, case.fixed, observations / f"baseline-{index}")
             for index in range(1, 4)
         ]
-        collection = collect_fixed(timed, case.fixed, observations)
+        collection = collect_fixed(timed, case.fixed, observations, include_paths=scope)
         for run in (*fixed_runs, collection.observations):
             collected_files = {test.partition("::")[0] for test in run}
             missing = expected_test_files - collected_files
@@ -149,7 +166,10 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
                     "suite unstable", f"Fixed suite did not collect test data consumer {min(missing_consumers)!r}",
                 )
         reversed_source = directory / "reversed"
-        reproduced = reproduce(case.fixed, patch, reversed_source)
+        if links:
+            reproduced = reproduce(case.fixed, patch, reversed_source, verified_symlinks=links)
+        else:
+            reproduced = reproduce(case.fixed, patch, reversed_source)
         applied = reproduced.applied
         if not applied:
             raise CollectionError("patch did not apply", reproduced.details)
@@ -176,6 +196,10 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         }
         if data_files:
             reproduction["preserved_fixed_test_data"] = {path: sorted(tests) for path, tests in sorted(data_files.items())}
+        if links:
+            reproduction["verified_relative_documentation_links"] = sorted(links)
+        if scope:
+            reproduction["coverage_scope"] = list(scope)
         if fixtures:
             reproduction["analysis_fixtures"] = sorted(fixtures)
         _write_json(directory / "reproduction.json", reproduction)
@@ -186,7 +210,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         if not baseline.stable:
             raise CollectionError("suite unstable", "the case has no stable tests")
         records = calibrate(baseline, collection.observations)
-        save_benchmark_inputs(directory, case.identity.fixed_commit, records)
+        save_benchmark_inputs(directory, case.identity.fixed_commit, records, coverage_scope=scope)
         try:
             change = describe_reverse_change(case.fixed, patch.decode("utf-8"), ignored_fixtures=fixtures)
         except (SyntaxError, ValueError) as error:

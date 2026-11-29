@@ -37,7 +37,9 @@ def git_environment() -> dict[str, str]:
     return env | {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
 
 
-def reproduce(fixed: Path, fix_patch: Path | bytes, destination: Path) -> Reproduction:
+def reproduce(
+    fixed: Path, fix_patch: Path | bytes, destination: Path, *, verified_symlinks: frozenset[str] = frozenset(),
+) -> Reproduction:
     fixed = fixed.resolve(strict=True)
     patch = fix_patch.read_bytes() if isinstance(fix_patch, Path) else fix_patch
     destination = destination.resolve()
@@ -45,12 +47,14 @@ def reproduce(fixed: Path, fix_patch: Path | bytes, destination: Path) -> Reprod
         raise ValueError("fixed and reverse-patched directories must be disjoint")
     if destination.exists():
         raise FileExistsError(destination)
-    if any(path.is_symlink() for path in fixed.rglob("*")):
-        raise ValueError("toy checkouts must not contain symbolic links")
+    links = {path.relative_to(fixed).as_posix() for path in fixed.rglob("*") if path.is_symlink()}
+    if links != verified_symlinks:
+        raise ValueError("checkout contains unverified symbolic links")
 
     with TemporaryDirectory(dir=destination.parent, prefix="reverse-") as staging:
         tree = Path(staging) / "tree"
-        shutil.copytree(fixed, tree, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+        shutil.copytree(fixed, tree, symlinks=True,
+                        ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
         env = git_environment() | {"GIT_CEILING_DIRECTORIES": str(tree.parent)}
         for check in (["--check"], []):
             result = subprocess.run(

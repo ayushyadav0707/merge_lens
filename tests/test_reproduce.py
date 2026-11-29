@@ -33,6 +33,17 @@ def test_bad_patch_excludes_without_partial_checkout(tmp_path):
     assert not destination.exists()
 
 
+def test_reversal_preserves_only_explicitly_verified_links(tmp_path):
+    fixed = shutil.copytree(FIXTURE, tmp_path / "fixed")
+    (fixed / "guide.md").symlink_to("generated.md")
+    patch = fixed / "add-tax.fix.patch"
+    with pytest.raises(ValueError, match="symbolic links"):
+        reproduce(fixed, patch, tmp_path / "buggy")
+    result = reproduce(fixed, patch, tmp_path / "buggy", verified_symlinks=frozenset({"guide.md"}))
+    assert result.applied
+    assert (tmp_path / "buggy" / "guide.md").readlink() == Path("generated.md")
+
+
 def test_never_copies_directory_into_itself(tmp_path):
     fixed = shutil.copytree(FIXTURE, tmp_path / "fixed")
     with pytest.raises(ValueError, match="disjoint"):

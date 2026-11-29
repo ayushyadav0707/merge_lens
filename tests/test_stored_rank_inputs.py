@@ -136,6 +136,13 @@ def test_rejects_invalid_saved_coverage(saved_case):
         load_benchmark_inputs(saved_case, base_commit=BASE)
 
 
+def test_rank_rejects_case_coverage_exported_only_for_changed_files(saved_case):
+    binding = _binding(saved_case) | {"coverage_scope": ["math_example.py"]}
+    (saved_case / PROVENANCE).write_text(json.dumps(binding), encoding="utf-8")
+    with pytest.raises(StoredInputError, match="requires full base coverage"):
+        load_benchmark_inputs(saved_case, base_commit=BASE)
+
+
 @pytest.mark.parametrize("linked", [HISTORY, COVERAGE, PROVENANCE, Path("observations"), Path(".")])
 def test_refuses_linked_input_members(saved_case, monkeypatch, linked):
     original = Path.is_symlink
