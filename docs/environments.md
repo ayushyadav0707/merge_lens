@@ -1,4 +1,4 @@
-# P0 environment receipts
+# Environment receipts
 
 ## Host and sandbox images
 
@@ -58,9 +58,51 @@ The host `ast.parse(..., feature_version=(3, 8))` grammar check passed
 for the pytest harness and runner child copy and export snippets. The
 harness SHA-256 is
 `651e446d580f083403710c441722f17e426c290a58554826a5863282f44784fc`.
-Legacy pytest hooks, coverage context output, and artifact collection
-still need a synthetic runtime check on the case image. Keep the
-project-requested versions and record any later deviations explicitly.
+Keep the project-requested versions and record any later deviations
+explicitly.
+
+## P1 legacy harness
+
+The local `mergelens-harness:py383` image was built with networking
+disabled from the pinned Python 3.8.3 base, 12 hash-locked wheels, and
+the MergeLens pytest plugin. `pip check` passed. The
+[image receipt](environment-locks/python-3.8.3-legacy-harness.json)
+records the Linux amd64 image ID, tool versions, and recipe and lock
+hashes. The
+[install recipe](environment-locks/python-3.8.3-legacy-harness.Dockerfile)
+accepts `legacy-harness.lock`, `wheels/` and `mergelens_pytest.py` in its
+build context. Use the
+[recorded lock](environment-locks/python-3.8.3-legacy-harness.lock)
+and fetch its wheels by hash from the approved PyPI sources during the
+image build step. The build log, verified wheels, and source and install
+contexts are in `.pytest_cache/p1-legacy-5isb3xal/`.
+[Artifact source decision](decision-log.md#agent-decided-legacy-harness-artifact-sources)
+
+In the synthetic fixture run `smoke-before-gpazl6cd`, pytest reported
+two passes and Coverage 5.1 rejected `--data-file` on the JSON subcommand.
+Run `smoke-after-s_65gfqb` used the runner's `COVERAGE_FILE` environment
+variable. It returned the expected exact node IDs, phase durations and
+distinct source lines for both tests, then confirmed sandbox cleanup.
+The runner command output and generated artifacts are in the two run
+directories under `.pytest_cache/p1-legacy-5isb3xal/`.
+[Coverage option history](https://coverage.readthedocs.io/en/latest/changes.html#version-6-3-2022-01-25)
+
+## FastAPI bug 4 dependency availability
+
+Run `case-metadata-7wpj45yf` checked PyPI release metadata on Linux amd64
+with Python 3.8.3. For the 92 pinned version requests, 81 had a matching
+non-yanked wheel and 11 had no matching non-yanked wheel. The probe uses
+wheel tags and the uploaded files' `Requires-Python` metadata. The build
+recipe, probe, receipt and log are in the run directory under
+`.pytest_cache/p1-legacy-5isb3xal/`. The receipt's SHA-256 is
+`9d1cadddf6877fa493fe588fecceced2425820e3fc47e79f30aca6cd445c74f9`.
+
+The saved `fastapi==0.55.1` request requires `starlette==0.13.2` while the
+snapshot pins `starlette==0.12.9`. On this platform `uvicorn==0.11.5` also
+requires `httptools==0.1.*` and `uvloop>=0.14.0`, which the snapshot omits.
+Resolving a case image requires an explicit compatibility decision and
+transitive artifact lock. The metadata probe downloaded no case dependency
+artifacts. [FastAPI release metadata](https://pypi.org/pypi/fastapi/0.55.1/json) · [Uvicorn release metadata](https://pypi.org/pypi/uvicorn/0.11.5/json)
 
 ## Rebuild the interpreter base locally
 

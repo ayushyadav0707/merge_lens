@@ -1,0 +1,24 @@
+{
+  "base_reference": "docker.io/library/python@sha256:13af390c7ababf48b675e151c354de224f2ae6ec17ee08fe04ad3df8d0736501",
+  "dockerfile_sha256": "6a961f235036fee8098ae850da9e54bcee0366b0dfeff7e2771c92c311ae4e92",
+  "download_dockerfile_sha256": "fbe2aa532802571aca617ae9de2e7fc03f319c373abb6ee6111d023efcf9e071",
+  "image_id": "sha256:b124184c622de5062766bc037e7ee0560ca90673a16583f67c75167377835610",
+  "lock_sha256": "2b61729f6fc7952b440c8a932b563a43d7accd89cbd79159522ea836b8cdffee",
+  "platform": "linux/amd64",
+  "python_version": "3.8.3",
+  "toolchain": {
+    "attrs": "19.3.0",
+    "coverage": "5.1",
+    "more-itertools": "8.3.0",
+    "packaging": "20.4",
+    "pip": "25.0.1",
+    "pluggy": "0.13.1",
+    "py": "1.8.1",
+    "pyparsing": "2.4.7",
+    "pytest": "5.4.3",
+    "pytest-cov": "2.9.0",
+    "six": "1.15.0",
+    "wcwidth": "0.2.4"
+  },
+  "wheel_count": 12
+}

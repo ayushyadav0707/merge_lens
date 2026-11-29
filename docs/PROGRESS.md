@@ -3,7 +3,7 @@
 ## Current phase
 
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
-- **P1 FastAPI bug 4 — WAITING-OWNER.** The pinned BugsInPy materials lack a documented rights basis for the planned research use. The case dependency artifact lock and legacy harness smoke test are pending.
+- **P1 FastAPI bug 4 — WAITING-OWNER.** The pinned BugsInPy materials lack a documented rights basis for the planned research use. The locked Python 3.8.3 test harness passed its synthetic smoke test. The case dependency snapshot has incompatible pins and needs a separate resolved artifact lock.
 - **P2 through P9 — NOT-STARTED.** The gate clock starts with the first actual real case. [Master plan](../MASTER-FULL.md)
 
 ## Last verification
@@ -33,20 +33,25 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 - The local Python 3.8.3 base passed a synthetic runner smoke test.
   The environment record contains the upstream digest, local image ID,
   and recipe hash. [Environment and dependency inputs](environments.md)
+- Synthetic harness run `smoke-after-s_65gfqb` passed on pytest 5.4.3,
+  pytest-cov 2.9.0 and Coverage 5.1. Case dependency metadata run
+  `case-metadata-7wpj45yf` identified the FastAPI/Starlette pin conflict
+  and 11 pins without target wheels. [P1 evidence](environments.md#p1-legacy-harness)
 
 ## Open blockers and next three actions
 
 1. Obtain applicable written terms for the pinned BugsInPy dataset and
    bundled case materials, or an owner-approved revised pilot with an
    applicable rights basis. [Owner actions](owner-actions.md)
-2. Once the dataset condition is cleared, resolve FastAPI bug 4's
-   dependencies into a platform-specific artifact lock. Build its case
-   image from recorded sources, then verify legacy pytest and coverage
-   artifacts on a synthetic fixture through the sandbox.
+2. Once the dataset condition is cleared, inspect FastAPI bug 4's package
+   metadata and resolve the snapshot conflict prospectively. Record
+   compatibility decisions and build the case image from a
+   platform-specific artifact lock.
 3. Run the P1 protocol for FastAPI bug 4 with the working brief's
    timeboxes. Preserve either the accepted result or the exclusion and
    its evidence.
 
-The three P0 decisions awaiting owner confirmation or override cover
-dataset terms, the working brief and inventory, and the interpreter base.
-[Decision log](decision-log.md#agent-decided-benchmark-dataset-terms)
+Decisions awaiting owner confirmation or override cover dataset terms,
+the working brief and inventory, the interpreter base, legacy harness
+artifact sources, and P1 dependency snapshot handling.
+[Decision log](decision-log.md#agent-decided-p1-dependency-snapshot-handling)

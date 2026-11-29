@@ -1,6 +1,26 @@
 
 # Decision log
 
+## AGENT-DECIDED P1 dependency snapshot handling
+
+- Date — 29 November 2026
+- Decision — Preserve the pinned FastAPI bug 4 snapshot as input evidence.
+  Resolve the conflict only after the case checkout's package metadata
+  can be examined under applicable terms. Record any resulting pin or
+  installation change before a case run, with evidence for the choice.
+  Pin and verify any required source-wheel builds separately and offline.
+- Evidence — The Linux amd64 Python 3.8.3 metadata probe
+  `case-metadata-7wpj45yf` found a FastAPI/Starlette pin conflict,
+  missing Linux Uvicorn dependencies, and 11 release requests without
+  target wheels. [Environment evidence](environments.md#fastapi-bug-4-dependency-availability)
+- Alternatives considered — Replace the Starlette pin, suppress dependency
+  checks, or treat the recorded FastAPI distribution as the checkout before
+  checking its package metadata.
+- What would change this decision — Applicable terms and case metadata
+  that establish the intended role of the FastAPI distribution, or evidence
+  of a valid historical lock and compatible build toolchain.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Legacy harness artifact sources
 
 - Date — 29 November 2026

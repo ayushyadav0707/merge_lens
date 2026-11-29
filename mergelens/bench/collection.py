@@ -163,8 +163,9 @@ def collect_fixed(runner: SandboxRunner, repository: Path, output: Path) -> Fixe
     if not (raw / ".coverage").is_file():
         raise CollectionError("suite unstable", "pytest-cov did not emit its coverage database")
     exported = output / "coverage"
+    # The runner sets COVERAGE_FILE, which coverage.py 5.1 also honors.
     result = runner.run(
-        ["coverage", "json", "--data-file=/scratch/.coverage", "--show-contexts", "-o", "/scratch/coverage.json"],
+        ["coverage", "json", "--show-contexts", "-o", "/scratch/coverage.json"],
         repository, exported, artifacts=["coverage.json"], inputs={".coverage": raw / ".coverage"},
     )
     _execution_ok(result, {0})
