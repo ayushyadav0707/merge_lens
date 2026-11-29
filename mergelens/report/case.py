@@ -76,6 +76,10 @@ def _replay_settings(read, run: RunRecord, case: CaseRecord) -> dict:
             raise CaseReportError(f"Setting {setting} random permutations disagree with the saved ranking")
         rankers = {}
         for row in rankings:
+            if run.plan_hash is not None and row.ranker != RandomRanker.name:
+                ranked = list(zip(row.ordered_test_ids, row.scores, strict=True))
+                if ranked != sorted(ranked, key=lambda entry: (-entry[1], entry[0])):
+                    raise CaseReportError(f"Setting {setting} rankings violate the frozen test ID tie break")
             samples = orders if row.ranker == RandomRanker.name else (row.ordered_test_ids,)
             metrics = mean_metrics(
                 score_order(order, observed, durations, k=k, budget_s=budget_s) for order in samples

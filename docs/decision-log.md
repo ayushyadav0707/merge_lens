@@ -738,3 +738,13 @@ What would change this decision: a later step finds a schema hole
 - Evidence — The Workflow caps the gate at day 21. Ten capped installs would consume at most 2.5 hours of elapsed install time. The toy run took about 8.32 seconds per case with a prebuilt image and gives no install timing. The accepted manifest schema requires a successful reverse patch and observed counts for accepted cases.
 - Alternatives considered — Set one unlimited install window or create placeholder accepted rows before reproduction.
 - What would change this decision — Measured real-case install costs or an approved manifest schema for unattempted cases.
+# Publisher Git inventory fallback
+
+- Decision — Acquire the PyBugHive publisher's Git inventory from
+  `https://github.com/pybughive/pybughive.git` in an acquisition-only Docker
+  build. Record its Git revision and inventory hash. Read the JSON as data.
+- Evidence — The pandas archive's final 65,558-byte range lacked a ZIP end
+  record in two bounded attempts. The publisher also hosts a JSON inventory
+  in its Git repository. Use that inventory for exact case pins and record
+  the source revision per case.
+

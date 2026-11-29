@@ -31,6 +31,19 @@ def test_coverage_ties_break_by_duration_then_identifier():
     assert all(item[2] for item in ranked)
 
 
+def test_frozen_rankings_break_equal_coverage_by_identifier(tmp_path):
+    tests = tuple(
+        RankingTest(Record("case", f"test.py::{name}", "test.py", duration, True, True, False), {})
+        for name, duration in (("z", 0.01), ("a", 1))
+    )
+    receipt = save_rankings(
+        tmp_path, "run", "case", Change({}, {}, {}), {"A": tests, "B": tests},
+        seed=7, test_id_ties=True,
+    )
+    for setting in ("A", "B"):
+        assert receipt.rankings[setting][2].ordered_test_ids == ("test.py::a", "test.py::z")
+
+
 def test_changed_file_uses_path_and_transitive_imports():
     change = Change({"ops.py": frozenset({1})}, {}, {
         "test_ops.py": frozenset({"ops.py"}),

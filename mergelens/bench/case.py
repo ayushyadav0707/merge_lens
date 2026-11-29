@@ -230,7 +230,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str, *, frozen: bo
             setting: tuple(signals[test] for test in tests) for setting, tests in baseline.settings.items()
         }
         receipt = save_rankings(directory / "ordering", run_id, case.identity.case_id, change, settings,
-                                seed=RANK_SEED)
+                                seed=RANK_SEED, test_id_ties=frozen)
         if ranking_started is not None:
             ranking_elapsed = time.monotonic() - ranking_started
         label_tree = directory / "label-input"

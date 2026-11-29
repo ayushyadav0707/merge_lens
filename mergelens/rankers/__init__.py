@@ -119,6 +119,7 @@ def save_rankings(
     sets: Mapping[str, Sequence[RankingTest]],
     *,
     seed: int,
+    test_id_ties: bool = False,
 ) -> RankingReceipt:
     if set(sets) != set(_SETTINGS):
         raise ValueError("both Settings A and B must be ranked before labelling")
@@ -135,6 +136,8 @@ def save_rankings(
         rows = []
         for ranker in (random_ranker, ChangedFileRanker(), CoverageRanker()):
             order = ranker.rank(change, tests)
+            if test_id_ties and ranker.name == CoverageRanker.name:
+                order.sort(key=lambda row: (-row[1], row[0]))
             rows.append(RankingResult(
                 run_id, case_id, ranker.name, tuple(row[0] for row in order),
                 tuple(row[1] for row in order), tuple(row[2] for row in order),
