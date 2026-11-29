@@ -21,7 +21,7 @@
   Its `smoke-result.json` is under `.pytest_cache/p1-revision-proof/`.
   [Cost decision](decision-log.md#agent-decided-pilot-cost-measurement-scope)
 - The offline staged pilot path archived a generated single-case run on
-  the locked Python 3.8.3 harness. **TOY DATA** run `legacy-6cq3vi6t`
+  the locked Python 3.8.3 harness. **TOY DATA** run `legacy-znx9t4c3`
   recorded two positives in Setting A and three in Setting B. Local
   evidence and the replay script are under `.pytest_cache/p1-staged-pilot/`.
   [Staged case procedure](next-steps-real-cases.md#offline-single-case-execution)
@@ -29,11 +29,11 @@
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`c347072a84c0bc602fbdf3b1002571bf7c5801c0` ended in `VERIFIED`.
-There were 329 default test passes, 4 live Docker test passes, and 107
+`28f4ba334ae8f5c701728bf89d859597e543469b` ended in `VERIFIED`.
+There were 339 default test passes, 4 live Docker test passes, and 111
 mutation checks caught. The verifier reported zero skips, a clean tree,
 and no remaining MergeLens containers. The log is
-`.pytest_cache/p1-revision-proof/verify-c347072.log`.
+`.pytest_cache/p1-staged-pilot/verify-28f4ba3.log`.
 
 `bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
 ended in `READY`. It
