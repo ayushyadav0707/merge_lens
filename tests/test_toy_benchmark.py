@@ -5,6 +5,7 @@ import io
 import json
 import os
 import subprocess
+from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 from types import SimpleNamespace
@@ -342,6 +343,97 @@ def test_case_evidence_measures_wall_time_and_saved_artifacts(tmp_path, monkeypa
         "sandbox_elapsed_s": 1.5,
         "artifact_bytes": sum(len(path.read_bytes()) for path in artifacts),
     }
+
+
+def staged_fixture(tmp_path):
+    from mergelens.bench.case import StagedCase
+
+    spec = next(case for case in toy_cases() if case.add_probe)
+    lockfile = tmp_path / "environment.lock"
+    lockfile.write_bytes(b"generated fixture lock\n")
+    lock_hash = hashlib.sha256(lockfile.read_bytes()).hexdigest()
+    source = create_case(spec, tmp_path / "inputs", REVISION, IMAGE_ID, lock_hash)
+    identity = replace(source.identity, case_id="generated-1", source="generated", project="fixture")
+    case = StagedCase(
+        identity=identity, directory=tmp_path / "output",
+        repository=source.directory / "git", fixed=source.fixed,
+        buggy_reference=source.buggy_reference, patch=source.patch,
+        required_test_files=("test_new_probe.py",),
+        preserve_test_files=("test_new_probe.py",),
+    )
+    return source, case, lockfile
+
+
+@pytest.mark.parametrize("positive", [True, False])
+def test_staged_pilot_records_the_case_outcome_without_toy_metadata(tmp_path, positive):
+    from mergelens.bench.manifest import read_manifest
+    from mergelens.bench.pilot import run_staged_pilot
+    from mergelens.bench.records import RunRecord, read_records
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    configure = replace(source, directory=case.directory)
+    runner = ScriptedRunner(configure, positive=positive)
+
+    outcome = run_staged_pilot(runner, case, run_id="generated-pilot", revision=REVISION, lockfile=lockfile)
+
+    assert runner.calls == ["baseline-1", "baseline-2", "baseline-3", "fixed-tests", "coverage", "changed-tests"]
+    assert outcome.exclusion == (None if positive else "no failing test")
+    assert outcome.label_counts == {"A": int(positive), "B": 2 * int(positive)}
+    [manifest] = read_manifest(case.directory / "cases.jsonl")
+    assert manifest.case_id == "generated-1"
+    assert manifest.project == "fixture" and manifest.source == "generated"
+    assert manifest.fixed_commit == case.identity.fixed_commit and manifest.buggy_commit == case.identity.buggy_commit
+    assert manifest.image_digest == IMAGE_ID and manifest.lockfile_hash == case.identity.lockfile_hash
+    assert manifest.status == ("accepted" if positive else "excluded")
+    assert manifest.exclusion_reason == outcome.exclusion
+    [run] = read_records(case.directory / "run.jsonl", RunRecord)
+    assert run.run_id == "generated-pilot" and run.git_commit == REVISION
+    assert run.start_time <= run.end_time
+    assert not (source.directory / "observations").exists()
+    with pytest.raises(FileExistsError):
+        run_staged_pilot(runner, case, run_id="duplicate-output", revision=REVISION, lockfile=lockfile)
+
+
+def test_staged_pilot_requires_the_regression_module_in_fixed_collection(tmp_path):
+    from mergelens.bench.manifest import read_manifest
+    from mergelens.bench.pilot import run_staged_pilot
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    # The file exists in the pinned tree, but the runner never collects it.
+    case = replace(case, required_test_files=(f"{source.spec.module}.py",), preserve_test_files=())
+    runner = ScriptedRunner(source)
+
+    outcome = run_staged_pilot(runner, case, run_id="missing-module", revision=REVISION, lockfile=lockfile)
+
+    assert outcome.exclusion == "suite unstable"
+    assert case.required_test_files[0] in outcome.details
+    assert "changed-tests" not in runner.calls
+    assert not (case.directory / "ordering").exists()
+    [manifest] = read_manifest(case.directory / "cases.jsonl")
+    assert manifest.status == "excluded" and manifest.reverse_patch_applies is None
+
+
+@pytest.mark.parametrize("invalid, message", [
+    ("image", "exact local image ID"),
+    ("lock", "lockfile hash"),
+    ("output", "disjoint"),
+])
+def test_staged_pilot_refuses_invalid_environment_or_output_before_running(tmp_path, invalid, message):
+    from mergelens.bench.pilot import run_staged_pilot
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    if invalid == "image":
+        case = replace(case, identity=replace(case.identity, image_digest="mergelens-base:py311"))
+    elif invalid == "lock":
+        lockfile.write_bytes(b"changed after pinning\n")
+    else:
+        case = replace(case, directory=case.fixed / "results")
+    runner = ScriptedRunner(source)
+
+    with pytest.raises(ValueError, match=message):
+        run_staged_pilot(runner, case, run_id="invalid-input", revision=REVISION, lockfile=lockfile)
+
+    assert not runner.calls and not case.directory.exists()
 
 
 @pytest.mark.sandbox
