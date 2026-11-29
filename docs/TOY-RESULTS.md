@@ -1,8 +1,15 @@
 # TOY DATA benchmark results
 
+MergeLens generated these fixtures. The changes target functions that the
+tests exercise directly, so coverage-based APFD close to one is expected
+here. These measurements demonstrate the toy workflow. Ranking quality
+on real repositories remains unmeasured.
+
 Run `6fc97be3d24f4803a2a133e6688258c3` completed in WSL on 27 November 2026 in about 100 seconds. The workspace was clean at MergeLens commit `7d0917981760f9f379cee2258eaa67015d29a6d1`. The sandbox used image `sha256:a40a822fe84d2938303c7c7c54b51a56952e281e4b09cee492ce0a70b74dac36`. The case generator, random baseline, and bootstrap used seeds 773, 417, and 953 respectively.
 
 All 12 generated cases were accepted, and all reverse patches applied. Each case had one positive in Setting A. Six cases had one positive in Setting B and six had two. The inventory's designed failure position is the lexicographic position among the pre-existing tests.
+
+## TOY DATA case inventory
 
 | Case | Changed function | Designed failure position | Buggy commit | Fixed commit | Reverse patch |
 | --- | --- | ---: | --- | --- | --- |
@@ -19,11 +26,11 @@ All 12 generated cases were accepted, and all reverse patches applied. Each case
 | toy-11 | toy2.op1 | 8 | d3e84ddefbf0bfd538ec4a9ee66eb2ddbb85e111 | a33769dea8715ddbbe8427be4ecca2781d4ad84b | Applied |
 | toy-12 | toy0.op2 | 3 | bafc490abd9f743d01eb1ff8b3ea410c6106c82a | e3e9d05df2d240a5021deafba13b17c822bc26ae | Applied |
 
-## Evaluation
+## TOY DATA evaluation
 
 Setting A uses stable, unchanged pre-existing tests. Setting B uses all stable tests on the fixed revision. Each metric is a mean across 12 cases. APFD intervals use 10,000 bootstrap resamples. The random baseline averages 1,000 saved permutations per case and setting.
 
-| Setting | Ranker | APFD (95% CI) | Recall@3 | Recall at 10 ms | Time to first failure (ms) | Missed-failure rate at 3 |
+| Setting | Ranker | APFD (95% CI) | Recall@3 (PROVISIONAL) | Recall at 10 ms (PROVISIONAL) | Time to first failure (ms, PROVISIONAL) | Missed-failure rate at 3 (PROVISIONAL) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | A | Random | 0.50238 [0.49738, 0.50736] | 0.25258 | 0.93025 | 5.24 | 0.74742 |
 | A | Changed-file | 0.87500 [0.84028, 0.91667] | 1.00000 | 1.00000 | 1.66 | 0.00000 |

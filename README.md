@@ -1,34 +1,71 @@
 # MergeLens
 
-## Benchmark manifest
+MergeLens ranks Python tests for a Git change using stored fixed-revision
+data. It explains the ordering and exports Markdown and JSON benchmark
+reports. Rankings are advisory and the suite still runs in full. The
+verified prototype exercises the workflow on generated **TOY DATA**.
+Evaluation on real repositories is pending.
 
-`mergelens.bench.manifest` defines `CaseRecord` and provides `append_case(path, case)`
-and `read_manifest(path)`. The manifest stores one validated case per JSONL line in
-TDD field order. Reads and appends reject repeated JSON keys and duplicate
-case IDs already in the manifest, with the offending line number. Appends
-also reject a new record whose case ID is already present.
+## 1. Check the prerequisites
 
-Every record has all 16 keys. Accepted cases require `reverse_patch_applies`
-to be true and `exclusion_reason` to be null.
-Excluded cases require an approved reason and may have null environment and
-reproduction values.
+Use Bash and Git on x86-64 Linux or Ubuntu WSL, with uv and a locally
+available Python 3.12 interpreter. Live tests and the demo need a local
+Docker daemon and a trusted local image tagged `mergelens-base:py311`.
+Provision that image before the offline session. The demo and verifier use
+the existing image through the sandbox runner. [Image recipe](mergelens/runner/Dockerfile)
 
-Run the tests from the repository root with Python 3.12 and uv.
+## 2. Install offline from the repository root
 
-```sh
-uv run pytest
+The lockfile references the Git-ignored directory
+`.uv-cache/typer-wheelhouse-0.27.0/`. A plain clone needs the wheels and
+build backend supplied alongside the repository. For a clone on the
+original WSL machine, copy the wheelhouse as follows.
+
+```bash
+mkdir -p .uv-cache
+cp -a /home/ayush_yadav/mergelens/.uv-cache/typer-wheelhouse-0.27.0 .uv-cache/
 ```
 
-## Toy prototype
+On another machine, put the supplied directory at the same
+repository-relative path. Run the next block in the original checkout or
+the prepared clone.
 
-Build the offline runtime image from an authorized Ubuntu shell, then run the
-default tests, benchmark and verifier. The image build may fetch packages. The
-sandbox runs use no network and require the image to be present locally.
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+export UV_OFFLINE=1 UV_NO_INDEX=1 UV_NO_PYTHON_DOWNLOADS=1
+export UV_FIND_LINKS=.uv-cache/typer-wheelhouse-0.27.0
+export UV_CACHE_DIR="$PWD/.uv-cache/uv"
 
-    docker build -t mergelens-base:py311 mergelens/runner
-    uv run --offline --locked pytest
-    bash scripts/run_toy_benchmark.sh
-    bash scripts/verify_all.sh
+(cd "$UV_FIND_LINKS" && sha256sum --check --strict SHA256SUMS) &&
+uv sync --offline --locked
+```
 
-See [prototype status](docs/STATUS.md) for stages, reporting conventions,
-and any checks pending in this workspace.
+## 3. Run the checks and demo
+
+```bash
+uv run --offline --locked python -B -m pytest -q --basetemp .pytest_cache/default-tests
+uv run --offline --locked python -B -m pytest -q -m sandbox --basetemp .pytest_cache/sandbox-tests
+bash scripts/verify_all.sh
+bash scripts/demo.sh
+```
+
+The full verifier requires a clean Git worktree and checks both suites,
+registered mutations, and container cleanup. Its success line is `VERIFIED`.
+The demo generates a fresh toy benchmark, ranks one case twice, compares
+the rankings, and exports both report formats. It prints the output paths.
+
+## 4. Read the output
+
+- `rank-first.txt` and `rank-second.txt` show commits, ordered tests, and
+  ranking reasons. An empty `rank.diff` means the outputs match.
+- `REPORT.md` and `report.json` show the source run, settings, commits,
+  ranker metrics, intervals, and exclusions. Setting A uses stable,
+  unchanged tests. Setting B uses all stable tests. Recall@K, recall at
+  time budget, time to first failure, and missed-failure rate are
+  **PROVISIONAL**.
+- `cases.jsonl` records reverse-patch results and reasons for exclusions.
+  `results.csv` contains case-level scores.
+
+The fixtures give coverage ranking a built-in advantage. The measured
+scores describe those fixtures. [TOY DATA results](docs/TOY-RESULTS.md) ·
+[Limitations](docs/LIMITATIONS.md) · [Verification status](docs/STATUS.md)
