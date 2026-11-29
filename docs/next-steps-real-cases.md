@@ -61,7 +61,11 @@ interface on the pinned Python 3.8.3 harness. It verified nested
 parameterized tests, full-suite collection, source-only reversal,
 rankings before changed outcomes, and the attempt archive. Its local
 receipt and replay script are under `.pytest_cache/p1-staged-pilot/`.
-The Black case image and live collection remain pending.
+Black #1493 subsequently completed as an accepted real-case pilot with
+143 collected tests, three passing baselines, and fixed/reversed
+regression receipts. See [the real-case result](real-case-black-1493.md)
+and [saved report](../reports/black-1493/REPORT.md). The broader gate
+sample and analysis-plan freeze have not started.
 [Legacy harness receipt](environment-locks/python-3.8.3-legacy-harness.json)
 
 ## Revision verification

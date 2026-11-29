@@ -3,8 +3,8 @@
 ## Current phase
 
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
-- **P1 Black #1493 — IN-PROGRESS.** Both pinned upstream Git trees carry the MIT licence. The source-only reverse patch matched the buggy revision with the fixed test module preserved, and static analysis identified the changed symbol. The offline dependency lock and live collection are pending. [Replacement pilot and evidence](replacement-pilot.md)
-- **P2 through P9 — NOT-STARTED.** The gate clock starts with the first actual real case. [Master plan](../MASTER-FULL.md)
+- **P1 Black #1493 — DONE on 29 November 2026.** The locked Python 3.8.3 image collected 143 tests. Three fixed baselines passed, and the expected regression passed on the fixed tree and failed on the reversed tree. The accepted run has one positive label in Setting B and none in Setting A, so Setting A metrics are undefined. [Case results](real-case-black-1493.md) · [Full report](../reports/black-1493/REPORT.md)
+- **P2 through P9 — NOT-STARTED.** Under the master plan, the 21-day gate clock starts with the first real case on 29 November 2026. The gate sample and analysis plan have not started. [Master plan](../MASTER-FULL.md)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live
   **TOY DATA** smoke `source-only-docker-nyu00h0l`. The live smoke

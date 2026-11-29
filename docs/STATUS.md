@@ -1,5 +1,16 @@
 # Prototype status
 
+## Real-case update (29 November 2026)
+
+The licensed Black #1493 P1 pilot completed as accepted with a locked
+offline Python 3.8.3 image, 143 collected tests, and three passing fixed
+baselines. The expected regression passed on the fixed checkout and
+failed on the reversed checkout. Setting A had zero positive labels, so
+its metrics are undefined; Setting B's scores are single-case and use
+provisional cutoffs. The gate sample and analysis-plan freeze have not
+started. [Case result](real-case-black-1493.md) ·
+[Markdown report](../reports/black-1493/REPORT.md)
+
 ## Step 2. Sandbox runner and seed fixture
 
 The runner builds a Docker CLI argument list from four allowed command forms, creates
@@ -129,10 +140,11 @@ run ID was `37d113c77d0f441c82ee27dc1228b100` and the export ID was
 of the generated changes. Real ranking quality remains unmeasured.
 [Toy results](TOY-RESULTS.md) · [Submission summary](SUBMISSION.md)
 
-The proposed FastAPI case was skipped before setup. The substitute brief is
-a draft and BugsInPy licence evidence remains unverified. The local checkout
-excludes the external dataset via `.git/info/exclude`. The source clone is
-outside the tracked delivery. [Real-case blocker](BLOCKERS.md#real-case-delivery-outcome)
+At the earlier delivery-freeze checkpoint, the proposed FastAPI case had
+been skipped before setup, the substitute brief was a draft, and BugsInPy
+licence evidence was unverified. This historical status was superseded by
+the licensed Black #1493 pilot recorded above. BugsInPy remains outside the
+tracked delivery. [Earlier checkpoint](BLOCKERS.md#earlier-delivery-checkpoint)
 
 #### Delivery freeze
 

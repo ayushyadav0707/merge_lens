@@ -1,0 +1,21 @@
+{
+  "checkout": "fixed",
+  "node": "tests/test_black.py::BlackTestCase::test_find_project_root",
+  "image": "sha256:9d659d6c8f4face58a6efcf51f06d60f7e363278506f66129e530d8a2d0279fb",
+  "status": "completed",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "junit_cases": [
+    {
+      "name": "test_find_project_root",
+      "classname": "tests.test_black.BlackTestCase",
+      "outcome": "passed",
+      "failure": null
+    }
+  ],
+  "tests": null,
+  "failures": null,
+  "errors": null,
+  "skipped": null
+}

@@ -1,0 +1,21 @@
+{
+  "checkout": "reversed-v1.1b",
+  "node": "tests/test_black.py::BlackTestCase::test_find_project_root",
+  "image": "sha256:9d659d6c8f4face58a6efcf51f06d60f7e363278506f66129e530d8a2d0279fb",
+  "status": "completed",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "",
+  "junit_cases": [
+    {
+      "name": "test_find_project_root",
+      "classname": "tests.test_black.BlackTestCase",
+      "outcome": "failed",
+      "failure": "AssertionError: PosixPath('/scratch/tmpd2vio1yk/src') != PosixPath('/scratch/tmpd2vio1yk')"
+    }
+  ],
+  "tests": null,
+  "failures": null,
+  "errors": null,
+  "skipped": null
+}

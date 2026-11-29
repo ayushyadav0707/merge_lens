@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite errors="0" failures="0" hostname="62a7ec75b994" name="pytest" skipped="0" tests="1" time="0.308" timestamp="2026-11-29T09:27:01.077827"><testcase classname="tests.test_black.BlackTestCase" file="tests/test_black.py" line="1803" name="test_find_project_root" time="0.001"></testcase></testsuite></testsuites>

@@ -1,0 +1,2639 @@
+{
+  "case": {
+    "baseline_failing_count": 0,
+    "buggy_commit": "f90f50a7436ca13517933c290ef007e7cb2e7258",
+    "case_id": "black-1493",
+    "exclusion_reason": null,
+    "fixed_commit": "2471b9256d9d9dfea1124d20072201693b9b0865",
+    "flaky_count": 0,
+    "image_digest": "sha256:9d659d6c8f4face58a6efcf51f06d60f7e363278506f66129e530d8a2d0279fb",
+    "lockfile_hash": "c1019f7f2227c84f50fc3838a29251c85c0352ad65ecc5420ba7d17cdcedb7fd",
+    "preexisting_count": 8,
+    "project": "black",
+    "python_version": "3.8.3",
+    "reverse_patch_applies": true,
+    "source": "PyBugHive",
+    "source_revision": "psf/black@2471b9256d9d9dfea1124d20072201693b9b0865",
+    "stable_count": 143,
+    "status": "accepted"
+  },
+  "cost": {
+    "artifact_bytes": 14991847,
+    "case_elapsed_s": 97.29169428499881,
+    "case_id": "black-1493",
+    "exclusion_reason": null,
+    "run_id": "black-1493-r2-20261129",
+    "sandbox_elapsed_s": 96.22396529699836,
+    "status": "accepted"
+  },
+  "cutoffs": {
+    "budget_s": 0.01,
+    "k": 3,
+    "provisional": true
+  },
+  "data": "REAL DATA",
+  "exclusion_detail": null,
+  "input_sha256": {
+    "case-evidence.json": "28eee1e77b411e196756c9468fb395e62d9390e2465e7f42a66ea8d3cf153eeb",
+    "cases.jsonl": "42af54fb23b84b1ec73a8062568ae47e8c53ad1bea8b2f3e674c2918f090f4bb",
+    "labels.json": "47bab3ba8dfe36f66d33c0f80e33afa6b8ce14355e6eb21cbff98b414ca6d3bc",
+    "ordering/A/random-orders.json": "3833da0552c0c1997470e975759a1376e31cff2da47980b2bf494b995f2b2565",
+    "ordering/A/rankings.jsonl": "1e7a55438551e900ee9708cd45aff68908767c2d6ae9ab46551ad0140af01855",
+    "ordering/B/random-orders.json": "3b1066231db1326d920dba15571134e82df96a90e409d7b1aec4f5b057bd1fcf",
+    "ordering/B/rankings.jsonl": "fc12c4c7556127d0727248aa85078a7e3167c27553d42b5dfa1dd51a85cf4d37",
+    "rank-inputs.json": "d3cde3d363d942ec4c108b804b1369962614f1316cb0bd914da0143f067c2406",
+    "reproduction.json": "41438dd01375604c91c19221d286be18f1528e219132a6270c70566ad8ad4295",
+    "run.jsonl": "e9481056ba3ce5a362bd361b36f73f61ada4374275a6f4ba5360bc00749685d6",
+    "tests.jsonl": "f935e9e7f7e5b64abcefb2bd48efc2224b8316fc86502a20215621a6b1d16068"
+  },
+  "reproduction": {
+    "analysis_fixtures": [
+      "tests/data/async_as_identifier.py",
+      "tests/data/numeric_literals_py2.py",
+      "tests/data/python2.py",
+      "tests/data/python2_unicode_literals.py"
+    ],
+    "buggy_commit": "f90f50a7436ca13517933c290ef007e7cb2e7258",
+    "case_id": "black-1493",
+    "fixed_commit": "2471b9256d9d9dfea1124d20072201693b9b0865",
+    "patch_sha256": "7aa95321c7f5834d6185f53055a15c2ab4593c9da28a97bfa62a3eb040b5f3b9",
+    "preserved_fixed_test_paths": [
+      "tests/test_black.py"
+    ],
+    "run_id": "black-1493-r2-20261129"
+  },
+  "settings": {
+    "A": {
+      "labels": {
+        "tests/test_primer.py::PrimerCLITests::test_async_main": false,
+        "tests/test_primer.py::PrimerCLITests::test_handle_debug": false,
+        "tests/test_primer.py::PrimerCLITests::test_help_output": false,
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results": false,
+        "tests/test_primer.py::PrimerLibTests::test_black_run": false,
+        "tests/test_primer.py::PrimerLibTests::test_gen_check_output": false,
+        "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase": false,
+        "tests/test_primer.py::PrimerLibTests::test_process_queue": false
+      },
+      "positives": 0,
+      "rankers": {
+        "changed-file": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "black-1493",
+            "ordered_test_ids": [
+              "tests/test_primer.py::PrimerCLITests::test_async_main",
+              "tests/test_primer.py::PrimerCLITests::test_handle_debug",
+              "tests/test_primer.py::PrimerCLITests::test_help_output",
+              "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+              "tests/test_primer.py::PrimerLibTests::test_black_run",
+              "tests/test_primer.py::PrimerLibTests::test_gen_check_output",
+              "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+              "tests/test_primer.py::PrimerLibTests::test_process_queue"
+            ],
+            "ranker": "changed-file",
+            "reasons": [
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ]
+            ],
+            "run_id": "black-1493-r2-20261129",
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "coverage-based": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "black-1493",
+            "ordered_test_ids": [
+              "tests/test_primer.py::PrimerCLITests::test_handle_debug",
+              "tests/test_primer.py::PrimerCLITests::test_help_output",
+              "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+              "tests/test_primer.py::PrimerCLITests::test_async_main",
+              "tests/test_primer.py::PrimerLibTests::test_black_run",
+              "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+              "tests/test_primer.py::PrimerLibTests::test_process_queue",
+              "tests/test_primer.py::PrimerLibTests::test_gen_check_output"
+            ],
+            "ranker": "coverage-based",
+            "reasons": [
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ]
+            ],
+            "run_id": "black-1493-r2-20261129",
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "random": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "black-1493",
+            "ordered_test_ids": [
+              "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+              "tests/test_primer.py::PrimerCLITests::test_help_output",
+              "tests/test_primer.py::PrimerLibTests::test_process_queue",
+              "tests/test_primer.py::PrimerLibTests::test_gen_check_output",
+              "tests/test_primer.py::PrimerLibTests::test_black_run",
+              "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+              "tests/test_primer.py::PrimerCLITests::test_async_main",
+              "tests/test_primer.py::PrimerCLITests::test_handle_debug"
+            ],
+            "ranker": "random",
+            "reasons": [
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ]
+            ],
+            "run_id": "black-1493-r2-20261129",
+            "scores": [
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "sample_count": 1000
+        }
+      }
+    },
+    "B": {
+      "labels": {
+        "tests/test_black.py::BlackDTestCase::test_blackd_diff": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_invalid_line_length": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_invalid_python_variant": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_line_length": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_pyi": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_python_variant": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_request_needs_formatting": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_request_no_change": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_request_syntax_error": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_response_black_version_header": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_supported_version": false,
+        "tests/test_black.py::BlackDTestCase::test_blackd_unsupported_version": false,
+        "tests/test_black.py::BlackTestCase::test_assertFormatEqual": false,
+        "tests/test_black.py::BlackTestCase::test_assert_equivalent_different_asts": false,
+        "tests/test_black.py::BlackTestCase::test_async_as_identifier": false,
+        "tests/test_black.py::BlackTestCase::test_beginning_backslash": false,
+        "tests/test_black.py::BlackTestCase::test_black": false,
+        "tests/test_black.py::BlackTestCase::test_blackd_main": false,
+        "tests/test_black.py::BlackTestCase::test_bracket_match": false,
+        "tests/test_black.py::BlackTestCase::test_broken_symlink": false,
+        "tests/test_black.py::BlackTestCase::test_cache_broken_file": false,
+        "tests/test_black.py::BlackTestCase::test_cache_multiple_files": false,
+        "tests/test_black.py::BlackTestCase::test_cache_single_file_already_cached": false,
+        "tests/test_black.py::BlackTestCase::test_cantfit": false,
+        "tests/test_black.py::BlackTestCase::test_check_diff_use_together": false,
+        "tests/test_black.py::BlackTestCase::test_collections": false,
+        "tests/test_black.py::BlackTestCase::test_comment_after_escaped_newline": false,
+        "tests/test_black.py::BlackTestCase::test_comments": false,
+        "tests/test_black.py::BlackTestCase::test_comments2": false,
+        "tests/test_black.py::BlackTestCase::test_comments3": false,
+        "tests/test_black.py::BlackTestCase::test_comments4": false,
+        "tests/test_black.py::BlackTestCase::test_comments5": false,
+        "tests/test_black.py::BlackTestCase::test_comments6": false,
+        "tests/test_black.py::BlackTestCase::test_comments7": false,
+        "tests/test_black.py::BlackTestCase::test_composition": false,
+        "tests/test_black.py::BlackTestCase::test_conv": false,
+        "tests/test_black.py::BlackTestCase::test_debug_visitor": false,
+        "tests/test_black.py::BlackTestCase::test_detect_pos_only_arguments": false,
+        "tests/test_black.py::BlackTestCase::test_docstring": false,
+        "tests/test_black.py::BlackTestCase::test_driver": false,
+        "tests/test_black.py::BlackTestCase::test_empty": false,
+        "tests/test_black.py::BlackTestCase::test_empty_exclude": false,
+        "tests/test_black.py::BlackTestCase::test_empty_ff": false,
+        "tests/test_black.py::BlackTestCase::test_empty_include": false,
+        "tests/test_black.py::BlackTestCase::test_empty_lines": false,
+        "tests/test_black.py::BlackTestCase::test_endmarker": false,
+        "tests/test_black.py::BlackTestCase::test_expression": false,
+        "tests/test_black.py::BlackTestCase::test_expression_diff": false,
+        "tests/test_black.py::BlackTestCase::test_expression_diff_with_color": false,
+        "tests/test_black.py::BlackTestCase::test_expression_ff": false,
+        "tests/test_black.py::BlackTestCase::test_failed_formatting_does_not_get_cached": false,
+        "tests/test_black.py::BlackTestCase::test_filter_cached": false,
+        "tests/test_black.py::BlackTestCase::test_find_project_root": true,
+        "tests/test_black.py::BlackTestCase::test_fmtonoff": false,
+        "tests/test_black.py::BlackTestCase::test_fmtonoff2": false,
+        "tests/test_black.py::BlackTestCase::test_fmtonoff3": false,
+        "tests/test_black.py::BlackTestCase::test_fmtonoff4": false,
+        "tests/test_black.py::BlackTestCase::test_format_file_contents": false,
+        "tests/test_black.py::BlackTestCase::test_fstring": false,
+        "tests/test_black.py::BlackTestCase::test_function": false,
+        "tests/test_black.py::BlackTestCase::test_function2": false,
+        "tests/test_black.py::BlackTestCase::test_function_trailing_comma": false,
+        "tests/test_black.py::BlackTestCase::test_get_features_used": false,
+        "tests/test_black.py::BlackTestCase::test_get_future_imports": false,
+        "tests/test_black.py::BlackTestCase::test_gitignore_exclude": false,
+        "tests/test_black.py::BlackTestCase::test_grammar": false,
+        "tests/test_black.py::BlackTestCase::test_import_spacing": false,
+        "tests/test_black.py::BlackTestCase::test_include_exclude": false,
+        "tests/test_black.py::BlackTestCase::test_invalid_config_return_code": false,
+        "tests/test_black.py::BlackTestCase::test_invalid_include_exclude": false,
+        "tests/test_black.py::BlackTestCase::test_lib2to3_parse": false,
+        "tests/test_black.py::BlackTestCase::test_literals": false,
+        "tests/test_black.py::BlackTestCase::test_long_strings": false,
+        "tests/test_black.py::BlackTestCase::test_long_strings__edge_case": false,
+        "tests/test_black.py::BlackTestCase::test_long_strings__regression": false,
+        "tests/test_black.py::BlackTestCase::test_multi_file_force_py36": false,
+        "tests/test_black.py::BlackTestCase::test_multi_file_force_pyi": false,
+        "tests/test_black.py::BlackTestCase::test_new_line_between_class_and_code": false,
+        "tests/test_black.py::BlackTestCase::test_no_cache_when_stdin": false,
+        "tests/test_black.py::BlackTestCase::test_no_cache_when_writeback_diff": false,
+        "tests/test_black.py::BlackTestCase::test_no_files": false,
+        "tests/test_black.py::BlackTestCase::test_numeric_literals": false,
+        "tests/test_black.py::BlackTestCase::test_numeric_literals_ignoring_underscores": false,
+        "tests/test_black.py::BlackTestCase::test_numeric_literals_py2": false,
+        "tests/test_black.py::BlackTestCase::test_parse": false,
+        "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml": false,
+        "tests/test_black.py::BlackTestCase::test_pep_570": false,
+        "tests/test_black.py::BlackTestCase::test_pep_572": false,
+        "tests/test_black.py::BlackTestCase::test_pep_572_version_detection": false,
+        "tests/test_black.py::BlackTestCase::test_pgen": false,
+        "tests/test_black.py::BlackTestCase::test_pipe_force_py36": false,
+        "tests/test_black.py::BlackTestCase::test_pipe_force_pyi": false,
+        "tests/test_black.py::BlackTestCase::test_piping": false,
+        "tests/test_black.py::BlackTestCase::test_piping_diff": false,
+        "tests/test_black.py::BlackTestCase::test_piping_diff_with_color": false,
+        "tests/test_black.py::BlackTestCase::test_preserves_line_endings": false,
+        "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin": false,
+        "tests/test_black.py::BlackTestCase::test_pygram": false,
+        "tests/test_black.py::BlackTestCase::test_python2": false,
+        "tests/test_black.py::BlackTestCase::test_python2_print_function": false,
+        "tests/test_black.py::BlackTestCase::test_python2_unicode_literals": false,
+        "tests/test_black.py::BlackTestCase::test_python37": false,
+        "tests/test_black.py::BlackTestCase::test_python38": false,
+        "tests/test_black.py::BlackTestCase::test_pytree": false,
+        "tests/test_black.py::BlackTestCase::test_read_cache_line_lengths": false,
+        "tests/test_black.py::BlackTestCase::test_read_cache_no_cachefile": false,
+        "tests/test_black.py::BlackTestCase::test_read_pyproject_toml": false,
+        "tests/test_black.py::BlackTestCase::test_remove_empty_parentheses_after_class": false,
+        "tests/test_black.py::BlackTestCase::test_remove_parens": false,
+        "tests/test_black.py::BlackTestCase::test_report_normal": false,
+        "tests/test_black.py::BlackTestCase::test_report_quiet": false,
+        "tests/test_black.py::BlackTestCase::test_report_verbose": false,
+        "tests/test_black.py::BlackTestCase::test_root_logger_not_used_directly": false,
+        "tests/test_black.py::BlackTestCase::test_self": false,
+        "tests/test_black.py::BlackTestCase::test_setup": false,
+        "tests/test_black.py::BlackTestCase::test_shhh_click": false,
+        "tests/test_black.py::BlackTestCase::test_single_file_force_py36": false,
+        "tests/test_black.py::BlackTestCase::test_single_file_force_pyi": false,
+        "tests/test_black.py::BlackTestCase::test_slices": false,
+        "tests/test_black.py::BlackTestCase::test_string_prefixes": false,
+        "tests/test_black.py::BlackTestCase::test_string_quotes": false,
+        "tests/test_black.py::BlackTestCase::test_stub": false,
+        "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory": false,
+        "tests/test_black.py::BlackTestCase::test_tab_comment_indentation": false,
+        "tests/test_black.py::BlackTestCase::test_token": false,
+        "tests/test_black.py::BlackTestCase::test_tokenize": false,
+        "tests/test_black.py::BlackTestCase::test_tricky_unicode_symbols": false,
+        "tests/test_black.py::BlackTestCase::test_tuple_assign": false,
+        "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment": false,
+        "tests/test_black.py::BlackTestCase::test_write_cache_creates_directory_if_needed": false,
+        "tests/test_black.py::BlackTestCase::test_write_cache_read_cache": false,
+        "tests/test_black.py::BlackTestCase::test_write_cache_write_fail": false,
+        "tests/test_black.py::PrimerCLITests::test_async_main": false,
+        "tests/test_black.py::PrimerCLITests::test_handle_debug": false,
+        "tests/test_black.py::PrimerCLITests::test_help_output": false,
+        "tests/test_primer.py::PrimerCLITests::test_async_main": false,
+        "tests/test_primer.py::PrimerCLITests::test_handle_debug": false,
+        "tests/test_primer.py::PrimerCLITests::test_help_output": false,
+        "tests/test_primer.py::PrimerLibTests::test_analyze_results": false,
+        "tests/test_primer.py::PrimerLibTests::test_black_run": false,
+        "tests/test_primer.py::PrimerLibTests::test_gen_check_output": false,
+        "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase": false,
+        "tests/test_primer.py::PrimerLibTests::test_process_queue": false
+      },
+      "positives": 1,
+      "rankers": {
+        "changed-file": {
+          "apfd_exact": "181/286",
+          "metrics": {
+            "apfd": 0.6328671328671329,
+            "missed_failure_rate": 1.0,
+            "recall_at_budget": 0.0,
+            "recall_at_k": 0.0,
+            "time_to_first_s": 14.953020572662354
+          },
+          "ranking": {
+            "case_id": "black-1493",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackDTestCase::test_blackd_diff",
+              "tests/test_black.py::BlackDTestCase::test_blackd_invalid_line_length",
+              "tests/test_black.py::BlackDTestCase::test_blackd_invalid_python_variant",
+              "tests/test_black.py::BlackDTestCase::test_blackd_line_length",
+              "tests/test_black.py::BlackDTestCase::test_blackd_pyi",
+              "tests/test_black.py::BlackDTestCase::test_blackd_python_variant",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_needs_formatting",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_no_change",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_syntax_error",
+              "tests/test_black.py::BlackDTestCase::test_blackd_response_black_version_header",
+              "tests/test_black.py::BlackDTestCase::test_blackd_supported_version",
+              "tests/test_black.py::BlackDTestCase::test_blackd_unsupported_version",
+              "tests/test_black.py::BlackTestCase::test_assertFormatEqual",
+              "tests/test_black.py::BlackTestCase::test_assert_equivalent_different_asts",
+              "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+              "tests/test_black.py::BlackTestCase::test_beginning_backslash",
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_blackd_main",
+              "tests/test_black.py::BlackTestCase::test_bracket_match",
+              "tests/test_black.py::BlackTestCase::test_broken_symlink",
+              "tests/test_black.py::BlackTestCase::test_cache_broken_file",
+              "tests/test_black.py::BlackTestCase::test_cache_multiple_files",
+              "tests/test_black.py::BlackTestCase::test_cache_single_file_already_cached",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_check_diff_use_together",
+              "tests/test_black.py::BlackTestCase::test_collections",
+              "tests/test_black.py::BlackTestCase::test_comment_after_escaped_newline",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_comments3",
+              "tests/test_black.py::BlackTestCase::test_comments4",
+              "tests/test_black.py::BlackTestCase::test_comments5",
+              "tests/test_black.py::BlackTestCase::test_comments6",
+              "tests/test_black.py::BlackTestCase::test_comments7",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_conv",
+              "tests/test_black.py::BlackTestCase::test_debug_visitor",
+              "tests/test_black.py::BlackTestCase::test_detect_pos_only_arguments",
+              "tests/test_black.py::BlackTestCase::test_docstring",
+              "tests/test_black.py::BlackTestCase::test_driver",
+              "tests/test_black.py::BlackTestCase::test_empty",
+              "tests/test_black.py::BlackTestCase::test_empty_exclude",
+              "tests/test_black.py::BlackTestCase::test_empty_ff",
+              "tests/test_black.py::BlackTestCase::test_empty_include",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_endmarker",
+              "tests/test_black.py::BlackTestCase::test_expression",
+              "tests/test_black.py::BlackTestCase::test_expression_diff",
+              "tests/test_black.py::BlackTestCase::test_expression_diff_with_color",
+              "tests/test_black.py::BlackTestCase::test_expression_ff",
+              "tests/test_black.py::BlackTestCase::test_failed_formatting_does_not_get_cached",
+              "tests/test_black.py::BlackTestCase::test_filter_cached",
+              "tests/test_black.py::BlackTestCase::test_find_project_root",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff2",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff3",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff4",
+              "tests/test_black.py::BlackTestCase::test_format_file_contents",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_function2",
+              "tests/test_black.py::BlackTestCase::test_function_trailing_comma",
+              "tests/test_black.py::BlackTestCase::test_get_features_used",
+              "tests/test_black.py::BlackTestCase::test_get_future_imports",
+              "tests/test_black.py::BlackTestCase::test_gitignore_exclude",
+              "tests/test_black.py::BlackTestCase::test_grammar",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_include_exclude",
+              "tests/test_black.py::BlackTestCase::test_invalid_config_return_code",
+              "tests/test_black.py::BlackTestCase::test_invalid_include_exclude",
+              "tests/test_black.py::BlackTestCase::test_lib2to3_parse",
+              "tests/test_black.py::BlackTestCase::test_literals",
+              "tests/test_black.py::BlackTestCase::test_long_strings",
+              "tests/test_black.py::BlackTestCase::test_long_strings__edge_case",
+              "tests/test_black.py::BlackTestCase::test_long_strings__regression",
+              "tests/test_black.py::BlackTestCase::test_multi_file_force_py36",
+              "tests/test_black.py::BlackTestCase::test_multi_file_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_new_line_between_class_and_code",
+              "tests/test_black.py::BlackTestCase::test_no_cache_when_stdin",
+              "tests/test_black.py::BlackTestCase::test_no_cache_when_writeback_diff",
+              "tests/test_black.py::BlackTestCase::test_no_files",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals_ignoring_underscores",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals_py2",
+              "tests/test_black.py::BlackTestCase::test_parse",
+              "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml",
+              "tests/test_black.py::BlackTestCase::test_pep_570",
+              "tests/test_black.py::BlackTestCase::test_pep_572",
+              "tests/test_black.py::BlackTestCase::test_pep_572_version_detection",
+              "tests/test_black.py::BlackTestCase::test_pgen",
+              "tests/test_black.py::BlackTestCase::test_pipe_force_py36",
+              "tests/test_black.py::BlackTestCase::test_pipe_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_piping_diff",
+              "tests/test_black.py::BlackTestCase::test_piping_diff_with_color",
+              "tests/test_black.py::BlackTestCase::test_preserves_line_endings",
+              "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin",
+              "tests/test_black.py::BlackTestCase::test_pygram",
+              "tests/test_black.py::BlackTestCase::test_python2",
+              "tests/test_black.py::BlackTestCase::test_python2_print_function",
+              "tests/test_black.py::BlackTestCase::test_python2_unicode_literals",
+              "tests/test_black.py::BlackTestCase::test_python37",
+              "tests/test_black.py::BlackTestCase::test_python38",
+              "tests/test_black.py::BlackTestCase::test_pytree",
+              "tests/test_black.py::BlackTestCase::test_read_cache_line_lengths",
+              "tests/test_black.py::BlackTestCase::test_read_cache_no_cachefile",
+              "tests/test_black.py::BlackTestCase::test_read_pyproject_toml",
+              "tests/test_black.py::BlackTestCase::test_remove_empty_parentheses_after_class",
+              "tests/test_black.py::BlackTestCase::test_remove_parens",
+              "tests/test_black.py::BlackTestCase::test_report_normal",
+              "tests/test_black.py::BlackTestCase::test_report_quiet",
+              "tests/test_black.py::BlackTestCase::test_report_verbose",
+              "tests/test_black.py::BlackTestCase::test_root_logger_not_used_directly",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackTestCase::test_shhh_click",
+              "tests/test_black.py::BlackTestCase::test_single_file_force_py36",
+              "tests/test_black.py::BlackTestCase::test_single_file_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_slices",
+              "tests/test_black.py::BlackTestCase::test_string_prefixes",
+              "tests/test_black.py::BlackTestCase::test_string_quotes",
+              "tests/test_black.py::BlackTestCase::test_stub",
+              "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory",
+              "tests/test_black.py::BlackTestCase::test_tab_comment_indentation",
+              "tests/test_black.py::BlackTestCase::test_token",
+              "tests/test_black.py::BlackTestCase::test_tokenize",
+              "tests/test_black.py::BlackTestCase::test_tricky_unicode_symbols",
+              "tests/test_black.py::BlackTestCase::test_tuple_assign",
+              "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment",
+              "tests/test_black.py::BlackTestCase::test_write_cache_creates_directory_if_needed",
+              "tests/test_black.py::BlackTestCase::test_write_cache_read_cache",
+              "tests/test_black.py::BlackTestCase::test_write_cache_write_fail",
+              "tests/test_black.py::PrimerCLITests::test_async_main",
+              "tests/test_black.py::PrimerCLITests::test_handle_debug",
+              "tests/test_black.py::PrimerCLITests::test_help_output",
+              "tests/test_primer.py::PrimerCLITests::test_async_main",
+              "tests/test_primer.py::PrimerCLITests::test_handle_debug",
+              "tests/test_primer.py::PrimerCLITests::test_help_output",
+              "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+              "tests/test_primer.py::PrimerLibTests::test_black_run",
+              "tests/test_primer.py::PrimerLibTests::test_gen_check_output",
+              "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+              "tests/test_primer.py::PrimerLibTests::test_process_queue"
+            ],
+            "ranker": "changed-file",
+            "reasons": [
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ],
+              [
+                "No path or import match"
+              ]
+            ],
+            "run_id": "black-1493-r2-20261129",
+            "scores": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "coverage-based": {
+          "apfd_exact": "285/286",
+          "metrics": {
+            "apfd": 0.9965034965034965,
+            "missed_failure_rate": 0.0,
+            "recall_at_budget": 1.0,
+            "recall_at_k": 1.0,
+            "time_to_first_s": 0.0012068748474121094
+          },
+          "ranking": {
+            "case_id": "black-1493",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_find_project_root",
+              "tests/test_black.py::BlackTestCase::test_broken_symlink",
+              "tests/test_black.py::BlackTestCase::test_cache_single_file_already_cached",
+              "tests/test_black.py::BlackTestCase::test_no_cache_when_writeback_diff",
+              "tests/test_black.py::BlackTestCase::test_cache_broken_file",
+              "tests/test_black.py::BlackTestCase::test_single_file_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_no_cache_when_stdin",
+              "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment",
+              "tests/test_black.py::BlackTestCase::test_cache_multiple_files",
+              "tests/test_black.py::BlackTestCase::test_failed_formatting_does_not_get_cached",
+              "tests/test_black.py::BlackTestCase::test_single_file_force_py36",
+              "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+              "tests/test_black.py::BlackTestCase::test_python37",
+              "tests/test_black.py::BlackTestCase::test_multi_file_force_py36",
+              "tests/test_black.py::BlackTestCase::test_expression_diff_with_color",
+              "tests/test_black.py::BlackTestCase::test_multi_file_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_expression_diff",
+              "tests/test_black.py::BlackTestCase::test_check_diff_use_together",
+              "tests/test_primer.py::PrimerCLITests::test_handle_debug",
+              "tests/test_black.py::BlackTestCase::test_endmarker",
+              "tests/test_black.py::BlackTestCase::test_read_cache_no_cachefile",
+              "tests/test_black.py::BlackTestCase::test_report_quiet",
+              "tests/test_black.py::BlackTestCase::test_report_verbose",
+              "tests/test_black.py::BlackTestCase::test_empty_ff",
+              "tests/test_black.py::BlackTestCase::test_write_cache_read_cache",
+              "tests/test_black.py::BlackTestCase::test_write_cache_creates_directory_if_needed",
+              "tests/test_black.py::BlackTestCase::test_assert_equivalent_different_asts",
+              "tests/test_black.py::BlackTestCase::test_report_normal",
+              "tests/test_black.py::BlackTestCase::test_empty",
+              "tests/test_black.py::BlackTestCase::test_read_pyproject_toml",
+              "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml",
+              "tests/test_black.py::PrimerCLITests::test_handle_debug",
+              "tests/test_black.py::BlackTestCase::test_read_cache_line_lengths",
+              "tests/test_black.py::BlackTestCase::test_filter_cached",
+              "tests/test_primer.py::PrimerCLITests::test_help_output",
+              "tests/test_black.py::BlackTestCase::test_include_exclude",
+              "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+              "tests/test_primer.py::PrimerCLITests::test_async_main",
+              "tests/test_black.py::BlackTestCase::test_empty_include",
+              "tests/test_black.py::BlackTestCase::test_no_files",
+              "tests/test_black.py::BlackTestCase::test_empty_exclude",
+              "tests/test_black.py::BlackTestCase::test_invalid_config_return_code",
+              "tests/test_black.py::BlackTestCase::test_gitignore_exclude",
+              "tests/test_primer.py::PrimerLibTests::test_black_run",
+              "tests/test_black.py::BlackTestCase::test_invalid_include_exclude",
+              "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+              "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory",
+              "tests/test_black.py::BlackTestCase::test_write_cache_write_fail",
+              "tests/test_black.py::BlackTestCase::test_preserves_line_endings",
+              "tests/test_primer.py::PrimerLibTests::test_process_queue",
+              "tests/test_black.py::PrimerCLITests::test_help_output",
+              "tests/test_black.py::BlackTestCase::test_get_future_imports",
+              "tests/test_black.py::BlackTestCase::test_beginning_backslash",
+              "tests/test_black.py::BlackTestCase::test_format_file_contents",
+              "tests/test_black.py::BlackTestCase::test_string_prefixes",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals_py2",
+              "tests/test_black.py::BlackTestCase::test_lib2to3_parse",
+              "tests/test_black.py::BlackTestCase::test_blackd_main",
+              "tests/test_black.py::BlackTestCase::test_assertFormatEqual",
+              "tests/test_black.py::BlackTestCase::test_python2_unicode_literals",
+              "tests/test_black.py::BlackTestCase::test_pipe_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_python2_print_function",
+              "tests/test_black.py::BlackTestCase::test_detect_pos_only_arguments",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff3",
+              "tests/test_black.py::BlackTestCase::test_tricky_unicode_symbols",
+              "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_function_trailing_comma",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff4",
+              "tests/test_black.py::BlackTestCase::test_pipe_force_py36",
+              "tests/test_black.py::BlackTestCase::test_shhh_click",
+              "tests/test_black.py::BlackTestCase::test_tuple_assign",
+              "tests/test_black.py::BlackTestCase::test_python38",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals_ignoring_underscores",
+              "tests/test_black.py::BlackTestCase::test_stub",
+              "tests/test_black.py::PrimerCLITests::test_async_main",
+              "tests/test_black.py::BlackTestCase::test_tab_comment_indentation",
+              "tests/test_black.py::BlackTestCase::test_debug_visitor",
+              "tests/test_black.py::BlackTestCase::test_bracket_match",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff2",
+              "tests/test_black.py::BlackTestCase::test_remove_empty_parentheses_after_class",
+              "tests/test_black.py::BlackTestCase::test_comment_after_escaped_newline",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals",
+              "tests/test_black.py::BlackTestCase::test_python2",
+              "tests/test_black.py::BlackTestCase::test_docstring",
+              "tests/test_black.py::BlackTestCase::test_pep_572_version_detection",
+              "tests/test_black.py::BlackDTestCase::test_blackd_invalid_line_length",
+              "tests/test_black.py::BlackTestCase::test_function2",
+              "tests/test_black.py::BlackTestCase::test_pep_570",
+              "tests/test_black.py::BlackTestCase::test_comments7",
+              "tests/test_black.py::BlackTestCase::test_comments5",
+              "tests/test_black.py::BlackTestCase::test_comments3",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_string_quotes",
+              "tests/test_black.py::BlackTestCase::test_long_strings__edge_case",
+              "tests/test_black.py::BlackDTestCase::test_blackd_invalid_python_variant",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_slices",
+              "tests/test_black.py::BlackTestCase::test_comments6",
+              "tests/test_black.py::BlackTestCase::test_new_line_between_class_and_code",
+              "tests/test_black.py::BlackTestCase::test_pep_572",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_collections",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_literals",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff",
+              "tests/test_black.py::BlackTestCase::test_token",
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackTestCase::test_comments4",
+              "tests/test_black.py::BlackTestCase::test_remove_parens",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackDTestCase::test_blackd_unsupported_version",
+              "tests/test_black.py::BlackTestCase::test_pygram",
+              "tests/test_black.py::BlackTestCase::test_grammar",
+              "tests/test_black.py::BlackTestCase::test_piping_diff_with_color",
+              "tests/test_black.py::BlackTestCase::test_long_strings",
+              "tests/test_black.py::BlackTestCase::test_get_features_used",
+              "tests/test_black.py::BlackTestCase::test_long_strings__regression",
+              "tests/test_black.py::BlackTestCase::test_parse",
+              "tests/test_black.py::BlackDTestCase::test_blackd_diff",
+              "tests/test_black.py::BlackDTestCase::test_blackd_line_length",
+              "tests/test_black.py::BlackDTestCase::test_blackd_pyi",
+              "tests/test_black.py::BlackTestCase::test_piping_diff",
+              "tests/test_primer.py::PrimerLibTests::test_gen_check_output",
+              "tests/test_black.py::BlackTestCase::test_conv",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_needs_formatting",
+              "tests/test_black.py::BlackTestCase::test_expression",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_no_change",
+              "tests/test_black.py::BlackDTestCase::test_blackd_supported_version",
+              "tests/test_black.py::BlackDTestCase::test_blackd_response_black_version_header",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_syntax_error",
+              "tests/test_black.py::BlackTestCase::test_expression_ff",
+              "tests/test_black.py::BlackDTestCase::test_blackd_python_variant",
+              "tests/test_black.py::BlackTestCase::test_driver",
+              "tests/test_black.py::BlackTestCase::test_pgen",
+              "tests/test_black.py::BlackTestCase::test_tokenize",
+              "tests/test_black.py::BlackTestCase::test_pytree",
+              "tests/test_black.py::BlackTestCase::test_root_logger_not_used_directly",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_black"
+            ],
+            "ranker": "coverage-based",
+            "reasons": [
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 7 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ]
+            ],
+            "run_id": "black-1493-r2-20261129",
+            "scores": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "random": {
+          "apfd_exact": "35927/71500",
+          "metrics": {
+            "apfd": 0.5024755244755245,
+            "missed_failure_rate": 0.981,
+            "recall_at_budget": 0.011,
+            "recall_at_k": 0.019,
+            "time_to_first_s": 15.504368967294694
+          },
+          "ranking": {
+            "case_id": "black-1493",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_no_cache_when_writeback_diff",
+              "tests/test_black.py::BlackTestCase::test_tokenize",
+              "tests/test_black.py::BlackTestCase::test_python2",
+              "tests/test_black.py::BlackTestCase::test_new_line_between_class_and_code",
+              "tests/test_black.py::BlackTestCase::test_pipe_force_py36",
+              "tests/test_black.py::BlackTestCase::test_empty_include",
+              "tests/test_black.py::BlackTestCase::test_piping_diff_with_color",
+              "tests/test_black.py::BlackTestCase::test_include_exclude",
+              "tests/test_black.py::BlackTestCase::test_get_future_imports",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::PrimerCLITests::test_async_main",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff2",
+              "tests/test_primer.py::PrimerLibTests::test_gen_check_output",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_report_quiet",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_needs_formatting",
+              "tests/test_black.py::BlackTestCase::test_assert_equivalent_different_asts",
+              "tests/test_black.py::PrimerCLITests::test_help_output",
+              "tests/test_black.py::BlackTestCase::test_tuple_assign",
+              "tests/test_black.py::BlackTestCase::test_driver",
+              "tests/test_black.py::BlackTestCase::test_piping_diff",
+              "tests/test_black.py::BlackTestCase::test_format_file_contents",
+              "tests/test_black.py::BlackTestCase::test_empty_exclude",
+              "tests/test_black.py::BlackTestCase::test_function2",
+              "tests/test_black.py::BlackTestCase::test_lib2to3_parse",
+              "tests/test_black.py::BlackTestCase::test_symlink_out_of_root_directory",
+              "tests/test_black.py::BlackTestCase::test_single_file_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_tricky_unicode_symbols",
+              "tests/test_black.py::PrimerCLITests::test_handle_debug",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_root_logger_not_used_directly",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_no_change",
+              "tests/test_black.py::BlackTestCase::test_check_diff_use_together",
+              "tests/test_black.py::BlackTestCase::test_debug_visitor",
+              "tests/test_black.py::BlackTestCase::test_find_project_root",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff",
+              "tests/test_black.py::BlackTestCase::test_single_file_force_py36",
+              "tests/test_black.py::BlackTestCase::test_async_as_identifier",
+              "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment",
+              "tests/test_black.py::BlackDTestCase::test_blackd_python_variant",
+              "tests/test_black.py::BlackTestCase::test_failed_formatting_does_not_get_cached",
+              "tests/test_black.py::BlackTestCase::test_tab_comment_indentation",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackDTestCase::test_blackd_invalid_line_length",
+              "tests/test_black.py::BlackTestCase::test_no_files",
+              "tests/test_black.py::BlackTestCase::test_write_cache_write_fail",
+              "tests/test_black.py::BlackTestCase::test_comments5",
+              "tests/test_black.py::BlackTestCase::test_function_trailing_comma",
+              "tests/test_black.py::BlackTestCase::test_beginning_backslash",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_docstring",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_comment_after_escaped_newline",
+              "tests/test_black.py::BlackTestCase::test_cache_broken_file",
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals_py2",
+              "tests/test_black.py::BlackDTestCase::test_blackd_pyi",
+              "tests/test_black.py::BlackTestCase::test_expression_ff",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals_ignoring_underscores",
+              "tests/test_black.py::BlackTestCase::test_empty_ff",
+              "tests/test_black.py::BlackTestCase::test_long_strings__edge_case",
+              "tests/test_black.py::BlackTestCase::test_read_cache_no_cachefile",
+              "tests/test_black.py::BlackTestCase::test_shhh_click",
+              "tests/test_black.py::BlackTestCase::test_cache_single_file_already_cached",
+              "tests/test_black.py::BlackTestCase::test_python2_unicode_literals",
+              "tests/test_black.py::BlackTestCase::test_string_prefixes",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_pep_572_version_detection",
+              "tests/test_primer.py::PrimerCLITests::test_async_main",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_preserves_line_endings",
+              "tests/test_black.py::BlackTestCase::test_empty",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_pipe_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_multi_file_force_pyi",
+              "tests/test_black.py::BlackTestCase::test_pytree",
+              "tests/test_black.py::BlackTestCase::test_expression_diff_with_color",
+              "tests/test_primer.py::PrimerLibTests::test_black_run",
+              "tests/test_primer.py::PrimerCLITests::test_help_output",
+              "tests/test_black.py::BlackTestCase::test_python37",
+              "tests/test_black.py::BlackDTestCase::test_blackd_request_syntax_error",
+              "tests/test_black.py::BlackTestCase::test_grammar",
+              "tests/test_black.py::BlackTestCase::test_blackd_main",
+              "tests/test_black.py::BlackTestCase::test_comments4",
+              "tests/test_black.py::BlackTestCase::test_numeric_literals",
+              "tests/test_black.py::BlackTestCase::test_preserves_line_endings_via_stdin",
+              "tests/test_black.py::BlackTestCase::test_comments6",
+              "tests/test_black.py::BlackTestCase::test_long_strings",
+              "tests/test_black.py::BlackTestCase::test_get_features_used",
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackDTestCase::test_blackd_diff",
+              "tests/test_black.py::BlackTestCase::test_report_normal",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff3",
+              "tests/test_black.py::BlackDTestCase::test_blackd_unsupported_version",
+              "tests/test_black.py::BlackTestCase::test_multi_file_force_py36",
+              "tests/test_black.py::BlackTestCase::test_no_cache_when_stdin",
+              "tests/test_black.py::BlackTestCase::test_expression",
+              "tests/test_black.py::BlackTestCase::test_collections",
+              "tests/test_black.py::BlackTestCase::test_parse_pyproject_toml",
+              "tests/test_black.py::BlackTestCase::test_endmarker",
+              "tests/test_black.py::BlackTestCase::test_assertFormatEqual",
+              "tests/test_black.py::BlackTestCase::test_conv",
+              "tests/test_black.py::BlackTestCase::test_write_cache_creates_directory_if_needed",
+              "tests/test_primer.py::PrimerCLITests::test_handle_debug",
+              "tests/test_black.py::BlackDTestCase::test_blackd_invalid_python_variant",
+              "tests/test_black.py::BlackTestCase::test_python2_print_function",
+              "tests/test_black.py::BlackTestCase::test_long_strings__regression",
+              "tests/test_black.py::BlackTestCase::test_write_cache_read_cache",
+              "tests/test_black.py::BlackTestCase::test_filter_cached",
+              "tests/test_black.py::BlackTestCase::test_gitignore_exclude",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_remove_parens",
+              "tests/test_black.py::BlackTestCase::test_remove_empty_parentheses_after_class",
+              "tests/test_black.py::BlackTestCase::test_invalid_config_return_code",
+              "tests/test_black.py::BlackTestCase::test_pygram",
+              "tests/test_black.py::BlackTestCase::test_broken_symlink",
+              "tests/test_black.py::BlackDTestCase::test_blackd_supported_version",
+              "tests/test_black.py::BlackTestCase::test_fmtonoff4",
+              "tests/test_black.py::BlackTestCase::test_slices",
+              "tests/test_black.py::BlackTestCase::test_stub",
+              "tests/test_black.py::BlackDTestCase::test_blackd_line_length",
+              "tests/test_black.py::BlackDTestCase::test_blackd_response_black_version_header",
+              "tests/test_black.py::BlackTestCase::test_comments7",
+              "tests/test_primer.py::PrimerLibTests::test_analyze_results",
+              "tests/test_black.py::BlackTestCase::test_comments3",
+              "tests/test_black.py::BlackTestCase::test_parse",
+              "tests/test_primer.py::PrimerLibTests::test_git_checkout_or_rebase",
+              "tests/test_black.py::BlackTestCase::test_read_cache_line_lengths",
+              "tests/test_primer.py::PrimerLibTests::test_process_queue",
+              "tests/test_black.py::BlackTestCase::test_string_quotes",
+              "tests/test_black.py::BlackTestCase::test_bracket_match",
+              "tests/test_black.py::BlackTestCase::test_read_pyproject_toml",
+              "tests/test_black.py::BlackTestCase::test_python38",
+              "tests/test_black.py::BlackTestCase::test_pep_572",
+              "tests/test_black.py::BlackTestCase::test_report_verbose",
+              "tests/test_black.py::BlackTestCase::test_pep_570",
+              "tests/test_black.py::BlackTestCase::test_literals",
+              "tests/test_black.py::BlackTestCase::test_invalid_include_exclude",
+              "tests/test_black.py::BlackTestCase::test_cache_multiple_files",
+              "tests/test_black.py::BlackTestCase::test_pgen",
+              "tests/test_black.py::BlackTestCase::test_expression_diff",
+              "tests/test_black.py::BlackTestCase::test_detect_pos_only_arguments",
+              "tests/test_black.py::BlackTestCase::test_token"
+            ],
+            "ranker": "random",
+            "reasons": [
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ]
+            ],
+            "run_id": "black-1493-r2-20261129",
+            "scores": [
+              143,
+              142,
+              141,
+              140,
+              139,
+              138,
+              137,
+              136,
+              135,
+              134,
+              133,
+              132,
+              131,
+              130,
+              129,
+              128,
+              127,
+              126,
+              125,
+              124,
+              123,
+              122,
+              121,
+              120,
+              119,
+              118,
+              117,
+              116,
+              115,
+              114,
+              113,
+              112,
+              111,
+              110,
+              109,
+              108,
+              107,
+              106,
+              105,
+              104,
+              103,
+              102,
+              101,
+              100,
+              99,
+              98,
+              97,
+              96,
+              95,
+              94,
+              93,
+              92,
+              91,
+              90,
+              89,
+              88,
+              87,
+              86,
+              85,
+              84,
+              83,
+              82,
+              81,
+              80,
+              79,
+              78,
+              77,
+              76,
+              75,
+              74,
+              73,
+              72,
+              71,
+              70,
+              69,
+              68,
+              67,
+              66,
+              65,
+              64,
+              63,
+              62,
+              61,
+              60,
+              59,
+              58,
+              57,
+              56,
+              55,
+              54,
+              53,
+              52,
+              51,
+              50,
+              49,
+              48,
+              47,
+              46,
+              45,
+              44,
+              43,
+              42,
+              41,
+              40,
+              39,
+              38,
+              37,
+              36,
+              35,
+              34,
+              33,
+              32,
+              31,
+              30,
+              29,
+              28,
+              27,
+              26,
+              25,
+              24,
+              23,
+              22,
+              21,
+              20,
+              19,
+              18,
+              17,
+              16,
+              15,
+              14,
+              13,
+              12,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "sample_count": 1000
+        }
+      }
+    }
+  },
+  "source_run": {
+    "end_time": "2026-11-29T09:22:00.718755+00:00",
+    "git_commit": "77921505ceba2d8b8b711108c625d3cddbdd5105",
+    "plan_hash": null,
+    "run_id": "black-1493-r2-20261129",
+    "seeds": {
+      "random": 417
+    },
+    "start_time": "2026-11-29T09:20:23.424043+00:00"
+  }
+}

@@ -39,7 +39,7 @@ are in PR #1518. PyBugHive uses this case as its worked example.
 | Production patch path | `src/black/__init__.py` |
 | Source-only patch SHA-256 | `7aa95321c7f5834d6185f53055a15c2ab4593c9da28a97bfa62a3eb040b5f3b9` |
 | Regression test | `tests/test_black.py::BlackTestCase::test_find_project_root` |
-| Environment | The pinned CI workflow includes Python 3.8 and runs `coverage run -m unittest`. Use the existing Python 3.8.3 harness as the candidate. The exact dependencies and pytest collection need verification. |
+| Environment | Python 3.8.3; 28-package hash-locked offline wheel set; local image `sha256:9d659d6c8f4face58a6efcf51f06d60f7e363278506f66129e530d8a2d0279fb`. The exact regression node was collected and run on both source states. |
 
 [Fixed tree](https://github.com/psf/black/tree/2471b9256d9d9dfea1124d20072201693b9b0865) ·
 [Buggy tree](https://github.com/psf/black/tree/f90f50a7436ca13517933c290ef007e7cb2e7258) ·
@@ -73,24 +73,44 @@ remain in the staged snapshots and test checkout.
 - `tests/data/python2_unicode_literals.py`
 
 `candidate.json` records commits, licences, test identity and patch
-hash. `preparation.json` records the tree counts, reverse-patch check,
-historical package requirements, and original parser failure.
-`static-analysis.json` records the successful analysis. This was static
-preparation. Live reproduction, regression collection and per-setting
-labels remain pending along with a pinned offline case environment.
+hash. `preparation.json` records tree counts, the reverse-patch check,
+historical package requirements and the original parser failure.
+`static-analysis.json` records the successful analysis. The completed
+run, clean regression receipts and scored report are summarized in
+[the Black #1493 case result](real-case-black-1493.md).
 
 ## Environment preparation
 
 The pinned CI installs `.[d]`, including the BlackD test dependencies.
-Resolve those dependencies for Python 3.8.3 and replay the verified
-wheel lock before assembling the case image.
+The approved package versions were resolved from a dedicated acquisition
+build, checked against official PyPI SHA-256 metadata, and replayed
+offline for Python 3.8.3. The lock has 28 packages and SHA-256
+`c1019f7f2227c84f50fc3838a29251c85c0352ad65ecc5420ba7d17cdcedb7fd`.
+The runtime image was assembled offline with ID
+`sha256:9d659d6c8f4face58a6efcf51f06d60f7e363278506f66129e530d8a2d0279fb`.
 
 Black imports `_black_version`, which the upstream build generates via
-setuptools-scm. The Git snapshot lacks that generated file. Record how
-the offline build supplies it and verify within the sandbox that Black
-loads from `/repo/src`, so the fixed and reversed runs exercise their
-respective source trees. The same smoke check should confirm that pytest
-collects the exact expected regression node.
+setuptools-scm. A hash-locked support wheel supplies version
+`0+g2471b925` and the `/repo/src` path entry. The sandbox origin probe
+confirmed imports from the mounted source. Pytest collected 143 tests,
+including the expected regression node. The complete pilot and result
+receipts are linked above.
+
+## Completed pilot result
+
+Run `black-1493-r2-20261129` completed as **accepted**. Three fixed
+baselines each passed all 143 tests. The reverse patch applied, matched
+the pinned buggy tree, and the target regression passed on the fixed
+checkout and failed on the reversed checkout. There were no flaky or
+baseline-failing tests. Setting A had 8 tests and zero positive labels;
+Setting B had 143 tests and one positive label. The resulting Setting A
+metrics are undefined. Setting B metrics use provisional `K=3` and a
+`0.01 s` cutoff and describe this case only.
+
+The generated Markdown and JSON report are in
+[`reports/black-1493/`](../reports/black-1493/). The ignored source
+archive and detailed execution evidence remain in
+`.pytest_cache/black-1493-pilot-6h6u8p5n/attempt-v1.2/`.
 [Pinned packaging configuration](https://github.com/psf/black/blob/2471b9256d9d9dfea1124d20072201693b9b0865/setup.py) ·
 [Offline dependency workflow](environments.md#offline-case-dependency-locks)
 

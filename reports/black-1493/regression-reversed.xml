@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite errors="0" failures="1" hostname="4e1e36e6b938" name="pytest" skipped="0" tests="1" time="0.260" timestamp="2026-11-29T09:27:03.019056"><testcase classname="tests.test_black.BlackTestCase" file="tests/test_black.py" line="1803" name="test_find_project_root" time="0.001"><failure message="AssertionError: PosixPath(&apos;/scratch/tmpd2vio1yk/src&apos;) != PosixPath(&apos;/scratch/tmpd2vio1yk&apos;)">self = &lt;tests.test_black.BlackTestCase testMethod=test_find_project_root&gt;
+
+    def test_find_project_root(self) -&gt; None:
+        with TemporaryDirectory() as workspace:
+            root = Path(workspace)
+            test_dir = root / &quot;test&quot;
+            test_dir.mkdir()
+    
+            src_dir = root / &quot;src&quot;
+            src_dir.mkdir()
+    
+            root_pyproject = root / &quot;pyproject.toml&quot;
+            root_pyproject.touch()
+            src_pyproject = src_dir / &quot;pyproject.toml&quot;
+            src_pyproject.touch()
+            src_python = src_dir / &quot;foo.py&quot;
+            src_python.touch()
+    
+&gt;           self.assertEqual(
+                black.find_project_root((src_dir, test_dir)), root.resolve()
+            )
+E           AssertionError: PosixPath(&apos;/scratch/tmpd2vio1yk/src&apos;) != PosixPath(&apos;/scratch/tmpd2vio1yk&apos;)
+
+tests/test_black.py:1820: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,27 +1,26 @@
 # Prototype blockers
 
-## P1 real-case prerequisites
+## Current real-case status
 
-On 29 November 2026, MASTER-FULL.md authorized agent approval of the
-working brief and pinned inventory. P0 built and smoke-tested the
-Python 3.8.3 interpreter base. The legacy harness passes its synthetic
-runtime check. The replacement pilot uses the MIT-licensed upstream
-Black #1493 commit pair. The source-only reverse patch and static
-analysis passed. Remaining prerequisites are a Black dependency artifact
-lock, a local case image, and verified pytest collection.
-[Replacement pilot](replacement-pilot.md)
+The licensed Black #1493 replacement pilot completed as accepted on
+29 November 2026. Its offline Python 3.8.3 lock and image were verified,
+pytest collected the target, three fixed baselines passed, and the
+regression test passed on fixed source and failed on reversed source.
+Setting A had no positive labels, so this one-case run is not a gate
+verdict. [Pilot result](real-case-black-1493.md) ·
+[Replacement pilot inputs](replacement-pilot.md)
 
 BugsInPy terms remain unresolved for any future use. The earlier FastAPI
 and Starlette pins also conflict, and the target platform lacks matching
 wheels for 11 requests.
 [Earlier FastAPI environment evidence](environments.md#fastapi-bug-4-dependency-availability) · [Owner actions](owner-actions.md)
 
-## Real-case delivery outcome
+## Earlier delivery checkpoint
 
-FastAPI bug 4 was skipped before setup on 29 November 2026 during
-prototype delivery. At that checkpoint the substitute brief was
-**DRAFT** and the licence was **unverified**. No case was attempted,
-so there is no exclusion row, build timing, or real-case measurement.
+FastAPI bug 4 was skipped before setup at the earlier prototype delivery
+checkpoint on 29 November 2026. At that checkpoint the substitute brief
+was **DRAFT** and the licence was **unverified**. This was superseded by
+the licensed Black #1493 replacement pilot above.
 [Working brief](substitute-brief.md) · [Licence evidence](case-inventory.md#licence-review)
 
 ## Earlier environment blockers
