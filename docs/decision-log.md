@@ -1,6 +1,25 @@
 
 # Decision log
 
+## AGENT-DECIDED Replay reports from completed staged archives
+
+- Date — 29 November 2026
+- Decision — Use the completed staged archive as the reporting input.
+  Validate its run, manifest and fixed-history binding, replay the
+  metrics from the saved orders and labels, and export both formats
+  to a fresh destination. Preserve exclusions and undefined scores.
+- Evidence — The export of `assembled-pilot-w30lp5ow` returned
+  byte-identical Markdown and JSON on replay. The source hashes
+  matched before and after. Generated regressions exercised accepted
+  cases, exclusions and inconsistent saved inputs.
+  [Report procedure](next-steps-real-cases.md#report-a-completed-staged-case)
+- Alternatives considered — Rerun the sandbox to produce a report or
+  summarize only the in-memory case outcome.
+- What would change this decision — A frozen analysis plan with
+  different metrics or cutoffs. Bind later reports to that plan and
+  the corresponding run receipts.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Offline image assembly from a verified lock
 
 - Date — 29 November 2026

@@ -108,6 +108,36 @@ are archived after this measurement. For the pilot, measure setup,
 installation, image storage and peak scratch separately. Those
 measurements remain pending.
 
+## Report a completed staged case
+
+Export a completed single-case archive after `run.jsonl` and its
+manifest have been written. The reporter reads saved labels, fixed
+test durations and ranking orders. It checks the run and case IDs,
+the fixed test-history hash and the setting membership. It replays
+the existing scoring functions, including the mean over the saved
+random permutations. The Markdown contains the scores, cost and
+provenance. The JSON preserves exact APFD fractions, per-test labels,
+rankings, reasons and hashes of the inputs read.
+
+Early exclusions retain their measured evidence and reason. Cases
+that reached scoring with zero positives retain undefined scores.
+The pilot continues to use the provisional recall and timing cutoffs.
+
+Generate the report from the existing **TOY DATA** archive in WSL.
+
+```bash
+cd /home/ayush_yadav/mergelens
+archive="$PWD/.pytest_cache/p1-runtime-image/assembled-pilot-w30lp5ow/evidence"
+work=$(mktemp -d "$PWD/.pytest_cache/staged-report-XXXXXX")
+.venv/bin/python -B -m mergelens.report.case --archive "$archive" --output "$work/report"
+```
+
+The export of `assembled-pilot-w30lp5ow` under
+`.pytest_cache/p1-case-report/generated-report/` replayed two Setting A
+positives and three Setting B positives. A second export matched every
+report byte and the original archive hashes matched their pre-export
+values.
+
 ## Measured starting point
 
 The saved toy run completed 12 cases in **99.79 seconds**

@@ -45,6 +45,10 @@
   image passed the complete generated staged case
   `assembled-pilot-w30lp5ow` with two Setting A positives and three
   Setting B positives. [Runtime image assembly](environments.md#offline-runtime-image-assembly)
+- The pilot report exporter regenerated Markdown and JSON from
+  `assembled-pilot-w30lp5ow`. Repeat reports matched byte for byte,
+  and the source archive hashes matched their pre-export values.
+  [Case report procedure](next-steps-real-cases.md#report-a-completed-staged-case)
 
 ## Last verification
 
@@ -92,6 +96,7 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 3. Stage the approved case inputs under the working brief's timeboxes.
    Verify the expected regression node and explicit test paths, then use
    the offline pilot entry point to archive the result and evidence.
+   Export the case report from the completed archive.
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
@@ -99,6 +104,6 @@ artifact sources, P1 dependency snapshot handling, Setting A with
 source-only reverse patches, pinned snapshot and patch provenance,
 pilot cost measurement scope, offline pilot case inputs, offline
 dependency locks from local wheels, offline source wheel builds,
-the pinned toolchain for the generated native wheel, and offline
-image assembly from a verified lock.
-[Decision log](decision-log.md#agent-decided-offline-image-assembly-from-a-verified-lock)
+the pinned toolchain for the generated native wheel, offline
+image assembly from a verified lock, and staged archive reporting.
+[Decision log](decision-log.md#agent-decided-replay-reports-from-completed-staged-archives)

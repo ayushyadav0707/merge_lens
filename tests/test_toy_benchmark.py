@@ -537,7 +537,11 @@ def test_staged_report_rejects_inconsistent_archives(tmp_path, damage):
         path.write_text(json.dumps(orders))
     else:
         path = case.directory / "tests.jsonl"
-        path.write_text(path.read_text() + "\n")
+        lines = path.read_text().splitlines()
+        changed = json.loads(lines[0])
+        changed["duration_s"] += 0.25
+        lines[0] = json.dumps(changed)
+        path.write_text("\n".join(lines) + "\n")
     with pytest.raises(CaseReportError):
         write_case_report(case.directory, tmp_path / "invalid")
     assert not (tmp_path / "invalid").exists()

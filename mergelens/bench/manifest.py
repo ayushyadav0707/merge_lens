@@ -4,6 +4,7 @@ import json
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from fcntl import LOCK_EX, LOCK_SH, flock
+from io import BytesIO
 from os import SEEK_END
 from pathlib import Path
 from typing import BinaryIO, Literal
@@ -116,6 +117,11 @@ def _read_records(manifest: BinaryIO) -> Iterator[CaseRecord]:
         except (TypeError, ValueError, RecursionError) as error:
             raise ValueError(f"line {line_number}: {error}") from error
         yield record
+
+
+def parse_manifest_snapshot(contents: bytes) -> list[CaseRecord]:
+    """Read records from the same archive bytes used for provenance."""
+    return list(_read_records(BytesIO(contents)))
 
 
 def read_manifest(path: str | Path) -> list[CaseRecord]:
