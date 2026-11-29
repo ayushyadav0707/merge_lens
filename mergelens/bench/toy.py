@@ -105,6 +105,15 @@ def _write_json(path: Path, data) -> None:
     _write_text(path, json.dumps(data, allow_nan=False, indent=2) + "\n")
 
 
+def _case_artifact_bytes(directory: Path) -> int:
+    paths = [directory / name for name in (
+        "reproduction.json", "rank-inputs.json", "tests.jsonl", "labels.json", "exclusion.json",
+    )]
+    for folder in ("observations", "ordering"):
+        paths.extend((directory / folder).rglob("*"))
+    return sum(path.stat().st_size for path in paths if path.is_file())
+
+
 def _git(args: list[str], directory: Path, env: dict[str, str]) -> bytes:
     return subprocess.run(
         ["git", *args], cwd=directory, env=env, check=True, capture_output=True, timeout=30,
@@ -179,16 +188,21 @@ class _CaseRunner:
     def __init__(self, runner: SandboxRunner, image_id: str):
         self.runner = runner
         self.image_id = image_id
-        self.deadline = time.monotonic() + CASE_TIMEOUT
+        self.started_at = time.monotonic()
+        self.deadline = self.started_at + CASE_TIMEOUT
+        self.sandbox_elapsed_s = 0.0
 
     def run(self, command, repo, output, **kwargs):
-        left = self.deadline - time.monotonic()
+        started = time.monotonic()
+        left = self.deadline - started
         if left <= 0:
             raise CollectionError("timeout", "case reached its wall-clock limit")
         result = self.runner.run(command, repo, output, timeout_s=left, image=self.image_id, **kwargs)
+        elapsed_s = time.monotonic() - started
+        self.sandbox_elapsed_s += elapsed_s
         _write_json(output / "execution.json", {
             "command": command, "status": result.status.value, "returncode": result.returncode,
-            "stdout": result.stdout, "stderr": result.stderr,
+            "stdout": result.stdout, "stderr": result.stderr, "elapsed_s": elapsed_s,
         })
         return result
 
@@ -284,6 +298,16 @@ def run_case(runner: SandboxRunner, case: PreparedCase, run_id: str) -> CaseOutc
     except CollectionError as error:
         exclusion, details = error.reason, str(error)
         _write_json(directory / "exclusion.json", {"reason": exclusion, "details": details})
+    elapsed_s = time.monotonic() - timed.started_at
+    _write_json(directory / "case-evidence.json", {
+        "run_id": run_id,
+        "case_id": case.identity.case_id,
+        "status": "accepted" if exclusion is None else "excluded",
+        "exclusion_reason": exclusion,
+        "case_elapsed_s": elapsed_s,
+        "sandbox_elapsed_s": timed.sandbox_elapsed_s,
+        "artifact_bytes": _case_artifact_bytes(directory),
+    })
     return CaseOutcome(case, applied, baseline, records, label_counts, metrics, exclusion, details)
 
 

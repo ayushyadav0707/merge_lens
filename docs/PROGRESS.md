@@ -14,6 +14,12 @@
   receipt. Synthetic regressions under `.pytest_cache/p1-revision-proof/`
   verified rejection of changed inputs and wrong buggy source before
   their outcomes could be used. [Provenance decision](decision-log.md#agent-decided-pinned-pilot-snapshots-and-patch-provenance)
+- Per-command wall times and per-case cost receipts passed scripted
+  verification for accepted and excluded outcomes. **TOY DATA** run
+  `toy-case-cost-oo8kgdmq` completed case `toy-02` in 22.50 seconds with
+  22.37 seconds in the sandbox runner and 740,168 logical artifact bytes.
+  Its `smoke-result.json` is under `.pytest_cache/p1-revision-proof/`.
+  [Cost decision](decision-log.md#agent-decided-pilot-cost-measurement-scope)
 
 ## Last verification
 
@@ -65,5 +71,6 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
 artifact sources, P1 dependency snapshot handling, Setting A with
-source-only reverse patches, and pinned snapshot and patch provenance.
-[Decision log](decision-log.md#agent-decided-pinned-pilot-snapshots-and-patch-provenance)
+source-only reverse patches, pinned snapshot and patch provenance,
+and pilot cost measurement scope.
+[Decision log](decision-log.md#agent-decided-pilot-cost-measurement-scope)

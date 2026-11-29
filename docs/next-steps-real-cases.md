@@ -53,10 +53,25 @@ pinned case.
 
 ## Per-case timebox and exclusions
 
-- [ ] Pin the case ID, dataset revision, commit pair, environment and attempt ID before building. Start a 15-minute wall-clock timer when per-case dependency installation begins inside the approved image build. Preserve the elapsed time, build logs and stop reason.
+- [ ] Pin the case ID, dataset revision, commit pair, environment and attempt ID before building. Apply the working brief's 60-minute setup limit and count up to 15 minutes of cumulative dependency installation within it. Preserve the elapsed time, build logs and stop reason.
 - [ ] Stop installation at the cap and record `timeout`. Record a build or install failure before the cap as `install failed`. Append an excluded manifest row with the known provenance and nulls for unmeasured fields, including the patch result and test counts when neither step ran.
 - [ ] Keep the existing 30-minute sandbox budget for the subsequent case run. Record reverse application failure as `patch did not apply`, unstable suites as `suite unstable`, cases with no qualifying failure as `no failing test`, and case-run timeouts as `timeout`. Link the diagnostic logs and save the rankings before collecting changed outcomes.
 - [ ] Preserve excluded attempts and their logs. Record any approved replacement or corrected rerun under a new run ID.
+
+## Cost evidence
+
+Each sandbox execution receipt records wall time in seconds, including
+runner staging and cleanup. The case receipt `case-evidence.json` links
+the outcome, elapsed case time, sum of sandbox command times, and saved
+artifact bytes to the case and run IDs. The case elapsed time covers the
+pipeline through scoring or exclusion. It uses a monotonic clock.
+
+Artifact bytes are logical file sizes in `observations/`, `ordering/`,
+and the saved reproduction, rank-input, history, label and exclusion files
+present when the case receipt is written. Any diagnostic history added
+during later run archiving is outside this count. For the pilot, measure setup,
+installation, image storage and peak scratch separately. The generated
+case receipts leave those measurements pending.
 
 ## Measured starting point
 

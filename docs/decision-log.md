@@ -1,6 +1,22 @@
 
 # Decision log
 
+## AGENT-DECIDED Pilot cost measurement scope
+
+- Date — 29 November 2026
+- Decision — Measure command and case wall times with a monotonic clock.
+  Count logical bytes of the saved case artifacts when the case completes.
+  Keep these measurements in execution and case evidence receipts.
+  Measure installation, setup, image storage and peak scratch separately.
+- Evidence — Scripted accepted and excluded cases verified the time and
+  byte accounting. The live **TOY DATA** run `toy-case-cost-oo8kgdmq`
+  exercised the receipts through SandboxRunner. [Cost evidence](next-steps-real-cases.md#cost-evidence)
+- Alternatives considered — Use only the full-run start and end times
+  or include the Git and sandbox staging directories in artifact size.
+- What would change this decision — A later reporting requirement for
+  allocated disk blocks or temporary storage high-water measurements.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Pinned pilot snapshots and patch provenance
 
 - Date — 29 November 2026
