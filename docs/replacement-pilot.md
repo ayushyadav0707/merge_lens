@@ -79,6 +79,21 @@ historical package requirements, and original parser failure.
 preparation. Live reproduction, regression collection and per-setting
 labels remain pending along with a pinned offline case environment.
 
+## Environment preparation
+
+The pinned CI installs `.[d]`, including the BlackD test dependencies.
+Resolve those dependencies for Python 3.8.3 and replay the verified
+wheel lock before assembling the case image.
+
+Black imports `_black_version`, which the upstream build generates via
+setuptools-scm. The Git snapshot lacks that generated file. Record how
+the offline build supplies it and verify within the sandbox that Black
+loads from `/repo/src`, so the fixed and reversed runs exercise their
+respective source trees. The same smoke check should confirm that pytest
+collects the exact expected regression node.
+[Pinned packaging configuration](https://github.com/psf/black/blob/2471b9256d9d9dfea1124d20072201693b9b0865/setup.py) ·
+[Offline dependency workflow](environments.md#offline-case-dependency-locks)
+
 ## Gate potential
 
 The current PyBugHive catalogue lists 38 Black and 11 Poetry issues.
