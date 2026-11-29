@@ -196,6 +196,41 @@ def test_source_archive_hash_is_checked_before_loading_build_tools(tmp_path, mon
         case_wheels.build(tmp_path / "wheels", tmp_path, "image", "fixture-1.0.zip", "0" * 64)
 
 
+@pytest.mark.parametrize("change", [None, "manifest", "bytes", "extra", "permissions", "symlink"])
+def test_native_toolchain_pin_covers_all_compiler_files(tmp_path, change):
+    from scripts.case_wheels import LockError, verify_toolchain
+
+    toolchain = tmp_path / "toolchain"
+    compiler = toolchain / "bin/cc"
+    compiler.parent.mkdir(parents=True)
+    compiler.write_text("generated compiler fixture\n")
+    compiler.chmod(0o755)
+    manifest = toolchain / "toolchain.json"
+    manifest.write_text(json.dumps({
+        "version": 1,
+        "files": {"bin/cc": {"sha256": sha(compiler.read_bytes()), "executable": True}},
+    }))
+    digest = sha(manifest.read_bytes())
+    if change is None:
+        assert verify_toolchain(toolchain, digest) == compiler
+        return
+    if change == "manifest":
+        manifest.write_text("{}")
+    elif change == "bytes":
+        compiler.write_text("wrong compiler\n")
+    elif change == "extra":
+        (toolchain / "unlisted").touch()
+    elif change == "permissions":
+        compiler.chmod(0o644)
+    else:
+        other = tmp_path / "other"
+        other.write_bytes(compiler.read_bytes())
+        compiler.unlink()
+        compiler.symlink_to(other)
+    with pytest.raises(LockError, match="toolchain|Toolchain"):
+        verify_toolchain(toolchain, digest)
+
+
 def generated_wheel(directory, name, version, requirements=(), module_contents=None):
     module = name.replace("-", "_")
     stem = f"{module}-{version}"
