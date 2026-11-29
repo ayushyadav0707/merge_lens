@@ -36,6 +36,7 @@ class StagedCase:
     buggy_reference: Path
     patch: Path
     required_test_files: tuple[str, ...] = ()
+    suite_modules: tuple[str, ...] = ()
     preserve_test_files: tuple[str, ...] = ()
     analysis_fixtures: tuple[str, ...] = ()
     preserve_test_data: tuple[tuple[str, tuple[str, ...]], ...] = ()
@@ -112,7 +113,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str, *, frozen: bo
     label_counts, metrics = {}, {}
     ranking_elapsed = None
     exclusion, details = None, ""
-    expected_test_files = set(case.required_test_files) | set(case.preserve_test_files)
+    expected_test_files = set(case.required_test_files) | set(case.preserve_test_files) | set(case.suite_modules)
     data_files = dict(case.preserve_test_data)
     links = frozenset(case.documentation_symlinks)
     fixed_only_tests = frozenset(test for tests in data_files.values() for test in tests)
@@ -152,10 +153,10 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str, *, frozen: bo
             if not scope:
                 raise CollectionError("suite unstable", "No changed Python files for a scoped coverage export")
         fixed_runs = [
-            collect_observations(timed, case.fixed, observations / f"baseline-{index}")
+            collect_observations(timed, case.fixed, observations / f"baseline-{index}", modules=case.suite_modules)
             for index in range(1, 4)
         ]
-        collection = collect_fixed(timed, case.fixed, observations, include_paths=scope)
+        collection = collect_fixed(timed, case.fixed, observations, include_paths=scope, modules=case.suite_modules)
         for run in (*fixed_runs, collection.observations):
             collected_files = {test.partition("::")[0] for test in run}
             missing = expected_test_files - collected_files
@@ -206,6 +207,8 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str, *, frozen: bo
             reproduction["verified_relative_documentation_links"] = sorted(links)
         if scope:
             reproduction["coverage_scope"] = list(scope)
+        if case.suite_modules:
+            reproduction["suite_modules"] = list(case.suite_modules)
         if fixtures:
             reproduction["analysis_fixtures"] = sorted(fixtures)
         _write_json(directory / "reproduction.json", reproduction)

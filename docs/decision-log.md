@@ -54,6 +54,13 @@
 - Alternatives — spaCy has an accessible archive but cannot support the
   sample size on its own. A pandas scratch install exhausted the 64 MiB
   mount. Retry with the existing offline, hash-checked image recipe.
+- Compiler base — Use Docker Official Image `python:3.7.17-bullseye`
+  for native compilation, linux/amd64 manifest
+  `sha256:47287d2f807e18545ef0c10941cc884835970fc9da43debabad1461b2782adde`.
+  The compiler probe confirmed that the slim variant has no GCC or
+  binutils. Keep CPython, NumPy and Cython pins and build the extensions
+  within the same runtime sandbox with the full image.
+  [Pinned compiler image](https://hub.docker.com/layers/library/python/3.7.17-bullseye/images/sha256-47287d2f807e18545ef0c10941cc884835970fc9da43debabad1461b2782adde)
 - Owner confirmation or override — Pending. Continue under the explicit
   instruction to enroll pandas.
 

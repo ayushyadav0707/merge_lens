@@ -14,6 +14,7 @@ def test_benchmark_command_resolves_manifest_paths_and_fixture_consumers(tmp_pat
         "repository": "git", "fixed": "fixed", "buggy_reference": "buggy",
         "patch": "forward.patch", "lockfile": "requirements.lock",
         "preserve_test_data": {"tests/data.txt": ["tests/test_data.py::test_data"]},
+        "suite_modules": ["tests/test_data.py"],
         "coverage_for_changed_python": True,
     }), encoding="utf-8")
     case, lockfile = read_case_inputs(config, tmp_path / "run")
@@ -21,4 +22,5 @@ def test_benchmark_command_resolves_manifest_paths_and_fixture_consumers(tmp_pat
     assert case.repository == tmp_path / "git" and case.patch == tmp_path / "forward.patch"
     assert lockfile == tmp_path / "requirements.lock"
     assert case.preserve_test_data == (("tests/data.txt", ("tests/test_data.py::test_data",)),)
+    assert case.suite_modules == ("tests/test_data.py",)
     assert case.coverage_for_changed_python is True

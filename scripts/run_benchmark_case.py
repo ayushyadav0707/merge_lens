@@ -40,7 +40,8 @@ def read_case_inputs(config: Path, output: Path) -> tuple[StagedCase, Path]:
             raise ValueError(f"Expected a path for {name}")
         paths[name] = (config.parent / value).resolve()
     lockfile = paths.pop("lockfile")
-    for name in ("required_test_files", "preserve_test_files", "analysis_fixtures", "documentation_symlinks"):
+    for name in ("required_test_files", "suite_modules", "preserve_test_files", "analysis_fixtures",
+                 "documentation_symlinks"):
         if name in payload:
             payload[name] = _paths(payload[name])
     if "preserve_test_data" in payload:
@@ -65,6 +66,23 @@ def _assert_new_case(identity: CaseIdentity) -> None:
         raise ValueError("The case has prior gate or pilot evidence and cannot enter the confirmatory cohort")
 
 
+def _assert_pinned_suite(case: StagedCase) -> None:
+    if not case.suite_modules:
+        return
+    queue = _object((ROOT / "reports/post-gate-2026-11-29/queue.json").read_bytes())
+    identity = case.identity
+    for project in queue["projects"]:
+        if (project["project"], project["source_revision"]) != (identity.project, identity.source_revision):
+            continue
+        for entry in project["cases"]:
+            if identity.case_id != f"{identity.project}-{entry['issue']}":
+                continue
+            fix = {"fixed_commit": identity.fixed_commit, "fix_parents": [identity.buggy_commit]}
+            if entry.get("fixes") == [fix] and list(case.suite_modules) == entry.get("publisher_pytest_modules"):
+                return
+    raise ValueError("Suite modules must match the publisher-pinned test scope for this case")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path, help="JSON with source pins, image, lock and case paths")
@@ -75,6 +93,7 @@ def main() -> int:
     try:
         case, lockfile = read_case_inputs(args.config, args.output)
         _assert_new_case(case.identity)
+        _assert_pinned_suite(case)
         case_directory, report_directory = args.output.resolve(), args.report.resolve()
         if args.report.exists() or args.report.is_symlink() or (
             case_directory.is_relative_to(report_directory) or report_directory.is_relative_to(case_directory)

@@ -99,8 +99,14 @@ def collect_observations(
     output: Path,
     *,
     tests: tuple[str, ...] | None = None,
+    modules: tuple[str, ...] = (),
     coverage: bool = False,
 ) -> dict[str, Observation]:
+    if modules and (tests is not None or len(set(modules)) != len(modules)):
+        raise CollectionError("suite unstable", "Select unique suite modules or exact node IDs")
+    for module in modules:
+        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py", module):
+            raise CollectionError("suite unstable", f"Invalid pytest module path: {module!r}")
     if tests == ():
         return {}
     artifacts = ["tests.json"]
@@ -108,13 +114,17 @@ def collect_observations(
     if coverage:
         artifacts.append(".coverage")
         command.extend(["--cov=.", "--cov-context=test", "--cov-report="])
-    if tests is not None:
+    if modules:
+        command.extend(["--", *modules])
+    elif tests is not None:
         command.extend(["--", *tests])
     result = runner.run(command, repository, output, artifacts=artifacts)
     _execution_ok(result, {0, 1})
     observations = _observations(output / "tests.json")
     if not observations or (tests is not None and set(tests) != set(observations)):
         raise CollectionError("suite unstable", "pytest did not report the expected set of tests")
+    if modules and {node.split("::", 1)[0] for node in observations} != set(modules):
+        raise CollectionError("suite unstable", "pytest did not report the pinned suite modules")
     return observations
 
 
@@ -159,14 +169,15 @@ def _coverage_contexts(payload: dict, test_ids: Iterable[str]) -> dict[str, dict
 
 
 def collect_fixed(
-    runner: SandboxRunner, repository: Path, output: Path, *, include_paths: tuple[str, ...] = (),
+    runner: SandboxRunner, repository: Path, output: Path, *,
+    include_paths: tuple[str, ...] = (), modules: tuple[str, ...] = (),
 ) -> FixedCollection:
     for name in include_paths:
         path = PurePosixPath(name)
         if not re.fullmatch(r"[A-Za-z0-9_./ -]+", name) or path.is_absolute() or ".." in path.parts:
             raise CollectionError("suite unstable", f"Invalid coverage export path: {name!r}")
     raw = output / "fixed-tests"
-    observations = collect_observations(runner, repository, raw, coverage=True)
+    observations = collect_observations(runner, repository, raw, coverage=True, modules=modules)
     if not (raw / ".coverage").is_file():
         raise CollectionError("suite unstable", "pytest-cov did not emit its coverage database")
     exported = output / "coverage"

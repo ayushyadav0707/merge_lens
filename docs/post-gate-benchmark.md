@@ -44,6 +44,11 @@ The first pandas entry is #13509. Its fixed commit is
 `e31f981d23c932c1679e7a893b01d7f6d936af5a`, with parent
 `042b6f00ad691345812e61bb7e86e52476805602`. The publisher's
 regression suite is `pandas/tests/indexing/test_floats.py`.
+Pandas case configurations set `suite_modules` to the publisher's
+pinned pytest modules. The command checks exact queue membership and
+test scope, and the archive names the scope used for scoring. Checkout
+metrics apply to Black and Poetry. Pandas metrics apply to the modules
+named in each case report. [Deviation log](deviations.md)
 
 ## Replay a baseline checkpoint
 

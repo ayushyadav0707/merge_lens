@@ -48,6 +48,9 @@ def _replay_settings(read, run: RunRecord, case: CaseRecord) -> dict:
     if any(test.case_id != case.case_id for test in tests):
         raise CaseReportError("Test history contains another case")
     stable = {test.test_id: test for test in tests if test.stable}
+    scope = _object(read("reproduction.json")).get("suite_modules", [])
+    if scope and {test.test_id.split("::", 1)[0] for test in tests} != set(scope):
+        raise CaseReportError("Saved test IDs disagree with the pinned suite modules")
     if len(stable) != case.stable_count or set(labels) != set(_SETTINGS):
         raise CaseReportError("Archived settings or stable test count disagree with the manifest")
 
@@ -191,6 +194,9 @@ def _markdown(report: dict) -> str:
         lines.extend([f"Exclusion **{case['exclusion_reason']}**. {_inline(report['exclusion_detail'])}", ""])
     if report["reproduction"] is not None:
         lines.extend([f"Applied patch SHA-256 `{report['reproduction']['patch_sha256']}`.", ""])
+        if modules := report["reproduction"].get("suite_modules"):
+            lines.extend(["Suite scope includes these publisher-pinned test modules.", "",
+                          *(f"- `{_inline(module)}`" for module in modules), ""])
     if run["plan_hash"] is not None:
         lines.extend([f"Frozen analysis plan SHA-256 `{run['plan_hash']}`.", ""])
         if cost.get("ranking_overhead") is not None:

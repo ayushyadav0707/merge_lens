@@ -8,7 +8,8 @@ from mergelens.runner import SandboxResult, SandboxStatus
 
 
 @pytest.mark.parametrize("include_paths", [(), ("pkg.py",)])
-def test_collects_exact_node_ids_durations_and_contexts(tmp_path, include_paths):
+@pytest.mark.parametrize("modules", [(), ("tests/test_example.py",)])
+def test_collects_exact_node_ids_durations_and_contexts(tmp_path, include_paths, modules):
     repository = tmp_path / "fixed"
     repository.mkdir()
     node = "tests/test_example.py::TestThing::test_case[odd|name]"
@@ -27,6 +28,8 @@ def test_collects_exact_node_ids_durations_and_contexts(tmp_path, include_paths)
                 }))
                 (output / ".coverage").write_bytes(b"raw database")
                 assert "--cov-context=test" in command
+                if modules:
+                    assert command[-2:] == ["--", "tests/test_example.py"]
             else:
                 assert kwargs["inputs"][".coverage"].read_bytes() == b"raw database"
                 expected = ["coverage", "json", "--show-contexts", "-o", "/scratch/coverage.json"]
@@ -40,6 +43,8 @@ def test_collects_exact_node_ids_durations_and_contexts(tmp_path, include_paths)
             return SandboxResult(SandboxStatus.COMPLETED, 0, "", "")
 
     options = {"include_paths": include_paths} if include_paths else {}
+    if modules:
+        options["modules"] = modules
     collection = collect_fixed(Runner(), repository, tmp_path, **options)
     assert [command[0] for command in calls] == ["pytest", "coverage"]
     assert collection.observations[node].duration_s == 0.4

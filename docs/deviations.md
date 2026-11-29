@@ -25,4 +25,14 @@
   frozen test-ID rule. Retries reuse the same case definitions and publish
   under new run IDs. Preliminary results do not guide enrollment or analysis.
 
+- **pandas suite scope.** Repository-root collection for #13509 at
+  `study-pandas-13509-r3-20261129` stopped on documentation and
+  benchmark imports and a Python 2 script. The publisher had already
+  specified the regression modules in the pinned queue. Use those
+  modules as the pandas per-case suite for all fixed measurements,
+  ranking and reversed scoring. No reversed results were available
+  when recording this scope. Report the scope on each case and count
+  module-scoped versus checkout-wide cases in pooled summaries.
+  [Project decision](decision-log.md#agent-decided-pandas-as-third-project)
+
 [Gate memo](gates/gate-memo.md) · [Frozen plan](analysis-plan.md)

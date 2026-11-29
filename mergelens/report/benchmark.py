@@ -50,11 +50,13 @@ def _setting(attempts, name):
 
 def _group(attempts):
     accepted = [row for row in attempts if row["case"]["status"] == "accepted"]
+    scoped = [row for row in accepted if (row.get("reproduction") or {}).get("suite_modules")]
     costs = [row["cost"] for row in attempts if "ranking_overhead" in row["cost"]]
     overhead = [row["ranking_overhead"] for row in costs if row["ranking_overhead"] is not None]
     return {
         "runs": [row["source_run"]["run_id"] for row in attempts],
         "accepted": len(accepted),
+        "accepted_scope_counts": {"publisher_modules": len(scoped), "checkout": len(accepted) - len(scoped)},
         "excluded": [row["case"] for row in attempts if row["case"]["status"] == "excluded"],
         "settings": {setting: _setting(attempts, setting) for setting in ("A", "B")},
         "ranking_overhead": _interval(overhead),
