@@ -1,7 +1,10 @@
 """Read a local Git diff using the line coordinates of committed base coverage."""
 
 import ast
+import hashlib
+import os
 import re
+import stat
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -11,7 +14,7 @@ from mergelens.bench.reproduce import git_environment
 
 
 class RevisionError(ValueError):
-    """A local repository or revision could not be used for ranking."""
+    """A local repository or revision could not be verified or analyzed."""
 
 
 @dataclass(frozen=True)
@@ -19,6 +22,9 @@ class RevisionChange:
     base_commit: str
     head_commit: str
     change: Change
+
+
+type RevisionFiles = dict[str, tuple[bool, str]]
 
 
 def _git_directory(repository: Path) -> Path:
@@ -77,14 +83,73 @@ def resolve_revision(repository: Path, revision: str) -> str:
     return _resolve(_git_directory(repository), revision)
 
 
-def _base_trees(directory: Path, commit: str) -> dict[str, ast.Module]:
-    trees = {}
+def _tree_entries(directory: Path, commit: str):
     listing = _git(directory, "ls-tree", "-r", "-z", "--full-tree", commit, "--")
     for entry in listing.split(b"\0"):
-        if not entry:
-            continue
-        metadata, name = entry.split(b"\t", 1)
-        mode, kind, object_id = metadata.split()
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            mode, kind, object_id = metadata.split()
+            yield mode, kind, object_id, name
+
+
+def revision_files(repository: Path, commit: str) -> RevisionFiles:
+    """Read regular files and modes at a pinned local commit."""
+    directory = _git_directory(repository)
+    if _resolve(directory, commit) != commit:
+        raise RevisionError("Snapshot verification requires an exact commit ID")
+    files = {}
+    for mode, kind, object_id, name in _tree_entries(directory, commit):
+        path = os.fsdecode(name)
+        if kind != b"blob" or mode not in {b"100644", b"100755"}:
+            raise RevisionError(f"Unsupported Git tree entry {path!r}")
+        files[path] = (mode == b"100755", object_id.decode("ascii"))
+    return files
+
+
+def verify_snapshot(
+    snapshot: Path, files: RevisionFiles, *, alternates: RevisionFiles | None = None,
+) -> list[str]:
+    """Check snapshot bytes and modes and return any permitted alternate paths used."""
+    if snapshot.is_symlink() or not snapshot.is_dir():
+        raise RevisionError(f"Expected a snapshot directory: {snapshot}")
+    alternates = alternates or {}
+    directories = {
+        parent.as_posix() for name in files.keys() | alternates.keys() for parent in PurePosixPath(name).parents
+    }
+    seen, preserved = set(), []
+    pending = [snapshot]
+    while pending:
+        for path in pending.pop().iterdir():
+            name = path.relative_to(snapshot).as_posix()
+            mode = path.lstat().st_mode
+            if stat.S_ISDIR(mode) and name in directories:
+                pending.append(path)
+                continue
+            expected = files.get(name)
+            alternate = alternates.get(name)
+            target = expected or alternate
+            if target is None or not stat.S_ISREG(mode):
+                raise RevisionError(f"Unexpected snapshot entry {name!r}")
+            with path.open("rb") as source:
+                size = os.fstat(source.fileno()).st_size
+                digest = hashlib.sha1() if len(target[1]) == 40 else hashlib.sha256()
+                digest.update(f"blob {size}\0".encode("ascii"))
+                hashlib.file_digest(source, lambda: digest)
+            observed = (bool(mode & stat.S_IXUSR), digest.hexdigest())
+            if observed != expected:
+                if observed != alternate:
+                    raise RevisionError(f"Snapshot entry differs from the pinned revision: {name!r}")
+                preserved.append(name)
+            seen.add(name)
+    missing = files.keys() - seen
+    if missing:
+        raise RevisionError(f"Snapshot is missing tracked file {min(missing)!r}")
+    return sorted(preserved)
+
+
+def _base_trees(directory: Path, commit: str) -> dict[str, ast.Module]:
+    trees = {}
+    for mode, kind, object_id, name in _tree_entries(directory, commit):
         if kind != b"blob" or mode not in {b"100644", b"100755"} or not name.endswith(b".py"):
             continue
         file = PurePosixPath(name.decode("utf-8"))

@@ -1,6 +1,29 @@
 
 # Decision log
 
+## AGENT-DECIDED Pinned pilot snapshots and patch provenance
+
+- Date — 29 November 2026
+- Decision — Before sandbox execution, compare both staged snapshots
+  against the pinned Git trees. Check the file inventory, raw blob
+  hashes and executable bits. After reversal, require the buggy tree
+  with permitted fixed bytes only at explicitly listed test modules.
+  Use one captured patch for application, ranking and the SHA-256 in
+  `reproduction.json`. Record the fixed test paths preserved by reversal.
+- Evidence — Generated regressions in `.pytest_cache/p1-revision-proof/`
+  showed that changed snapshots entered the sandbox and a patch that
+  produced a different source tree reached changed test collection.
+  The focused suite confirmed the new checks, including rejection
+  before ranking when Git applied the patch but the resulting tree
+  differed. [Pilot readiness](next-steps-real-cases.md#revision-verification)
+- Alternatives considered — Trust the checkout's HEAD or trust Git's
+  patch-apply verdict. An alternative based on all patch paths would
+  miss production changes absent from an incomplete patch.
+- What would change this decision — A supported case requiring an
+  explicit materialization policy for links, submodules or transformed
+  blobs, or an approved test allowlist that includes shared test resources.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Setting A with source-only reverse patches
 
 - Date — 29 November 2026

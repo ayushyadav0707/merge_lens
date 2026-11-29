@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from mergelens.analysis import describe_reverse_change
+from mergelens.analysis.revisions import RevisionError, revision_files, verify_snapshot
 from mergelens.bench.adapters import ToyAdapter
 from mergelens.bench.collection import CollectionError, collect_fixed, collect_observations
 from mergelens.bench.labelling import Baseline, calibrate, classify, label_reversed, stage_label_checkout
@@ -205,23 +206,50 @@ def run_case(runner: SandboxRunner, case: PreparedCase, run_id: str) -> CaseOutc
     label_counts, metrics = {}, {}
     exclusion, details = None, ""
     try:
+        try:
+            repository = directory / "git"
+            fixed_files = revision_files(repository, case.identity.fixed_commit)
+            buggy_files = revision_files(repository, case.identity.buggy_commit)
+            verify_snapshot(case.fixed, fixed_files)
+            verify_snapshot(case.buggy_reference, buggy_files)
+            patch = case.patch.read_bytes()
+        except (RevisionError, OSError) as error:
+            raise CollectionError("suite unstable", f"could not verify case inputs: {error}") from error
         fixed_runs = [
             collect_observations(timed, case.fixed, observations / f"baseline-{index}")
             for index in range(1, 4)
         ]
         collection = collect_fixed(timed, case.fixed, observations)
         reversed_source = directory / "reversed"
-        reproduced = reproduce(case.fixed, case.patch, reversed_source)
+        reproduced = reproduce(case.fixed, patch, reversed_source)
         applied = reproduced.applied
         if not applied:
             raise CollectionError("patch did not apply", reproduced.details)
+        # A source-only patch may leave original fixed test modules in place.
+        test_ids = (*case.spec.preexisting_tests, case.spec.probe_id)
+        test_paths = {test.partition("::")[0] for test in test_ids}
+        fixed_tests = {path: fixed_files[path] for path in test_paths & fixed_files.keys()}
+        try:
+            preserved = verify_snapshot(reversed_source, buggy_files, alternates=fixed_tests)
+        except (RevisionError, OSError) as error:
+            raise CollectionError(
+                "patch did not apply", f"reverse patch did not reproduce the buggy commit: {error}",
+            ) from error
+        _write_json(directory / "reproduction.json", {
+            "run_id": run_id,
+            "case_id": case.identity.case_id,
+            "fixed_commit": case.identity.fixed_commit,
+            "buggy_commit": case.identity.buggy_commit,
+            "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            "preserved_fixed_test_paths": preserved,
+        })
         baseline = classify(case.identity.case_id, fixed_runs, case.fixed, case.buggy_reference)
         records = baseline.records
         if not baseline.stable:
             raise CollectionError("suite unstable", "the case has no stable tests")
         records = calibrate(baseline, collection.observations)
         save_benchmark_inputs(directory, case.identity.fixed_commit, records)
-        change = describe_reverse_change(case.fixed, case.patch.read_text(encoding="utf-8"))
+        change = describe_reverse_change(case.fixed, patch.decode("utf-8"))
         signals = {
             record.test_id: RankingTest(record, collection.lines[record.test_id])
             for record in records if record.stable

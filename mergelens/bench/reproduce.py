@@ -37,9 +37,9 @@ def git_environment() -> dict[str, str]:
     return env | {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull}
 
 
-def reproduce(fixed: Path, fix_patch: Path, destination: Path) -> Reproduction:
+def reproduce(fixed: Path, fix_patch: Path | bytes, destination: Path) -> Reproduction:
     fixed = fixed.resolve(strict=True)
-    fix_patch = fix_patch.resolve(strict=True)
+    patch = fix_patch.read_bytes() if isinstance(fix_patch, Path) else fix_patch
     destination = destination.resolve()
     if destination.is_relative_to(fixed) or fixed.is_relative_to(destination):
         raise ValueError("fixed and reverse-patched directories must be disjoint")
@@ -54,12 +54,11 @@ def reproduce(fixed: Path, fix_patch: Path, destination: Path) -> Reproduction:
         env = git_environment() | {"GIT_CEILING_DIRECTORIES": str(tree.parent)}
         for check in (["--check"], []):
             result = subprocess.run(
-                ["git", "apply", "--reverse", *check, "--", str(fix_patch)],
-                cwd=tree, env=env, capture_output=True, text=True, encoding="utf-8",
-                errors="replace", timeout=30,
+                ["git", "apply", "--reverse", *check, "--", "-"],
+                cwd=tree, env=env, input=patch, capture_output=True, timeout=30,
             )
             if result.returncode:
-                return Reproduction(False, result.stderr.strip())
+                return Reproduction(False, result.stderr.decode("utf-8", "replace").strip())
         tree.rename(destination)
     return Reproduction(True, "")
 

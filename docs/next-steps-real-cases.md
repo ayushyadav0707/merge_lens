@@ -29,6 +29,28 @@ adapter.
 | Python, dependencies and build inputs | **UNVERIFIED** — How the dataset records Python versions, requirements, locking inputs, OS packages, and build steps. Compute the lock hash from the actual pinned inputs and record the built image ID. |
 | Test commands and test targets | **UNVERIFIED** — How test instructions, node IDs, and fixed versus buggy test changes are represented. Generate stability and failure observations in the MergeLens runner. |
 
+## Revision verification
+
+The generated case path now checks the fixed and buggy snapshots against
+the full commit IDs in the local Git store before starting the sandbox.
+Stage raw regular files outside the Git metadata directory. Match the
+pinned inventory, file contents and executable bits. The check rejects
+extra files, absent files, symlinks and unsupported Git tree entries.
+Keep the staged directories private for the duration of the run. The
+check compares their contents when performed.
+
+A clean Git application can still produce the wrong revision. Verify the
+reversed tree before rankings are saved. When deliberate source-only
+reversal leaves fixed test files behind, allow only explicitly identified
+test modules whose bytes and executable mode match their fixed commits.
+Record the source-only scope in `reproduction.json` through its patch
+SHA-256 and list of preserved fixed test paths. A failed comparison
+records `patch did not apply` and its diagnostic. If Git itself applied
+the patch, the manifest retains that fact in `reverse_patch_applies`.
+The toy adapter derives its allowed paths from its generated test
+inventory. A real adapter must establish the allowed paths for its own
+pinned case.
+
 ## Per-case timebox and exclusions
 
 - [ ] Pin the case ID, dataset revision, commit pair, environment and attempt ID before building. Start a 15-minute wall-clock timer when per-case dependency installation begins inside the approved image build. Preserve the elapsed time, build logs and stop reason.

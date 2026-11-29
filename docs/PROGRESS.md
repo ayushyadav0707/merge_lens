@@ -10,6 +10,10 @@
   **TOY DATA** smoke `source-only-docker-nyu00h0l`. The live smoke
   reproduced one positive in Setting A and two in Setting B. Its receipt
   is under `.pytest_cache/p1-legacy-5isb3xal/`. [Setting A decision](decision-log.md#agent-decided-setting-a-with-source-only-reverse-patches)
+- P1 preparation added pinned snapshot checks and a reverse patch
+  receipt. Synthetic regressions under `.pytest_cache/p1-revision-proof/`
+  verified rejection of changed inputs and wrong buggy source before
+  their outcomes could be used. [Provenance decision](decision-log.md#agent-decided-pinned-pilot-snapshots-and-patch-provenance)
 
 ## Last verification
 
@@ -54,12 +58,12 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
    compatibility decisions and build the case image from a
    platform-specific artifact lock.
 3. Run the P1 protocol for FastAPI bug 4 with the working brief's
-   timeboxes and verify both revision snapshots against their expected
-   commits. Preserve either the accepted result or the exclusion and its
-   evidence.
+   timeboxes. Use the snapshot and reverse patch checks with the case's
+   pinned commits and explicit test paths. Preserve either the accepted
+   result or the exclusion and its evidence.
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
-artifact sources, P1 dependency snapshot handling, and Setting A with
-source-only reverse patches.
-[Decision log](decision-log.md#agent-decided-setting-a-with-source-only-reverse-patches)
+artifact sources, P1 dependency snapshot handling, Setting A with
+source-only reverse patches, and pinned snapshot and patch provenance.
+[Decision log](decision-log.md#agent-decided-pinned-pilot-snapshots-and-patch-provenance)
