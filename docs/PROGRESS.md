@@ -14,11 +14,12 @@
 ## Last verification
 
 On 29 November 2026, `bash scripts/verify_all.sh` at
-`7ea7af2ccef50922dcca9ca3b67a1349208a3025` ended in `VERIFIED`.
-There were 319 default test passes, 4 live Docker test passes, and 103
-mutation checks caught. The verifier reported zero skips, a clean tree,
-and no remaining MergeLens containers. The log is
-`.pytest_cache/p0-e185bd3/verify-after-p0-7ea7af2.log`.
+`81f6d00ed9bc94c1ff4bffba494aff6d48d1e757` ended in `VERIFIED`.
+There were 320 default test passes, 4 live Docker test passes, and 104
+mutation checks caught, including the new Setting A regression. The
+verifier reported zero skips, a clean tree, and no remaining MergeLens
+containers. The log is
+`.pytest_cache/p1-legacy-5isb3xal/verify-after-source-only-81f6d00.log`.
 
 `bash scripts/preflight.sh` at `e185bd3f7b278f1c516cec5ea05cd36a0305331f`
 ended in `READY`. It
