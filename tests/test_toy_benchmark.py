@@ -395,6 +395,47 @@ def test_staged_pilot_records_the_case_outcome_without_toy_metadata(tmp_path, po
         run_staged_pilot(runner, case, run_id="duplicate-output", revision=REVISION, lockfile=lockfile)
 
 
+def test_confirmatory_case_binds_exact_plan_and_replays_relative_cutoffs(tmp_path):
+    from mergelens.bench.pilot import run_staged_benchmark
+    from mergelens.bench.records import RunRecord, read_records
+    from mergelens.report.case import CaseReportError, write_case_report
+
+    plan = Path(__file__).resolve().parents[1] / "docs/analysis-plan.md"
+    source, case, lockfile = staged_fixture(tmp_path)
+    runner = ScriptedRunner(replace(source, directory=case.directory))
+    outcome = run_staged_benchmark(runner, case, run_id="planned-fixture", revision=REVISION,
+                                   lockfile=lockfile, planfile=plan)
+    [run] = read_records(case.directory / "run.jsonl", RunRecord)
+    assert run.plan_hash == hashlib.sha256(plan.read_bytes()).hexdigest()
+    assert (case.directory / "analysis-plan.md").read_bytes() == plan.read_bytes()
+    report = write_case_report(case.directory, tmp_path / "report")
+    payload = json.loads((report / "report.json").read_bytes())
+    assert payload["cutoffs"]["provisional"] is False
+    assert payload["cutoffs"]["by_setting"]["B"]["k"] == 2
+    assert payload["source_run"]["plan_hash"] == run.plan_hash
+    assert payload["settings"]["B"]["rankers"]["coverage-based"]["metrics"]["recall_at_k"] == (
+        outcome.metrics["B"]["coverage-based"].recall_at_k
+    )
+    assert payload["cost"]["ranking_elapsed_s"] >= 0
+    (case.directory / "analysis-plan.md").write_bytes(b"altered archived plan")
+    with pytest.raises(CaseReportError, match="plan.*hash"):
+        write_case_report(case.directory, tmp_path / "tampered-report")
+
+
+def test_confirmatory_case_rejects_changed_plan_before_running(tmp_path):
+    from mergelens.bench.pilot import run_staged_benchmark
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    runner = ScriptedRunner(replace(source, directory=case.directory))
+    planfile = tmp_path / "analysis-plan.md"
+    planfile.write_text("Changed endpoint\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="plan.*hash"):
+        run_staged_benchmark(runner, case, run_id="invalid-plan", revision=REVISION,
+                             lockfile=lockfile, planfile=planfile)
+    assert runner.calls == []
+    assert not case.directory.exists()
+
+
 def test_staged_pilot_requires_the_regression_module_in_fixed_collection(tmp_path):
     from mergelens.bench.manifest import read_manifest
     from mergelens.bench.pilot import run_staged_pilot

@@ -173,6 +173,9 @@ MUTATIONS = (
              "if False:",
              "tests/test_toy_benchmark.py::test_staged_pilot_refuses_invalid_environment_or_output_before_running"
              "[lock-lockfile hash]"),
+    Mutation("frozen analysis plan binding", "mergelens/bench/plan.py",
+             "if digest != FROZEN_PLAN_HASH:", "if False:",
+             "tests/test_toy_benchmark.py::test_confirmatory_case_rejects_changed_plan_before_running"),
     Mutation("offline wheelhouse confinement", "scripts/case_wheels.py",
              " or path.parent != wheelhouse", "",
              "tests/test_case_wheels.py::test_resolver_report_must_reference_intact_local_wheels[outside]"),

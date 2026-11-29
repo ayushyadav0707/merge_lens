@@ -38,13 +38,17 @@ def score_order(
     durations: Mapping[str, float],
     *,
     k: int,
-    budget_s: float,
+    budget_s: float | Decimal,
 ) -> Metrics:
     if len(order) != len(labels) or set(order) != set(labels) or set(durations) != set(labels):
         raise ValueError("order must be a permutation of the labelled tests with available durations")
     if type(k) is not int or k < 0:
         raise ValueError("k must be a nonnegative integer")
-    _finite_nonnegative(budget_s, "budget")
+    if isinstance(budget_s, Decimal):
+        if not budget_s.is_finite() or budget_s < 0:
+            raise ValueError("budget must be finite and nonnegative")
+    else:
+        _finite_nonnegative(budget_s, "budget")
     if any(type(label) is not bool for label in labels.values()):
         raise ValueError("labels must be booleans")
     for duration in durations.values():

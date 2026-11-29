@@ -5,11 +5,13 @@ import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import median
 
 from mergelens.analysis import describe_reverse_change, reverse_changed_lines
 from mergelens.analysis.revisions import RevisionError, revision_files, validate_analysis_fixtures, verify_snapshot
 from mergelens.bench.collection import CollectionError, collect_fixed, collect_observations
 from mergelens.bench.labelling import Baseline, calibrate, classify, label_reversed, stage_label_checkout
+from mergelens.bench.plan import frozen_cutoffs
 from mergelens.bench.records import TestRecord, append_record
 from mergelens.bench.reproduce import CaseIdentity, reproduce
 from mergelens.evalkit import Metrics, mean_metrics, score_order
@@ -78,6 +80,7 @@ class _CaseRunner:
         self.started_at = time.monotonic()
         self.deadline = self.started_at + CASE_TIMEOUT
         self.sandbox_elapsed_s = 0.0
+        self.fixed_suite_times: list[float] = []
 
     def run(self, command, repo, output, **kwargs):
         started = time.monotonic()
@@ -87,6 +90,8 @@ class _CaseRunner:
         result = self.runner.run(command, repo, output, timeout_s=left, image=self.image_id, **kwargs)
         elapsed_s = time.monotonic() - started
         self.sandbox_elapsed_s += elapsed_s
+        if output.name in {"baseline-1", "baseline-2", "baseline-3"}:
+            self.fixed_suite_times.append(elapsed_s)
         _write_json(output / "execution.json", {
             "command": command, "status": result.status.value, "returncode": result.returncode,
             "stdout": result.stdout, "stderr": result.stderr, "elapsed_s": elapsed_s,
@@ -94,7 +99,7 @@ class _CaseRunner:
         return result
 
 
-def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcome:
+def run_case(runner: SandboxRunner, case: StagedCase, run_id: str, *, frozen: bool = False) -> CaseOutcome:
     image_id = case.identity.image_digest
     if image_id is None:
         raise ValueError("a case requires a local image ID before execution")
@@ -105,6 +110,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
     baseline = None
     records = ()
     label_counts, metrics = {}, {}
+    ranking_elapsed = None
     exclusion, details = None, ""
     expected_test_files = set(case.required_test_files) | set(case.preserve_test_files)
     data_files = dict(case.preserve_test_data)
@@ -211,6 +217,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             raise CollectionError("suite unstable", "the case has no stable tests")
         records = calibrate(baseline, collection.observations)
         save_benchmark_inputs(directory, case.identity.fixed_commit, records, coverage_scope=scope)
+        ranking_started = time.monotonic() if frozen else None
         try:
             change = describe_reverse_change(case.fixed, patch.decode("utf-8"), ignored_fixtures=fixtures)
         except (SyntaxError, ValueError) as error:
@@ -224,6 +231,8 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         }
         receipt = save_rankings(directory / "ordering", run_id, case.identity.case_id, change, settings,
                                 seed=RANK_SEED)
+        if ranking_started is not None:
+            ranking_elapsed = time.monotonic() - ranking_started
         label_tree = directory / "label-input"
         stage_label_checkout(case.fixed, reversed_source, label_tree, baseline.stable)
         changed = reveal_after_rank(
@@ -237,11 +246,12 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         label_counts = {setting: sum(values.values()) for setting, values in labels.items()}
         for setting, entries in receipt.rankings.items():
             durations = {item.record.test_id: item.record.duration_s for item in settings[setting]}
+            k, budget_s = frozen_cutoffs(durations) if frozen else (TOP_K, BUDGET_S)
             scores = {}
             for ranking in entries:
                 orders = receipt.random_orders[setting] if ranking.ranker == "random" else (ranking.ordered_test_ids,)
                 scores[ranking.ranker] = mean_metrics(
-                    score_order(order, labels[setting], durations, k=TOP_K, budget_s=BUDGET_S) for order in orders
+                    score_order(order, labels[setting], durations, k=k, budget_s=budget_s) for order in orders
                 )
             metrics[setting] = scores
         if label_counts["B"] == 0:
@@ -255,7 +265,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         for record in records:
             append_record(history, record)
     elapsed_s = time.monotonic() - timed.started_at
-    _write_json(directory / "case-evidence.json", {
+    cost = {
         "run_id": run_id,
         "case_id": case.identity.case_id,
         "status": "accepted" if exclusion is None else "excluded",
@@ -263,5 +273,10 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         "case_elapsed_s": elapsed_s,
         "sandbox_elapsed_s": timed.sandbox_elapsed_s,
         "artifact_bytes": _case_artifact_bytes(directory),
-    })
+    }
+    if ranking_elapsed is not None:
+        suite_elapsed = median(timed.fixed_suite_times)
+        cost.update(ranking_elapsed_s=ranking_elapsed, fixed_suite_median_s=suite_elapsed,
+                    ranking_overhead=ranking_elapsed / suite_elapsed if suite_elapsed else None)
+    _write_json(directory / "case-evidence.json", cost)
     return CaseOutcome(case, applied, baseline, records, label_counts, metrics, exclusion, details)

@@ -7,7 +7,8 @@
 - **P2 Gate sample — DONE on 29 November 2026.** Five Black and five Poetry cases were accepted from the checksummed PyBugHive queues. All ten produced positives in Setting B. Setting A had no positive cases and its scores are undefined. The coverage reuse and synthetic feasibility checks are recorded separately. [Gate inventory](gate-inventory.md) · [Gate attempts](gate-runs.md) · [Gate preparation](gate-preparation.md)
 - **P3 Analysis plan — DONE on 29 November 2026 IST.** The owner moved up the freeze. The plan records the adjusted Setting B primary endpoint and a SHA-256 digest for future runs. [Frozen plan](analysis-plan.md) · [Checksum](analysis-plan.sha256)
 - **P4 Gate verdict — ADJUST on 29 November 2026 IST.** Ten cases met the sample minimum. Zero Setting A-positive cases fell below the threshold of six. New cases may proceed under the adjusted plan. [Gate memo](gates/gate-memo.md) · [Deviations](deviations.md)
-- **P5–P6 and P8–P9 — NOT-STARTED.** Benchmark expansion and conditional mutation/ML work can proceed under the frozen plan. [Master plan](../MASTER-FULL.md)
+- **P5 Benchmark — IN-PROGRESS.** The single-case command binds the frozen plan, applies relative cutoffs and records ranking overhead. Third-project selection and new case enrollment are in progress. [Post-gate benchmark](post-gate-benchmark.md)
+- **P6 and P8–P9 — NOT-STARTED.** The conditional mutation/ML work, study report and agent layer follow the relevant benchmark evidence. [Master plan](../MASTER-FULL.md)
 - **P7 Real CLI — DONE on 29 November 2026.** Both Black diffs ranked deterministically from one pinned coverage base. A clean-checkout replay matched both saved rankings. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live

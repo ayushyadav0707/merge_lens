@@ -11,6 +11,7 @@ from pathlib import Path
 
 from mergelens.bench.case import BUDGET_S, TOP_K
 from mergelens.bench.manifest import CaseRecord, parse_manifest_snapshot
+from mergelens.bench.plan import frozen_cutoffs, verify_frozen_plan
 from mergelens.bench.records import RankingResult, RunRecord, TestRecord, parse_record_snapshot, unique_json_object
 from mergelens.evalkit import mean_metrics, score_order
 from mergelens.rankers import RANDOM_SHUFFLES, ChangedFileRanker, CoverageRanker, RandomRanker
@@ -53,6 +54,7 @@ def _replay_settings(read, run: RunRecord, case: CaseRecord) -> dict:
     results = {}
     for setting in _SETTINGS:
         durations = {node: test.duration_s for node, test in stable.items() if setting == "B" or test.preexisting}
+        k, budget_s = frozen_cutoffs(durations) if run.plan_hash is not None else (TOP_K, BUDGET_S)
         observed = labels[setting]
         if (
             not isinstance(observed, dict) or set(observed) != set(durations)
@@ -76,7 +78,7 @@ def _replay_settings(read, run: RunRecord, case: CaseRecord) -> dict:
         for row in rankings:
             samples = orders if row.ranker == RandomRanker.name else (row.ordered_test_ids,)
             metrics = mean_metrics(
-                score_order(order, observed, durations, k=TOP_K, budget_s=BUDGET_S) for order in samples
+                score_order(order, observed, durations, k=k, budget_s=budget_s) for order in samples
             )
             rankers[row.ranker] = {
                 "ranking": asdict(row), "sample_count": len(samples),
@@ -84,6 +86,8 @@ def _replay_settings(read, run: RunRecord, case: CaseRecord) -> dict:
                 "apfd_exact": str(metrics.apfd) if metrics.apfd is not None else None,
             }
         results[setting] = {"positives": sum(observed.values()), "labels": observed, "rankers": rankers}
+        if run.plan_hash is not None:
+            results[setting]["cutoffs"] = {"k": k, "budget_s": str(budget_s)}
     if any(labels["B"][node] != value for node, value in labels["A"].items()):
         raise CaseReportError("Settings disagree on the outcome of a shared test")
     if bool(results["B"]["positives"]) != (case.status == "accepted"):
@@ -104,6 +108,8 @@ def _report(archive: Path) -> dict:
 
     [run] = parse_record_snapshot(read("run.jsonl"), RunRecord)
     [case] = parse_manifest_snapshot(read("cases.jsonl"))
+    if run.plan_hash is not None and verify_frozen_plan(read("analysis-plan.md")) != run.plan_hash:
+        raise CaseReportError("Archived analysis plan hash disagrees with the RunRecord")
     identity = {"run_id": run.run_id, "case_id": case.case_id}
     cost = _object(read("case-evidence.json"))
     if any(cost[key] != value for key, value in (identity | {
@@ -124,6 +130,18 @@ def _report(archive: Path) -> dict:
             raise CaseReportError("Excluded case details disagree with the manifest")
         details = exclusion["details"]
     scored = case.status == "accepted" or case.exclusion_reason == "no failing test"
+    if run.plan_hash is not None and (scored or "ranking_elapsed_s" in cost):
+        ranking, suite, overhead = (cost[key] for key in (
+            "ranking_elapsed_s", "fixed_suite_median_s", "ranking_overhead",
+        ))
+        if any(type(value) not in (int, float) or not math.isfinite(value) or value < 0
+               or value > cost["case_elapsed_s"] for value in (ranking, suite)):
+            raise CaseReportError("Invalid frozen-plan elapsed time")
+        if overhead != (ranking / suite if suite else None):
+            raise CaseReportError("Frozen-plan ranking overhead disagrees with the recorded times")
+        baselines = [_object(read(f"observations/baseline-{i}/execution.json"))["elapsed_s"] for i in range(1, 4)]
+        if suite != sorted(baselines)[1]:
+            raise CaseReportError("Frozen-plan suite time disagrees with the fixed baselines")
     reproduction = None
     path = archive / "reproduction.json"
     if scored or path.exists() or path.is_symlink():
@@ -139,7 +157,10 @@ def _report(archive: Path) -> dict:
                        "seeds": dict(run.seeds), "start_time": run.start_time, "end_time": run.end_time},
         "case": asdict(case), "cost": cost, "reproduction": reproduction,
         "exclusion_detail": details, "settings": settings,
-        "cutoffs": {"k": TOP_K, "budget_s": BUDGET_S, "provisional": True},
+        "cutoffs": (
+            {"provisional": False, "by_setting": {name: row["cutoffs"] for name, row in settings.items()}}
+            if run.plan_hash is not None else {"k": TOP_K, "budget_s": BUDGET_S, "provisional": True}
+        ),
         "input_sha256": hashes,
     }
 
@@ -166,13 +187,26 @@ def _markdown(report: dict) -> str:
         lines.extend([f"Exclusion **{case['exclusion_reason']}**. {_inline(report['exclusion_detail'])}", ""])
     if report["reproduction"] is not None:
         lines.extend([f"Applied patch SHA-256 `{report['reproduction']['patch_sha256']}`.", ""])
+    if run["plan_hash"] is not None:
+        lines.extend([f"Frozen analysis plan SHA-256 `{run['plan_hash']}`.", ""])
+        if cost.get("ranking_overhead") is not None:
+            lines.extend([
+                f"Ranking pipeline took {cost['ranking_elapsed_s']:.3f} s "
+                f"({cost['ranking_overhead']:.2%} of the median fixed suite time).", "",
+            ])
     if report["settings"]:
         cutoffs = report["cutoffs"]
-        lines.extend([f"PROVISIONAL cutoffs use K={cutoffs['k']} and {cutoffs['budget_s']:g} seconds.", ""])
+        if cutoffs["provisional"]:
+            lines.extend([f"PROVISIONAL cutoffs use K={cutoffs['k']} and {cutoffs['budget_s']:g} seconds.", ""])
         for setting, details in report["settings"].items():
+            setting_cutoffs = (
+                [f"Frozen cutoffs use K={details['cutoffs']['k']} and {details['cutoffs']['budget_s']} seconds.", ""]
+                if not cutoffs["provisional"] else []
+            )
             lines.extend([
                 f"## Setting {setting}", "",
                 f"{details['positives']} positive labels across {len(details['labels'])} tests.", "",
+                *setting_cutoffs,
                 "| Ranker | Samples | " + " | ".join(_METRIC_TITLES.values()) + " |",
                 "| --- | ---: | " + " | ".join(["---:"] * len(_METRIC_TITLES)) + " |",
             ])

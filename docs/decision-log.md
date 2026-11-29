@@ -1,6 +1,28 @@
 
 # Decision log
 
+## AGENT-DECIDED Third-project inventory acquisition
+
+- Date — 29 November 2026 IST.
+- Decision — Inspect the issue metadata for pandas and spaCy in
+  PyBugHive offline dump v1.0.0 part 1, DOI `10.5281/zenodo.8339477`.
+  Approve bounded HTTPS reads of `pandas.zip` and `spaCy.zip` at
+  `https://zenodo.org/records/8339477/files/` during a dedicated build.
+  Export metadata and its hashes for provenance. Leave archived
+  executables and environments unopened.
+- Evidence — The publisher's catalogue lists 43 pandas and 11 spaCy
+  cases. Both projects have archives in the licensed deposit. The
+  catalogue listing provides capacity estimates, while the versioned
+  metadata and a sandbox preflight determine eligibility.
+  [Deposit](https://zenodo.org/records/8339477) · [Project catalogue](https://pybughive.github.io/details.html)
+- Alternatives — Scrapy and Cookiecutter have two cases each in the
+  catalogue, and the NumPy archive contains one. These counts offer
+  little headroom for the confirmatory sample.
+- What would change it — Metadata or runtime evidence that a project
+  cannot support the pinned pytest workflow within its case budget.
+- Owner confirmation or override — Pending. Selection follows the
+  recorded post-gate criteria.
+
 ## AGENT-DECIDED Early freeze and ADJUST gate verdict
 
 - Date — 29 November 2026 IST.
