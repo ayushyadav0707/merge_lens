@@ -1,6 +1,65 @@
 
 # Decision log
 
+## AGENT-DECIDED Benchmark dataset terms
+
+- Date — 29 November 2026
+- Decision — Keep BugsInPy as the pinned candidate and restrict work to private
+  local preparation. Keep real-case execution pending a documented rights
+  basis. Use only manifests, hashes, and approved retrieval instructions in
+  the real-case reproducibility package pending applicable redistribution terms.
+- Evidence — The pinned BugsInPy tree and README search found no dataset
+  licence evidence, and its upstream licence issue remains open. The PyBugHive
+  Zenodo version 1 part 1 deposit lists CC BY 4.0. Terms for the version 2
+  deposit and the separate GitHub dataset/API remain unverified. Published
+  paper terms apply to the papers. The PyBugHive project list does not cover
+  the pinned FastAPI pilot. [BugsInPy licence issue](https://github.com/soarsmu/BugsInPy/issues/94) · [PyBugHive v1 deposit](https://zenodo.org/records/8339477) · [PyBugHive v2 deposit](https://zenodo.org/records/12800595) · [PyBugHive project list](https://pybughive.github.io/details.html)
+- Alternatives considered — Substitute PyBugHive for P1, or proceed on an
+  assumption about rights for private research.
+- What would change this decision — Written terms that cover the pinned
+  dataset and relevant bundled material, or an authorized replacement pilot
+  and dataset with applicable documented terms.
+- Owner confirmation or override — Pending.
+
+## AGENT-DECIDED Working brief and pinned inventory
+
+- Date — 29 November 2026
+- Decision — Adopt the substitute brief and the pinned BugsInPy inventory as
+  the working plan. Keep the existing primary and reserve queues and the
+  draft gate thresholds. Use FastAPI bug 4 as the designated P1 candidate and
+  retain ascending case order for the gate sample.
+- Evidence — MASTER-FULL.md names that pilot and instructs retaining the
+  gate rules. The inventory records the exact BugsInPy commit and the two
+  ordered queues. The toy results supply no real-case evidence for changing
+  a gate threshold. [Master plan](../MASTER-FULL.md) · [Inventory](case-inventory.md)
+- Alternatives considered — Substitute another first case or change the
+  thresholds based on toy results.
+- What would change this decision — An owner override or prospectively
+  documented evidence that the pinned inventory or gate plan needs revision.
+- Owner confirmation or override — Pending.
+
+## AGENT-DECIDED Python 3.8.3 interpreter base
+
+- Date — 29 November 2026
+- Decision — Use the Docker Official Image at
+  `docker.io/library/python:3.8.3-slim` for the Linux amd64 interpreter base,
+  after resolving and recording its platform-specific digest. Approve Docker
+  Hub's official registry, authentication endpoint and image blob delivery for
+  that image only, within the build step. Disable networking for Dockerfile
+  instructions. Install case-specific dependencies in a separate image after
+  the source and its artifact lock are approved.
+- Evidence — The inventory specifies Python 3.8.3. Local image inspection
+  identified the existing toy image and no local legacy base. Docker Hub lists
+  the exact patch-version tag. The public layer page inspected describes the
+  arm64 variant, so the Linux amd64 digest must be resolved independently.
+  [Case inventory](case-inventory.md) · [Official image evidence](https://hub.docker.com/layers/library/python/3.8.3-slim/images/sha256-47322f8e4b1f0a9a7fbe208f3f5bf51116d69d43314e983c1c1963a5c7873aaa)
+- Alternatives considered — Reuse the Python 3.11 toy image, treat a mutable
+  tag as a pin, or install the legacy case dependencies during this base build.
+- What would change this decision — A verified local image with the exact
+  Python version, a change to the approved case inventory, or an unavailable
+  official manifest for the target platform.
+- Owner confirmation or override — Pending.
+
 ## Delivery freeze
 
 - Date — 29 November 2026

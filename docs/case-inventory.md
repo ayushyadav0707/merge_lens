@@ -1,6 +1,8 @@
 # BugsInPy case inventory
 
-**Status** DRAFT for review.
+**Status** AGENT-APPROVED on 29 November 2026. The pin and ordered
+candidate queues are recorded for planning. Real-case execution depends on
+dataset terms and environment preparation.
 
 Dataset commit: `11c5f1eea954a42132cfd06bf257766a7963e0fd`
 Local source: `external/BugsInPy`
@@ -20,9 +22,11 @@ Local source: `external/BugsInPy`
   the reporter's suggestions and no maintainer clarification.
   [Upstream issue #94](https://github.com/soarsmu/BugsInPy/issues/94)
 
-The real-case gate is pending clarification of the terms for research use
-and sharing benchmark artifacts, including any terms that apply to bundled
-case patches and tests.
+Preparation is private and local. A reproducibility package may include
+case manifests, hashes and approved retrieval instructions. Keep dataset
+content, case patches, and bundled tests private pending applicable terms.
+Real-case execution waits for a documented rights basis.
+[Dataset decision](decision-log.md#agent-decided-benchmark-dataset-terms)
 
 ## Candidate cases
 

@@ -1,7 +1,8 @@
 # MergeLens substitute brief
 
-**Status** DRAFT for review, 28 November 2026. The project owner approves
-the brief, the pinned inventory, and the start of the real-case gate.
+**Status** AGENT-APPROVED on 29 November 2026 under MASTER-FULL.md.
+The owner can confirm or overrule the decision. Execution depends on
+applicable dataset terms and the pinned case environment.
 
 ## Dataset and projects
 
@@ -13,8 +14,8 @@ the brief, the pinned inventory, and the start of the real-case gate.
 - PyBugHive is a proposed fallback. Check dataset availability and licence
   terms, record the approved local source and artifact retention terms,
   and get separate approval before switching datasets.
-- Confirm whether “FastAPI #4” refers to BugsInPy project `fastapi`, bug ID
-  `4`, before planning that single case.
+- MASTER-FULL.md designates BugsInPy project `fastapi`, bug ID `4`,
+  as the P1 pilot. The P2 queues retain their ascending-ID order.
 
 ## Case selection and replacement
 
@@ -80,9 +81,8 @@ then assess GO or ADJUST. [Project workflow](MergeLens%20Workflow.md)
 
 ## Approval and handoff
 
-The owner approves the substitute brief, the dataset commit and inventory,
-the project choices, and any build-time network sources. Inventory preparation
-reads tracked metadata from the local dataset commit. After the inventory is
-ready, review the reproduction plan for the single confirmed case before
-authorizing a run. The owner freezes the analysis plan and makes the final
-gate decision.
+Record decisions under MASTER-FULL.md, with an opportunity for the owner to
+confirm or overrule them. Inventory preparation reads tracked metadata from
+the local dataset commit. Reproduction begins after the applicable dataset
+terms and case environment are recorded. Record the analysis-plan freeze
+and gate verdict in their designated phases.
