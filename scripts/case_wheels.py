@@ -1,10 +1,11 @@
-"""Resolve and verify local wheel locks inside the target sandbox (Python 3.8+)."""
+"""Resolve, verify and build local wheels inside the target sandbox (Python 3.8+)."""
 
 import argparse
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from email.parser import BytesParser
@@ -15,6 +16,7 @@ from zipfile import BadZipFile, ZipFile
 
 _PIN = re.compile(r"([a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?)\s*==\s*([vV]?[0-9][a-zA-Z0-9.!+_-]*)")
 _WHEEL = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.!+-]*\.whl")
+_SDIST = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.!+-]*\.(?:tar\.gz|zip)")
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 _LOCK = "requirements.lock"
 _RECEIPT = "wheel-lock.json"
@@ -175,7 +177,7 @@ def resolve(wheelhouse, scratch, image):
     })
 
 
-def verify(wheelhouse, scratch, image):
+def _install_locked_environment(wheelhouse, scratch, image):
     receipt = json.loads((scratch / _RECEIPT).read_text(encoding="utf-8"))
     lock = (scratch / _LOCK).read_bytes()
     target = _target(image)
@@ -200,19 +202,65 @@ def verify(wheelhouse, scratch, image):
         "--no-deps", "--require-hashes", "--find-links", str(selected), "-r", str(scratch / _LOCK),
     )
     _pip("--python", str(environment), "check")
+    return environment, receipt
+
+
+def verify(wheelhouse, scratch, image):
+    _, receipt = _install_locked_environment(wheelhouse, scratch, image)
     _write_json(scratch / "verified-lock.json", {
-        "target": target, "lock_sha256": receipt["lock_sha256"], "wheel_count": len(receipt["wheels"]),
+        "target": receipt["target"], "lock_sha256": receipt["lock_sha256"], "wheel_count": len(receipt["wheels"]),
+    })
+
+
+def build(wheelhouse, scratch, image, filename, expected_sha256):
+    if not _SDIST.fullmatch(filename or "") or not _SHA256.fullmatch(expected_sha256 or ""):
+        raise LockError("Provide a local source archive filename and its SHA-256")
+    source = wheelhouse.parent / "source" / filename
+    if source.is_symlink() or not source.is_file():
+        raise LockError(f"Expected a regular source archive: {filename}")
+    digest = _file_sha256(source)
+    if digest != expected_sha256:
+        raise LockError(f"Source SHA-256 mismatch: {filename}")
+
+    environment, receipt = _install_locked_environment(wheelhouse, scratch, image)
+    destination = scratch / "dist"
+    destination.mkdir()
+    _pip(
+        "--python", str(environment), "wheel", "--no-index", "--no-deps",
+        "--no-build-isolation", "--check-build-dependencies",
+        "--wheel-dir", str(destination), str(source),
+    )
+    wheels = list(destination.iterdir())
+    if len(wheels) != 1:
+        raise LockError(f"Expected exactly one built wheel for {filename}")
+    _check_wheels(destination)
+    wheel = wheels[0]
+    shutil.copyfile(wheel, scratch / "built-wheel.whl")
+    _write_json(scratch / "source-build.json", {
+        "target": receipt["target"],
+        "source_filename": filename,
+        "source_sha256": digest,
+        "build_lock_sha256": receipt["lock_sha256"],
+        "filename": wheel.name,
+        "wheel_sha256": _file_sha256(wheel),
     })
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("resolve", "verify"))
+    parser.add_argument("mode", choices=("resolve", "verify", "build"))
     parser.add_argument("image")
+    parser.add_argument("source", nargs="?")
+    parser.add_argument("sha256", nargs="?")
     args = parser.parse_args()
-    operation = resolve if args.mode == "resolve" else verify
+    wheelhouse, scratch = Path("/repo/wheels"), Path("/scratch")
     try:
-        operation(Path("/repo/wheels"), Path("/scratch"), args.image)
+        if args.mode == "build":
+            build(wheelhouse, scratch, args.image, args.source, args.sha256)
+        elif args.mode == "resolve":
+            resolve(wheelhouse, scratch, args.image)
+        else:
+            verify(wheelhouse, scratch, args.image)
     except (BadZipFile, OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         print(f"Offline wheel lock {args.mode} failed: {error}", file=sys.stderr)
         return 1

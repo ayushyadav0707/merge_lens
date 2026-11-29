@@ -1,6 +1,26 @@
 
 # Decision log
 
+## AGENT-DECIDED Offline source wheel builds
+
+- Date — 29 November 2026
+- Decision — Build a source archive in the target sandbox after
+  checking its expected SHA-256 and replaying a separate build-tool
+  lock. Disable pip's automatic build dependency installation.
+  Record the archive, tool lock and wheel hashes before resolving
+  the runtime wheel lock.
+- Evidence — Generated run `source-build-smoke-1` built a tarball
+  and replayed the wheel, and rejected a wrong source hash and an
+  unavailable build-tool version. The `cli-zip-build` run produced
+  the same wheel from a ZIP. [Build procedure](environments.md#offline-source-wheel-builds)
+- Alternatives considered — Let pip install build dependencies
+  automatically or allow source builds during runtime resolution.
+- What would change this decision — A native dependency needing a
+  pinned compiler or an artifact that exceeds the sandbox limits.
+  Record the chosen build toolchain, platform and approved inputs
+  before building that dependency.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Offline dependency locks from local wheels
 
 - Date — 29 November 2026

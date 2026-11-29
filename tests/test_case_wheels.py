@@ -182,6 +182,20 @@ def test_source_build_rejects_inconsistent_output_receipt(tmp_path, filename, di
     assert not (tmp_path / "output/escaped.whl").exists()
 
 
+def test_source_archive_hash_is_checked_before_loading_build_tools(tmp_path, monkeypatch):
+    from scripts import case_wheels
+
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "fixture-1.0.zip").write_bytes(b"changed after approval")
+    monkeypatch.setattr(
+        case_wheels, "_install_locked_environment",
+        lambda *args: pytest.fail("Build tools loaded before checking the source archive"),
+    )
+    with pytest.raises(case_wheels.LockError, match="Source SHA-256 mismatch"):
+        case_wheels.build(tmp_path / "wheels", tmp_path, "image", "fixture-1.0.zip", "0" * 64)
+
+
 def generated_wheel(directory, name, version, requirements=(), module_contents=None):
     module = name.replace("-", "_")
     stem = f"{module}-{version}"

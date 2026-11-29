@@ -163,10 +163,63 @@ The command-line replay is recorded as `cli-smoke.log` in the same
 `.pytest_cache/p1-wheel-lock/` evidence directory.
 
 FastAPI bug 4 still needs its approved dependency resolution and wheels
-for source-only releases. This workflow expects already-built wheels.
+for source-only releases. Give the resolver finished wheels, including
+the outputs of the offline build step below where applicable.
 The full case wheelhouse and installation have yet to be measured
 against the existing 64 MiB sandbox checkout and scratch limits. Case
 image assembly and provenance follow successful review of those inputs.
+
+## Offline source wheel builds
+
+Build one local source archive on the same pinned target. The build
+checks the expected source SHA-256 before loading the backend, then
+replays the separate build-tool lock into a fresh virtual environment.
+Pip checks the archive's build requirements and builds without an index,
+dependency resolution, or automatic build-tool installation. The
+existing sandbox keeps networking off. The output includes the wheel
+under its original filename and `source-build.json` with the source,
+build lock and wheel hashes and target details.
+
+1. Run the generated source-build test. It creates a fixture backend,
+   locks that backend, builds a source tarball and resolves and replays
+   the built wheel. It also exercises the bad-source-hash and missing
+   build-tool cases.
+
+   ```bash
+   cd /home/ayush_yadav/mergelens
+   mkdir -p .pytest_cache
+   work=$(mktemp -d "$PWD/.pytest_cache/source-wheel-smoke-XXXXXX")
+   .venv/bin/python -B -m pytest -q -m legacy_lock -k source_build \
+     --basetemp "$work" tests/test_case_wheels.py
+   ```
+
+2. Build that generated archive through the CLI. For approved case
+   inputs, use the source hash recorded at acquisition and the separate
+   exact build-tool lock for that source release.
+
+   ```bash
+   fixture="$work/test_live_offline_source_build0"
+   archive="$fixture/source/source-fixture-1.0.tar.gz"
+   source_hash=$(sha256sum -- "$archive" | cut -d ' ' -f1)
+   image=$(.venv/bin/python -B -c 'import json; print(json.load(open("docs/environment-locks/python-3.8.3-legacy-harness.json"))["image_id"])')
+   wheel=$(.venv/bin/python -B -m scripts.lock_case_dependencies build \
+     --image "$image" --wheelhouse "$fixture/tools" --bundle "$fixture/tools-lock/artifacts" \
+     --archive "$archive" --source-sha256 "$source_hash" --output "$work/cli-build")
+   printf '%s\n' "$wheel"
+   ```
+
+3. Copy the built wheel into a wheel-only runtime wheelhouse, then use
+   the resolver and replay commands from the preceding section. Keep
+   the source-build receipt with the other environment evidence.
+
+Run `source-build-smoke-1` confirmed the tarball workflow, and
+`cli-zip-build` produced the same generated wheel bytes from a ZIP.
+Both receipts are under `.pytest_cache/p1-source-wheels/`.
+The smoke covers a pure-Python package. Native source releases still
+need their compiler and system dependencies pinned and verified. The
+runner allows 64 MiB each for its checkout and scratch mounts and
+1 MiB for combined artifact export. Measure the real build inputs
+and outputs before choosing the build environment.
 
 ## Rebuild the interpreter base locally
 
