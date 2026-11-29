@@ -50,6 +50,27 @@ test scope, and the archive names the scope used for scoring. Checkout
 metrics apply to Black and Poetry. Pandas metrics apply to the modules
 named in each case report. [Deviation log](deviations.md)
 
+### First sandbox-verified pandas case
+
+REAL DATA run `study-pandas-13509-r5-20261129` is accepted. All 13
+tests passed on each of the three fixed-revision baselines. On the
+reversed checkout, `TestFloatIndexers::test_floating_tuples` failed
+and the other 12 tests passed. Setting B has one positive. Setting A
+has zero positives and undefined ranking scores.
+[Case report](../reports/post-gate-2026-11-29/pandas-13509/REPORT.md) ·
+[Fixed pytest receipt](../reports/post-gate-2026-11-29/pandas-13509/pytest-baseline-1.json) ·
+[Reversed pytest receipt](../reports/post-gate-2026-11-29/pandas-13509/pytest-changed-tests.json)
+
+The test image uses the pinned CPython 3.7.17 and 20 hash-locked
+wheels. The compiler built 16 extensions from the fixed revision.
+The fixed and parent trees share their native build inputs for this
+issue. Git export substitutions were restored to their committed
+bytes before verification. The accepted archive separately records
+the four unchanged Python 2 utilities skipped by static analysis.
+[Test image and source pins](../reports/post-gate-2026-11-29/pandas-13509/test-image-receipt.json) ·
+[Snapshot correction](../reports/post-gate-2026-11-29/pandas-13509/snapshot-correction.json) ·
+[Checksum manifest](../reports/post-gate-2026-11-29/pandas-13509/SHA256SUMS)
+
 ## Replay a baseline checkpoint
 
 Use one finalized archive per case. Include exclusions. The command

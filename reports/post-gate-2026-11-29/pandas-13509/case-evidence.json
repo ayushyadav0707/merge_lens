@@ -1,0 +1,12 @@
+{
+  "run_id": "study-pandas-13509-r5-20261129",
+  "case_id": "pandas-13509",
+  "status": "accepted",
+  "exclusion_reason": null,
+  "case_elapsed_s": 28.729254891000892,
+  "sandbox_elapsed_s": 21.559652799001924,
+  "artifact_bytes": 1290034,
+  "ranking_elapsed_s": 6.53635038700304,
+  "fixed_suite_median_s": 3.024881765999453,
+  "ranking_overhead": 2.160861446048408
+}

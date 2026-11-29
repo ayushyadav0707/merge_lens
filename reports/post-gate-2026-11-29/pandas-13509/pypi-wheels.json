@@ -1,0 +1,284 @@
+{
+  "python_version": "3.7.17",
+  "wheels": [
+    {
+      "pin": "attrs==19.3.0",
+      "filename": "attrs-19.3.0-py2.py3-none-any.whl",
+      "sha256": "08a96c641c3a74e44eb59afb61a24f2cb9f4d7188748e76ba4bb5edfa3cb7d1c",
+      "size": 39472,
+      "source": "https://files.pythonhosted.org/packages/a2/db/4313ab3be961f7a763066401fb77f7748373b6094076ae2bda2806988af6/attrs-19.3.0-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/attrs/19.3.0/json",
+      "requires_dist": [
+        "coverage ; extra == 'azure-pipelines'",
+        "hypothesis ; extra == 'azure-pipelines'",
+        "pympler ; extra == 'azure-pipelines'",
+        "pytest (>=4.3.0) ; extra == 'azure-pipelines'",
+        "six ; extra == 'azure-pipelines'",
+        "zope.interface ; extra == 'azure-pipelines'",
+        "pytest-azurepipelines ; extra == 'azure-pipelines'",
+        "coverage ; extra == 'dev'",
+        "hypothesis ; extra == 'dev'",
+        "pympler ; extra == 'dev'",
+        "pytest (>=4.3.0) ; extra == 'dev'",
+        "six ; extra == 'dev'",
+        "zope.interface ; extra == 'dev'",
+        "sphinx ; extra == 'dev'",
+        "pre-commit ; extra == 'dev'",
+        "sphinx ; extra == 'docs'",
+        "zope.interface ; extra == 'docs'",
+        "coverage ; extra == 'tests'",
+        "hypothesis ; extra == 'tests'",
+        "pympler ; extra == 'tests'",
+        "pytest (>=4.3.0) ; extra == 'tests'",
+        "six ; extra == 'tests'",
+        "zope.interface ; extra == 'tests'"
+      ]
+    },
+    {
+      "pin": "coverage==5.1",
+      "filename": "coverage-5.1-cp37-cp37m-manylinux1_x86_64.whl",
+      "sha256": "adeb4c5b608574a3d647011af36f7586811a2c1197c861aedb548dd2453b41cd",
+      "size": 227438,
+      "source": "https://files.pythonhosted.org/packages/0d/85/b055f9c1a210f0c7e16e675b286ce4e16d80ba4c4e566de143e8d58dd7f2/coverage-5.1-cp37-cp37m-manylinux1_x86_64.whl",
+      "metadata": "https://pypi.org/pypi/coverage/5.1/json",
+      "requires_dist": [
+        "toml ; extra == 'toml'"
+      ]
+    },
+    {
+      "pin": "cython==0.29.36",
+      "filename": "Cython-0.29.36-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl",
+      "sha256": "69af2365de2343b4e5a61c567e7611ddf2575ae6f6e5c01968f7d4f2747324eb",
+      "size": 1932033,
+      "source": "https://files.pythonhosted.org/packages/a8/8e/c6aecab531bfde6e8fe467112a74ec12b1635096686f67377d75706b1043/Cython-0.29.36-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl",
+      "metadata": "https://pypi.org/pypi/cython/0.29.36/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "importlib-metadata==1.7.0",
+      "filename": "importlib_metadata-1.7.0-py2.py3-none-any.whl",
+      "sha256": "dc15b2969b4ce36305c51eebe62d418ac7791e9a157911d58bfb1f9ccd8e2070",
+      "size": 31809,
+      "source": "https://files.pythonhosted.org/packages/8e/58/cdea07eb51fc2b906db0968a94700866fc46249bdc75cac23f9d13168929/importlib_metadata-1.7.0-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/importlib-metadata/1.7.0/json",
+      "requires_dist": [
+        "zipp (>=0.5)",
+        "pathlib2 ; python_version < \"3\"",
+        "contextlib2 ; python_version < \"3\"",
+        "configparser (>=3.5) ; python_version < \"3\"",
+        "sphinx ; extra == 'docs'",
+        "rst.linker ; extra == 'docs'",
+        "packaging ; extra == 'testing'",
+        "pep517 ; extra == 'testing'",
+        "importlib-resources (>=1.3) ; (python_version < \"3.9\") and extra == 'testing'"
+      ]
+    },
+    {
+      "pin": "more-itertools==8.3.0",
+      "filename": "more_itertools-8.3.0-py3-none-any.whl",
+      "sha256": "7818f596b1e87be009031c7653d01acc46ed422e6656b394b0f765ce66ed4982",
+      "size": 44724,
+      "source": "https://files.pythonhosted.org/packages/06/b1/2dcadc4861c505a807d5c6d88928450fe5afcf352f205432572a10d74657/more_itertools-8.3.0-py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/more-itertools/8.3.0/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "nose==1.3.7",
+      "filename": "nose-1.3.7-py3-none-any.whl",
+      "sha256": "9ff7c6cc443f8c51994b34a667bbcf45afd6d945be7477b52e97516fd17c53ac",
+      "size": 154731,
+      "source": "https://files.pythonhosted.org/packages/15/d8/dd071918c040f50fa1cf80da16423af51ff8ce4a0f2399b7bf8de45ac3d9/nose-1.3.7-py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/nose/1.3.7/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "numpy==1.16.0",
+      "filename": "numpy-1.16.0-cp37-cp37m-manylinux1_x86_64.whl",
+      "sha256": "b19a47ff1bd2fca0cacdfa830c967746764c32dca6a0c0328d9c893f4bfe2f6b",
+      "size": 17286210,
+      "source": "https://files.pythonhosted.org/packages/3d/10/62224c551acfd3a3583ad16d1e0f1c9e9c333e74479dc51977c31836119c/numpy-1.16.0-cp37-cp37m-manylinux1_x86_64.whl",
+      "metadata": "https://pypi.org/pypi/numpy/1.16.0/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "packaging==20.4",
+      "filename": "packaging-20.4-py2.py3-none-any.whl",
+      "sha256": "998416ba6962ae7fbd6596850b80e17859a5753ba17c32284f67bfff33784181",
+      "size": 37620,
+      "source": "https://files.pythonhosted.org/packages/46/19/c5ab91b1b05cfe63cccd5cfc971db9214c6dd6ced54e33c30d5af1d2bc43/packaging-20.4-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/packaging/20.4/json",
+      "requires_dist": [
+        "pyparsing (>=2.0.2)",
+        "six"
+      ]
+    },
+    {
+      "pin": "pluggy==0.13.1",
+      "filename": "pluggy-0.13.1-py2.py3-none-any.whl",
+      "sha256": "966c145cd83c96502c3c3868f50408687b38434af77734af1e9ca461a4081d2d",
+      "size": 18077,
+      "source": "https://files.pythonhosted.org/packages/a0/28/85c7aa31b80d150b772fbe4a229487bc6644da9ccb7e427dd8cc60cb8a62/pluggy-0.13.1-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/pluggy/0.13.1/json",
+      "requires_dist": [
+        "importlib-metadata (>=0.12) ; python_version < \"3.8\"",
+        "pre-commit ; extra == 'dev'",
+        "tox ; extra == 'dev'"
+      ]
+    },
+    {
+      "pin": "py==1.8.1",
+      "filename": "py-1.8.1-py2.py3-none-any.whl",
+      "sha256": "c20fdd83a5dbc0af9efd622bee9a5564e278f6380fffcacc43ba6f43db2813b0",
+      "size": 83824,
+      "source": "https://files.pythonhosted.org/packages/99/8d/21e1767c009211a62a8e3067280bfce76e89c9f876180308515942304d2d/py-1.8.1-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/py/1.8.1/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "pyparsing==2.4.7",
+      "filename": "pyparsing-2.4.7-py2.py3-none-any.whl",
+      "sha256": "ef9d7589ef3c200abe66653d3f1ab1033c3c419ae9b9bdb1240a85b024efc88b",
+      "size": 67842,
+      "source": "https://files.pythonhosted.org/packages/8a/bb/488841f56197b13700afd5658fc279a2025a39e22449b7cf29864669b15d/pyparsing-2.4.7-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/pyparsing/2.4.7/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "pytest==5.4.3",
+      "filename": "pytest-5.4.3-py3-none-any.whl",
+      "sha256": "5c0db86b698e8f170ba4582a492248919255fcd4c79b1ee64ace34301fb589a1",
+      "size": 248101,
+      "source": "https://files.pythonhosted.org/packages/9f/f3/0a83558da436a081344aa6c8b85ea5b5f05071214106036ce341b7769b0b/pytest-5.4.3-py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/pytest/5.4.3/json",
+      "requires_dist": [
+        "py (>=1.5.0)",
+        "packaging",
+        "attrs (>=17.4.0)",
+        "more-itertools (>=4.0.0)",
+        "pluggy (<1.0,>=0.12)",
+        "wcwidth",
+        "pathlib2 (>=2.2.0) ; python_version < \"3.6\"",
+        "importlib-metadata (>=0.12) ; python_version < \"3.8\"",
+        "atomicwrites (>=1.0) ; sys_platform == \"win32\"",
+        "colorama ; sys_platform == \"win32\"",
+        "mypy (==v0.761) ; extra == 'checkqa-mypy'",
+        "argcomplete ; extra == 'testing'",
+        "hypothesis (>=3.56) ; extra == 'testing'",
+        "mock ; extra == 'testing'",
+        "nose ; extra == 'testing'",
+        "requests ; extra == 'testing'",
+        "xmlschema ; extra == 'testing'"
+      ]
+    },
+    {
+      "pin": "pytest-cov==2.9.0",
+      "filename": "pytest_cov-2.9.0-py2.py3-none-any.whl",
+      "sha256": "c87dfd8465d865655a8213859f1b4749b43448b5fae465cb981e16d52a811424",
+      "size": 19481,
+      "source": "https://files.pythonhosted.org/packages/b4/4d/56896f913ea61f0ba504c912bdd748f11e45ef14d5d40975bc8322dccfa0/pytest_cov-2.9.0-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/pytest-cov/2.9.0/json",
+      "requires_dist": [
+        "pytest (>=3.6)",
+        "coverage (>=4.4)",
+        "fields ; extra == 'testing'",
+        "hunter ; extra == 'testing'",
+        "process-tests (==2.0.2) ; extra == 'testing'",
+        "six ; extra == 'testing'",
+        "pytest-xdist ; extra == 'testing'",
+        "virtualenv ; extra == 'testing'"
+      ]
+    },
+    {
+      "pin": "python-dateutil==2.6.1",
+      "filename": "python_dateutil-2.6.1-py2.py3-none-any.whl",
+      "sha256": "95511bae634d69bc7329ba55e646499a842bc4ec342ad54a8cdb65645a0aad3c",
+      "size": 194241,
+      "source": "https://files.pythonhosted.org/packages/4b/0d/7ed381ab4fe80b8ebf34411d14f253e1cf3e56e2820ffa1d8844b23859a2/python_dateutil-2.6.1-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/python-dateutil/2.6.1/json",
+      "requires_dist": [
+        "six (>=1.5)"
+      ]
+    },
+    {
+      "pin": "pytz==2017.3",
+      "filename": "pytz-2017.3-py2.py3-none-any.whl",
+      "sha256": "c41c62827ce9cafacd6f2f7018e4f83a6f1986e87bfd000b8cfbd4ab5da95f1a",
+      "size": 511694,
+      "source": "https://files.pythonhosted.org/packages/a3/7f/e7d1acbd433b929168a4fb4182a2ff3c33653717195a26c1de099ad1ef29/pytz-2017.3-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/pytz/2017.3/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "setuptools==39.1.0",
+      "filename": "setuptools-39.1.0-py2.py3-none-any.whl",
+      "sha256": "0cb8b8625bfdcc2d43ea4b9cdba0b39b2b7befc04f3088897031082aa16ce186",
+      "size": 566761,
+      "source": "https://files.pythonhosted.org/packages/8c/10/79282747f9169f21c053c562a0baa21815a8c7879be97abd930dbcf862e8/setuptools-39.1.0-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/setuptools/39.1.0/json",
+      "requires_dist": [
+        "certifi (==2016.9.26); extra == 'certs'",
+        "wincertstore (==0.2); (sys_platform=='win32') and extra == 'ssl'"
+      ]
+    },
+    {
+      "pin": "six==1.15.0",
+      "filename": "six-1.15.0-py2.py3-none-any.whl",
+      "sha256": "8b74bedcbbbaca38ff6d7491d76f2b06b3592611af620f8426e82dddb04a5ced",
+      "size": 10963,
+      "source": "https://files.pythonhosted.org/packages/ee/ff/48bde5c0f013094d729fe4b0316ba2a24774b3ff1c52d924a8a4cb04078a/six-1.15.0-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/six/1.15.0/json",
+      "requires_dist": null
+    },
+    {
+      "pin": "wcwidth==0.2.4",
+      "filename": "wcwidth-0.2.4-py2.py3-none-any.whl",
+      "sha256": "79375666b9954d4a1a10739315816324c3e73110af9d0e102d906fdb0aec009f",
+      "size": 30316,
+      "source": "https://files.pythonhosted.org/packages/ef/94/a17155b400812f0558093c6fb99f92ba823e24757d5884e3ec60f5e81319/wcwidth-0.2.4-py2.py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/wcwidth/0.2.4/json",
+      "requires_dist": [
+        "backports.functools-lru-cache (>=1.2.1) ; python_version < \"3.2\""
+      ]
+    },
+    {
+      "pin": "wheel==0.42.0",
+      "filename": "wheel-0.42.0-py3-none-any.whl",
+      "sha256": "177f9c9b0d45c47873b619f5b650346d632cdc35fb5e4d25058e09c9e581433d",
+      "size": 65375,
+      "source": "https://files.pythonhosted.org/packages/c7/c3/55076fc728723ef927521abaa1955213d094933dc36d4a2008d5101e1af5/wheel-0.42.0-py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/wheel/0.42.0/json",
+      "requires_dist": [
+        "pytest >= 6.0.0 ; extra == \"test\"",
+        "setuptools >= 65 ; extra == \"test\""
+      ]
+    },
+    {
+      "pin": "zipp==3.15.0",
+      "filename": "zipp-3.15.0-py3-none-any.whl",
+      "sha256": "48904fc76a60e542af151aded95726c1a5c34ed43ab4134b597665c86d7ad556",
+      "size": 6758,
+      "source": "https://files.pythonhosted.org/packages/5b/fa/c9e82bbe1af6266adf08afb563905eb87cab83fde00a0a08963510621047/zipp-3.15.0-py3-none-any.whl",
+      "metadata": "https://pypi.org/pypi/zipp/3.15.0/json",
+      "requires_dist": [
+        "sphinx (>=3.5) ; extra == 'docs'",
+        "jaraco.packaging (>=9) ; extra == 'docs'",
+        "rst.linker (>=1.9) ; extra == 'docs'",
+        "furo ; extra == 'docs'",
+        "sphinx-lint ; extra == 'docs'",
+        "jaraco.tidelift (>=1.4) ; extra == 'docs'",
+        "pytest (>=6) ; extra == 'testing'",
+        "pytest-checkdocs (>=2.4) ; extra == 'testing'",
+        "flake8 (<5) ; extra == 'testing'",
+        "pytest-cov ; extra == 'testing'",
+        "pytest-enabler (>=1.3) ; extra == 'testing'",
+        "jaraco.itertools ; extra == 'testing'",
+        "jaraco.functools ; extra == 'testing'",
+        "more-itertools ; extra == 'testing'",
+        "big-O ; extra == 'testing'",
+        "pytest-black (>=0.3.7) ; (platform_python_implementation != \"PyPy\") and extra == 'testing'",
+        "pytest-mypy (>=0.9.1) ; (platform_python_implementation != \"PyPy\") and extra == 'testing'",
+        "pytest-flake8 ; (python_version < \"3.12\") and extra == 'testing'"
+      ]
+    }
+  ]
+}

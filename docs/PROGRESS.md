@@ -9,7 +9,9 @@
 - **P4 Gate verdict — ADJUST on 29 November 2026 IST.** Ten cases met the sample minimum. Zero Setting A-positive cases fell below the threshold of six. New cases may proceed under the adjusted plan. [Gate memo](gates/gate-memo.md) · [Deviations](deviations.md)
 - **P5 Benchmark — IN-PROGRESS.** Frozen-plan binding, case scoring,
   and descriptive checkpoint replay are implemented. Black, Poetry,
-  and pandas case queues are pinned. The first pandas case is #13509.
+  and pandas case queues are pinned. The first pandas case, #13509,
+  passed three fixed baselines and has one Setting B positive in
+  `study-pandas-13509-r5-20261129`.
   [Post-gate benchmark](post-gate-benchmark.md)
 - **P6 and P8–P9 — NOT-STARTED.** The conditional mutation/ML work, study report and agent layer follow the relevant benchmark evidence. [Master plan](../MASTER-FULL.md)
 - **P7 Real CLI — DONE on 29 November 2026.** Both Black diffs ranked deterministically from one pinned coverage base. A clean-checkout replay matched both saved rankings. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
@@ -110,10 +112,10 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 
 ## Open blockers and next three actions
 
-1. Verify pandas #13509 with pinned native extensions in the offline
-   sandbox. Record the exact setup receipts and test disposition.
-2. Continue the pinned pandas, Black, and Poetry queues toward 50 new
+1. Continue the pinned pandas, Black, and Poetry queues toward 50 new
    Setting B-positive cases across three projects. Retain all exclusions.
+2. Audit native binaries against each case's fixed and parent source.
+   Retain the publisher's pinned pytest scope for pandas cases.
 3. Replay baseline statistics from a clean checkout. Evaluate any
    eligible mutation-trained ranker using the frozen project-and-time
    split. [Frozen plan](analysis-plan.md)

@@ -80,6 +80,26 @@
   evidence that the correction is insufficient.
 - Owner confirmation or override — Pending.
 
+## AGENT-DECIDED Later Poetry dependency closure
+
+- Date — 29 November 2026 IST.
+- Decision — Resolve only the later Poetry case's pinned dependencies
+  from checksummed wheels acquired in a separate Docker build from
+  `https://pypi.org/` and `https://files.pythonhosted.org/`. Preserve
+  the previous wheelhouse and runtime for earlier cases.
+- Evidence — Poetry #3303 uses a different upstream dependency lock
+  from #3224 and #3263. The fixed and parent snapshots are pinned.
+  Its `poetry-core==1.1.0a0` is a Git dependency at
+  `5d5251c427aacedcf54f9743635a8124e5a26151`. Acquire that exact
+  commit from `https://github.com/python-poetry/poetry-core.git`
+  in the acquisition build and build its wheel offline.
+- Alternatives — The earlier Poetry environment applies where its
+  dependency lock matches. A sandbox import or test failure in the new
+  lock needs its own receipt.
+- What would change it — A viable wheel is missing or has a hash
+  mismatch against the pinned source.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Early freeze and ADJUST gate verdict
 
 - Date — 29 November 2026 IST.

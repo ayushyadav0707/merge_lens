@@ -1,0 +1,10 @@
+{
+  "image_id": "sha256:2849edc5ba81f84b9275fe9fba1f8e3be1aa12c696780f7ea57d8c9de6d6ab6b",
+  "base_image_id": "sha256:a50165fd5658783caf7faeaa151a1273da976ae9739ea6634d56cf2a6c877042",
+  "lock_sha256": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+  "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+  "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+  "native_artifact_sha256": "4858ed9723922169fff38b3c6bdc4930725f0cc4875d813fcb9fd191d77e731d",
+  "extension_count": 16,
+  "test_loader_sha256": "eec0b206a968fdec6919d8d7ed1f6b43789a57b75340a74aeff263e5f3c7de1a"
+}

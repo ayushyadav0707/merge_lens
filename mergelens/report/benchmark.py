@@ -91,7 +91,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("archives", nargs="+", type=Path)
     args = parser.parse_args()
-    summary = summarize_benchmark(_report(archive) for archive in args.archives)
+    summary = summarize_benchmark(_report(archive.resolve(strict=True)) for archive in args.archives)
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(summary, output, indent=2, allow_nan=False)
         output.write("\n")

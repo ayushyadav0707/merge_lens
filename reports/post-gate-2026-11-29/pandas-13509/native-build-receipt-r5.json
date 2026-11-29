@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "returncode": 0,
+  "stdout": "\nusage(total=67108864, used=57573376, free=9535488)\n16 extensions\n",
+  "stderr": "",
+  "image_id": "sha256:c659e0e8ac81de134ef5ef05e54a76a915e7779430f1470aefa73147bfe122c8",
+  "driver_sha256": "890f426b981675f5c47b59d9f12d88559499c862de7ef176e48334633206e057"
+}

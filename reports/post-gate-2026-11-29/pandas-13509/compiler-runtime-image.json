@@ -1,0 +1,26 @@
+{
+  "image_id": "sha256:c659e0e8ac81de134ef5ef05e54a76a915e7779430f1470aefa73147bfe122c8",
+  "base_manifest": "sha256:47287d2f807e18545ef0c10941cc884835970fc9da43debabad1461b2782adde",
+  "target": {
+    "image_id": "sha256:9a509856f8b17b08dd6c62eecd477a59823cbd3bd2e13eb2981285156595cfbd",
+    "markers": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.7.17",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+      "platform_system": "Linux",
+      "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "python_full_version": "3.7.17",
+      "python_version": "3.7",
+      "sys_platform": "linux"
+    },
+    "pip_version": "23.0.1"
+  },
+  "lock_sha256": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+  "wheel_count": 20,
+  "dockerfile_sha256": "e7ec67cc1edb4b1fe4ae48cbd80642286ada5f98da026287cdfd7068dd5bfb21",
+  "pytest_plugin_sha256": "651e446d580f083403710c441722f17e426c290a58554826a5863282f44784fc",
+  "installation": "Clean image build with network disabled, pip --require-hashes and pip check"
+}

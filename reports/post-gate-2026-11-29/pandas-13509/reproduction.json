@@ -1,0 +1,22 @@
+{
+  "run_id": "study-pandas-13509-r5-20261129",
+  "case_id": "pandas-13509",
+  "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+  "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+  "patch_sha256": "289a4b31f5fb8a59b56ac4b4145b51121f9fb1843601078a24deedb4d5c9c75c",
+  "preserved_fixed_test_paths": [
+    "pandas/tests/indexing/test_floats.py"
+  ],
+  "coverage_scope": [
+    "pandas/indexes/numeric.py"
+  ],
+  "suite_modules": [
+    "pandas/tests/indexing/test_floats.py"
+  ],
+  "analysis_fixtures": [
+    "asv_bench/vbench_to_asv.py",
+    "scripts/windows_builder/check_and_build.py",
+    "vb_suite/frame_methods.py",
+    "vb_suite/make.py"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "A": {},
+  "B": {
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_index_doc_example": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_misc": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_tuples": true,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_integer_positional_indexing": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_error": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_float": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_integer": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_non_numeric": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_with_mixed": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_float": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer_frame_getitem": false,
+    "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_non_numeric": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fixed": {
+    "revision": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+    "path": "pandas/_version.py",
+    "archive_sha256": "854337fddf2d9fd2faf1016407b0068b5b6d390c8cc34bdf489fa2ec65479ef3",
+    "exact_blob_sha256": "3ac80704bdad63f85852777b61c595159da6643eeb8bfcb3878ce5daa4b07197"
+  },
+  "buggy": {
+    "revision": "042b6f00ad691345812e61bb7e86e52476805602",
+    "path": "pandas/_version.py",
+    "archive_sha256": "4e92638d6ea811e644f308e5a861dd588cf32379ba0707dffee7b0aa0c836f2a",
+    "exact_blob_sha256": "3ac80704bdad63f85852777b61c595159da6643eeb8bfcb3878ce5daa4b07197"
+  }
+}

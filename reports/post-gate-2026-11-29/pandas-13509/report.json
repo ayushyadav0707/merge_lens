@@ -1,0 +1,451 @@
+{
+  "case": {
+    "baseline_failing_count": 0,
+    "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+    "case_id": "pandas-13509",
+    "exclusion_reason": null,
+    "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+    "flaky_count": 0,
+    "image_digest": "sha256:2849edc5ba81f84b9275fe9fba1f8e3be1aa12c696780f7ea57d8c9de6d6ab6b",
+    "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+    "preexisting_count": 0,
+    "project": "pandas",
+    "python_version": "3.7.17",
+    "reverse_patch_applies": true,
+    "source": "PyBugHive",
+    "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+    "stable_count": 13,
+    "status": "accepted"
+  },
+  "cost": {
+    "artifact_bytes": 1290034,
+    "case_elapsed_s": 28.729254891000892,
+    "case_id": "pandas-13509",
+    "exclusion_reason": null,
+    "fixed_suite_median_s": 3.024881765999453,
+    "ranking_elapsed_s": 6.53635038700304,
+    "ranking_overhead": 2.160861446048408,
+    "run_id": "study-pandas-13509-r5-20261129",
+    "sandbox_elapsed_s": 21.559652799001924,
+    "status": "accepted"
+  },
+  "cutoffs": {
+    "by_setting": {
+      "A": {
+        "budget_s": "0",
+        "k": 0
+      },
+      "B": {
+        "budget_s": "0.01464564800262451141",
+        "k": 2
+      }
+    },
+    "provisional": false
+  },
+  "data": "REAL DATA",
+  "exclusion_detail": null,
+  "input_sha256": {
+    "analysis-plan.md": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+    "case-evidence.json": "ea71a2e64f9180e5a7c7de2ce110560024760d6fcf9f7fa89c9bb3531d973780",
+    "cases.jsonl": "9c7731d7e79fef44ba90503115db26962871b3c54993939a21e3df024536394a",
+    "labels.json": "d8c9ca2ef05fb6de27caa9b20f592ea224098784920780ed00ec09e2d50b84f0",
+    "observations/baseline-1/execution.json": "4bcaf4052cc5ed52ef6f6e6148ad17922aa07ca426a58a9b9fc0b3c32ff36713",
+    "observations/baseline-2/execution.json": "f51d59e3ddbd87f922999ea1b35a1021f57abd541cf3ad5b9e36dc8f1c95dc60",
+    "observations/baseline-3/execution.json": "ac577a971a16151e4db847a29f68451e96e7cc2923fd7190c63c00ac9e10ff38",
+    "ordering/A/random-orders.json": "a652405f12549ed2eac09fe91132f276123de96bb4b12941ef24dc541c900cd1",
+    "ordering/A/rankings.jsonl": "a2c3dbf062b19dc721baec159735643c317bf7108782bdbea85d1fcc7f677e61",
+    "ordering/B/random-orders.json": "bb86e836bf60cf8f8c2a162cd66cd1eabeb5936afed3ade3d70d19cebe37815d",
+    "ordering/B/rankings.jsonl": "da97be947ba1cb0822d7ec316c0c9c41de0083a0b62317933d47599b5f3f6739",
+    "rank-inputs.json": "494298a2bf52ad3ba609e5abe74a4361930e09801675fe4fcb24fc03f41f54f9",
+    "reproduction.json": "ffa3a137269959ef1d2b49642066315c7fb4800546bbd9e8623563b4e1d464de",
+    "run.jsonl": "3ecaf8c93b17e4f145f671a61b5fb01c9582d527df75e2be83425e0a38fde738",
+    "tests.jsonl": "8c1722d9e5932c325455d5af09929dc19d91f52dd02601e94c70afe3bb9e1709"
+  },
+  "reproduction": {
+    "analysis_fixtures": [
+      "asv_bench/vbench_to_asv.py",
+      "scripts/windows_builder/check_and_build.py",
+      "vb_suite/frame_methods.py",
+      "vb_suite/make.py"
+    ],
+    "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+    "case_id": "pandas-13509",
+    "coverage_scope": [
+      "pandas/indexes/numeric.py"
+    ],
+    "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+    "patch_sha256": "289a4b31f5fb8a59b56ac4b4145b51121f9fb1843601078a24deedb4d5c9c75c",
+    "preserved_fixed_test_paths": [
+      "pandas/tests/indexing/test_floats.py"
+    ],
+    "run_id": "study-pandas-13509-r5-20261129",
+    "suite_modules": [
+      "pandas/tests/indexing/test_floats.py"
+    ]
+  },
+  "settings": {
+    "A": {
+      "cutoffs": {
+        "budget_s": "0",
+        "k": 0
+      },
+      "labels": {},
+      "positives": 0,
+      "rankers": {
+        "changed-file": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "pandas-13509",
+            "ordered_test_ids": [],
+            "ranker": "changed-file",
+            "reasons": [],
+            "run_id": "study-pandas-13509-r5-20261129",
+            "scores": []
+          },
+          "sample_count": 1
+        },
+        "coverage-based": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "pandas-13509",
+            "ordered_test_ids": [],
+            "ranker": "coverage-based",
+            "reasons": [],
+            "run_id": "study-pandas-13509-r5-20261129",
+            "scores": []
+          },
+          "sample_count": 1
+        },
+        "random": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "pandas-13509",
+            "ordered_test_ids": [],
+            "ranker": "random",
+            "reasons": [],
+            "run_id": "study-pandas-13509-r5-20261129",
+            "scores": []
+          },
+          "sample_count": 1000
+        }
+      }
+    },
+    "B": {
+      "cutoffs": {
+        "budget_s": "0.01464564800262451141",
+        "k": 2
+      },
+      "labels": {
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_index_doc_example": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_misc": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_tuples": true,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_integer_positional_indexing": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_error": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_float": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_integer": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_non_numeric": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_with_mixed": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_float": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer_frame_getitem": false,
+        "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_non_numeric": false
+      },
+      "positives": 1,
+      "rankers": {
+        "changed-file": {
+          "apfd_exact": "21/26",
+          "metrics": {
+            "apfd": 0.8076923076923077,
+            "missed_failure_rate": 1.0,
+            "recall_at_budget": 0.0,
+            "recall_at_k": 0.0,
+            "time_to_first_s": 0.03175854682922363
+          },
+          "ranking": {
+            "case_id": "pandas-13509",
+            "ordered_test_ids": [
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_index_doc_example",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_misc",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_tuples",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_integer_positional_indexing",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_error",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_float",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_integer",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_non_numeric",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_with_mixed",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_float",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer_frame_getitem",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_non_numeric"
+            ],
+            "ranker": "changed-file",
+            "reasons": [
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Static imports link this test to a changed file"
+              ]
+            ],
+            "run_id": "study-pandas-13509-r5-20261129",
+            "scores": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "sample_count": 1
+        },
+        "coverage-based": {
+          "apfd_exact": "21/26",
+          "metrics": {
+            "apfd": 0.8076923076923077,
+            "missed_failure_rate": 1.0,
+            "recall_at_budget": 0.0,
+            "recall_at_k": 0.0,
+            "time_to_first_s": 0.03175854682922363
+          },
+          "ranking": {
+            "case_id": "pandas-13509",
+            "ordered_test_ids": [
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_index_doc_example",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_misc",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_tuples",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_float",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_integer_positional_indexing",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_error",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_integer",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_non_numeric",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_with_mixed",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_float",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer_frame_getitem",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_non_numeric"
+            ],
+            "ranker": "coverage-based",
+            "reasons": [
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ]
+            ],
+            "run_id": "study-pandas-13509-r5-20261129",
+            "scores": [
+              2,
+              2,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "random": {
+          "apfd_exact": "813/1625",
+          "metrics": {
+            "apfd": 0.5003076923076923,
+            "missed_failure_rate": 0.845,
+            "recall_at_budget": 0.117,
+            "recall_at_k": 0.155,
+            "time_to_first_s": 0.07440152478218079
+          },
+          "ranking": {
+            "case_id": "pandas-13509",
+            "ordered_test_ids": [
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_non_numeric",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_misc",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_float",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_integer_positional_indexing",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_error",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_float",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_integer",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_with_mixed",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_index_doc_example",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_slice_integer_frame_getitem",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_floating_tuples",
+              "pandas/tests/indexing/test_floats.py::TestFloatIndexers::test_scalar_non_numeric"
+            ],
+            "ranker": "random",
+            "reasons": [
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ]
+            ],
+            "run_id": "study-pandas-13509-r5-20261129",
+            "scores": [
+              13,
+              12,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "sample_count": 1000
+        }
+      }
+    }
+  },
+  "source_run": {
+    "end_time": "2026-11-29T11:59:47.932915+00:00",
+    "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+    "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+    "run_id": "study-pandas-13509-r5-20261129",
+    "seeds": {
+      "bootstrap": 953,
+      "random": 417
+    },
+    "start_time": "2026-11-29T11:59:19.201742+00:00"
+  }
+}

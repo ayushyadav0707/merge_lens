@@ -1,0 +1,144 @@
+{
+  "lock_sha256": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+  "requests_sha256": "b27f86528dc8714e193fbb38118e7f17d7cf4f4865c7bbe14e97a9f92548aacd",
+  "target": {
+    "image_id": "sha256:9a509856f8b17b08dd6c62eecd477a59823cbd3bd2e13eb2981285156595cfbd",
+    "markers": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.7.17",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+      "platform_system": "Linux",
+      "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "python_full_version": "3.7.17",
+      "python_version": "3.7",
+      "sys_platform": "linux"
+    },
+    "pip_version": "23.0.1"
+  },
+  "version": 1,
+  "wheels": [
+    {
+      "filename": "attrs-19.3.0-py2.py3-none-any.whl",
+      "name": "attrs",
+      "sha256": "08a96c641c3a74e44eb59afb61a24f2cb9f4d7188748e76ba4bb5edfa3cb7d1c",
+      "version": "19.3.0"
+    },
+    {
+      "filename": "coverage-5.1-cp37-cp37m-manylinux1_x86_64.whl",
+      "name": "coverage",
+      "sha256": "adeb4c5b608574a3d647011af36f7586811a2c1197c861aedb548dd2453b41cd",
+      "version": "5.1"
+    },
+    {
+      "filename": "Cython-0.29.36-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl",
+      "name": "cython",
+      "sha256": "69af2365de2343b4e5a61c567e7611ddf2575ae6f6e5c01968f7d4f2747324eb",
+      "version": "0.29.36"
+    },
+    {
+      "filename": "importlib_metadata-1.7.0-py2.py3-none-any.whl",
+      "name": "importlib-metadata",
+      "sha256": "dc15b2969b4ce36305c51eebe62d418ac7791e9a157911d58bfb1f9ccd8e2070",
+      "version": "1.7.0"
+    },
+    {
+      "filename": "more_itertools-8.3.0-py3-none-any.whl",
+      "name": "more-itertools",
+      "sha256": "7818f596b1e87be009031c7653d01acc46ed422e6656b394b0f765ce66ed4982",
+      "version": "8.3.0"
+    },
+    {
+      "filename": "nose-1.3.7-py3-none-any.whl",
+      "name": "nose",
+      "sha256": "9ff7c6cc443f8c51994b34a667bbcf45afd6d945be7477b52e97516fd17c53ac",
+      "version": "1.3.7"
+    },
+    {
+      "filename": "numpy-1.16.0-cp37-cp37m-manylinux1_x86_64.whl",
+      "name": "numpy",
+      "sha256": "b19a47ff1bd2fca0cacdfa830c967746764c32dca6a0c0328d9c893f4bfe2f6b",
+      "version": "1.16.0"
+    },
+    {
+      "filename": "packaging-20.4-py2.py3-none-any.whl",
+      "name": "packaging",
+      "sha256": "998416ba6962ae7fbd6596850b80e17859a5753ba17c32284f67bfff33784181",
+      "version": "20.4"
+    },
+    {
+      "filename": "pluggy-0.13.1-py2.py3-none-any.whl",
+      "name": "pluggy",
+      "sha256": "966c145cd83c96502c3c3868f50408687b38434af77734af1e9ca461a4081d2d",
+      "version": "0.13.1"
+    },
+    {
+      "filename": "py-1.8.1-py2.py3-none-any.whl",
+      "name": "py",
+      "sha256": "c20fdd83a5dbc0af9efd622bee9a5564e278f6380fffcacc43ba6f43db2813b0",
+      "version": "1.8.1"
+    },
+    {
+      "filename": "pyparsing-2.4.7-py2.py3-none-any.whl",
+      "name": "pyparsing",
+      "sha256": "ef9d7589ef3c200abe66653d3f1ab1033c3c419ae9b9bdb1240a85b024efc88b",
+      "version": "2.4.7"
+    },
+    {
+      "filename": "pytest-5.4.3-py3-none-any.whl",
+      "name": "pytest",
+      "sha256": "5c0db86b698e8f170ba4582a492248919255fcd4c79b1ee64ace34301fb589a1",
+      "version": "5.4.3"
+    },
+    {
+      "filename": "pytest_cov-2.9.0-py2.py3-none-any.whl",
+      "name": "pytest-cov",
+      "sha256": "c87dfd8465d865655a8213859f1b4749b43448b5fae465cb981e16d52a811424",
+      "version": "2.9.0"
+    },
+    {
+      "filename": "python_dateutil-2.6.1-py2.py3-none-any.whl",
+      "name": "python-dateutil",
+      "sha256": "95511bae634d69bc7329ba55e646499a842bc4ec342ad54a8cdb65645a0aad3c",
+      "version": "2.6.1"
+    },
+    {
+      "filename": "pytz-2017.3-py2.py3-none-any.whl",
+      "name": "pytz",
+      "sha256": "c41c62827ce9cafacd6f2f7018e4f83a6f1986e87bfd000b8cfbd4ab5da95f1a",
+      "version": "2017.3"
+    },
+    {
+      "filename": "setuptools-39.1.0-py2.py3-none-any.whl",
+      "name": "setuptools",
+      "sha256": "0cb8b8625bfdcc2d43ea4b9cdba0b39b2b7befc04f3088897031082aa16ce186",
+      "version": "39.1.0"
+    },
+    {
+      "filename": "six-1.15.0-py2.py3-none-any.whl",
+      "name": "six",
+      "sha256": "8b74bedcbbbaca38ff6d7491d76f2b06b3592611af620f8426e82dddb04a5ced",
+      "version": "1.15.0"
+    },
+    {
+      "filename": "wcwidth-0.2.4-py2.py3-none-any.whl",
+      "name": "wcwidth",
+      "sha256": "79375666b9954d4a1a10739315816324c3e73110af9d0e102d906fdb0aec009f",
+      "version": "0.2.4"
+    },
+    {
+      "filename": "wheel-0.42.0-py3-none-any.whl",
+      "name": "wheel",
+      "sha256": "177f9c9b0d45c47873b619f5b650346d632cdc35fb5e4d25058e09c9e581433d",
+      "version": "0.42.0"
+    },
+    {
+      "filename": "zipp-3.15.0-py3-none-any.whl",
+      "name": "zipp",
+      "sha256": "48904fc76a60e542af151aded95726c1a5c34ed43ab4134b597665c86d7ad556",
+      "version": "3.15.0"
+    }
+  ]
+}
