@@ -1,0 +1,1779 @@
+{
+  "data": "REAL DATA",
+  "attempts": [
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-111/study-black-111-20261129",
+      "run": {
+        "run_id": "study-black-111-20261129",
+        "git_commit": "453a45b140b5de046a8a851f4749d3bd53200f1d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:31:18.278155+00:00",
+        "end_time": "2026-11-29T11:31:52.856172+00:00"
+      },
+      "case": {
+        "case_id": "black-111",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "19d69b34e5e90589e4be4185852aab7135d59303",
+        "buggy_commit": "e41844feb74fe266f4cc44f0b5ee57c03e138c2c",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 27,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 22,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "68e7c23979042a9f208c3e2c54d40938ad42c032cf693ab0e573b2271529b238",
+      "usage": "engineering attempt before tie-break correction"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-111/study-black-111-r2-20261129",
+      "run": {
+        "run_id": "study-black-111-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:35:15.233061+00:00",
+        "end_time": "2026-11-29T11:35:54.944382+00:00"
+      },
+      "case": {
+        "case_id": "black-111",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "19d69b34e5e90589e4be4185852aab7135d59303",
+        "buggy_commit": "e41844feb74fe266f4cc44f0b5ee57c03e138c2c",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 27,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 22,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "d8983a01f199c610d1caeef435e274dbd029ee61ae410f42029d2fc1e3f77489",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-112/study-black-112-20261129",
+      "run": {
+        "run_id": "study-black-112-20261129",
+        "git_commit": "453a45b140b5de046a8a851f4749d3bd53200f1d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:31:52.981913+00:00",
+        "end_time": "2026-11-29T11:32:24.380365+00:00"
+      },
+      "case": {
+        "case_id": "black-112",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "9138a75b759ecb690d63924503f88bfbc82d4862",
+        "buggy_commit": "1909d8cc6b6ef62ea285a69f6d8b25630d85f04a",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 27,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 26,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "09e9fcc5ec9f72e768185f8eb2e5e4f2f0ee5056e86cc8ee44774d108ef5dec1",
+      "usage": "engineering attempt before tie-break correction"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-112/study-black-112-r2-20261129",
+      "run": {
+        "run_id": "study-black-112-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:35:55.078679+00:00",
+        "end_time": "2026-11-29T11:36:30.539626+00:00"
+      },
+      "case": {
+        "case_id": "black-112",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "9138a75b759ecb690d63924503f88bfbc82d4862",
+        "buggy_commit": "1909d8cc6b6ef62ea285a69f6d8b25630d85f04a",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 27,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 26,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "6fcd8493b37f3e0ca6cce3cafa6ed801081a956f5128f4dd7cec95c7b437351c",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-130/study-black-130-20261129",
+      "run": {
+        "run_id": "study-black-130-20261129",
+        "git_commit": "453a45b140b5de046a8a851f4749d3bd53200f1d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:32:24.516192+00:00",
+        "end_time": "2026-11-29T11:32:26.805517+00:00"
+      },
+      "case": {
+        "case_id": "black-130",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+        "buggy_commit": "2e52a2b3ecc0fe025439c3db05a4457ab14f167b",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "aafe5569f37944f2361c39b01f08e13ec422fd6d11f19dd76583b1230029ddd0",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'appdirs'"
+        ]
+      },
+      "usage": "engineering attempt before tie-break correction"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-130/study-black-130-r2-20261129",
+      "run": {
+        "run_id": "study-black-130-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:36:30.675174+00:00",
+        "end_time": "2026-11-29T11:36:33.588898+00:00"
+      },
+      "case": {
+        "case_id": "black-130",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+        "buggy_commit": "2e52a2b3ecc0fe025439c3db05a4457ab14f167b",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "770c63fb73938dc1cfbcbde75b4b6cccd6f58308f5e43573f22bc120199ad1af",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'appdirs'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-130/study-black-130-r4-20261129",
+      "run": {
+        "run_id": "study-black-130-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:52:49.351707+00:00",
+        "end_time": "2026-11-29T11:53:30.290241+00:00"
+      },
+      "case": {
+        "case_id": "black-130",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+        "buggy_commit": "2e52a2b3ecc0fe025439c3db05a4457ab14f167b",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:62a4cc1109ea1b6f5b61759eabf6921375625c28b68eeaea3140f902fc796cd8",
+        "reverse_patch_applies": true,
+        "stable_count": 39,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "66a91c4fa1e2cada9e32f599da32808261acc08339ec9762c25c7ee353f42fc0",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-132/study-black-132-r2-20261129",
+      "run": {
+        "run_id": "study-black-132-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:41:25.311656+00:00",
+        "end_time": "2026-11-29T11:42:00.282194+00:00"
+      },
+      "case": {
+        "case_id": "black-132",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "a764f1bb3b459ee6f2e752e3d67793b119a2144a",
+        "buggy_commit": "f294cc272c3aa5b8d3cd35b9f9283721b7e458d8",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 27,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "a9d6cde19286b4acfaeb45c7df7b6aceb281969d4e841a6a81cf6bd2d00a8db3",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-133/study-black-133-r2-20261129",
+      "run": {
+        "run_id": "study-black-133-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:42:00.458792+00:00",
+        "end_time": "2026-11-29T11:42:03.081746+00:00"
+      },
+      "case": {
+        "case_id": "black-133",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "d73166c42b7de83249d17125cae3c2594a25b2c3",
+        "buggy_commit": "b5b658da0683c3e0806461946d8b492784e26d97",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "fa819966cf48384a0be3a47c4d5c6585fce320860b66ecb46b4c58b7048a7c1f",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'appdirs'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-133/study-black-133-r3-20261129",
+      "run": {
+        "run_id": "study-black-133-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:07.336700+00:00",
+        "end_time": "2026-11-29T11:49:09.284777+00:00"
+      },
+      "case": {
+        "case_id": "black-133",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "d73166c42b7de83249d17125cae3c2594a25b2c3",
+        "buggy_commit": "b5b658da0683c3e0806461946d8b492784e26d97",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:d572f640670dbdc9e7f61bf6abc3939efb5bd51d25c132f49ccd3a0c2b272416",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "844759e65569fe3949b5b5f08c8cfc30a331d736c357a33be044299cd1cba978",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-133/study-black-133-r4-20261129",
+      "run": {
+        "run_id": "study-black-133-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:51:32.167426+00:00",
+        "end_time": "2026-11-29T11:52:15.115556+00:00"
+      },
+      "case": {
+        "case_id": "black-133",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "d73166c42b7de83249d17125cae3c2594a25b2c3",
+        "buggy_commit": "b5b658da0683c3e0806461946d8b492784e26d97",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:62a4cc1109ea1b6f5b61759eabf6921375625c28b68eeaea3140f902fc796cd8",
+        "reverse_patch_applies": true,
+        "stable_count": 38,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 33,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "06985954f88f4511213c8fa607cd693473e35164c1f71fa9557baa76ec83247b",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-141/study-black-141-r2-20261129",
+      "run": {
+        "run_id": "study-black-141-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:42:03.184019+00:00",
+        "end_time": "2026-11-29T11:42:05.670453+00:00"
+      },
+      "case": {
+        "case_id": "black-141",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "9d671bdbe13ab68cea1bba15001c43e90cf2c1a6",
+        "buggy_commit": "92957a41e3f909c7b813b448f65cd437cf0139f2",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "54f52e3a29b4ce5201f7a188c9ea84e1ec60a8126e6189980b5b2239ad52eddf",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'appdirs'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-141/study-black-141-r3-20261129",
+      "run": {
+        "run_id": "study-black-141-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:09.416951+00:00",
+        "end_time": "2026-11-29T11:49:11.602579+00:00"
+      },
+      "case": {
+        "case_id": "black-141",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "9d671bdbe13ab68cea1bba15001c43e90cf2c1a6",
+        "buggy_commit": "92957a41e3f909c7b813b448f65cd437cf0139f2",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:d572f640670dbdc9e7f61bf6abc3939efb5bd51d25c132f49ccd3a0c2b272416",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "cc5736f9360b4b419ee2be697b7ab06b0eed8d911804225eeaa0d8c200f841ef",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-141/study-black-141-r4-20261129",
+      "run": {
+        "run_id": "study-black-141-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:52:15.416812+00:00",
+        "end_time": "2026-11-29T11:52:56.433048+00:00"
+      },
+      "case": {
+        "case_id": "black-141",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "9d671bdbe13ab68cea1bba15001c43e90cf2c1a6",
+        "buggy_commit": "92957a41e3f909c7b813b448f65cd437cf0139f2",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:62a4cc1109ea1b6f5b61759eabf6921375625c28b68eeaea3140f902fc796cd8",
+        "reverse_patch_applies": true,
+        "stable_count": 41,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 36,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "521ad97f06f66d50e4ac54b177fabea3f81839b8209969bafc071f49a89da484",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-154/study-black-154-r3-20261129",
+      "run": {
+        "run_id": "study-black-154-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:11.739371+00:00",
+        "end_time": "2026-11-29T11:49:13.674428+00:00"
+      },
+      "case": {
+        "case_id": "black-154",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "52fda8b0e9e52e94aae6cb3170c9b1b492a2d8b4",
+        "buggy_commit": "29e97d1d4a7717f1bd0ca35cacf2f2ce6d815b0c",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:d572f640670dbdc9e7f61bf6abc3939efb5bd51d25c132f49ccd3a0c2b272416",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "fa9ee52bc440dd5eb171eff3aadd239752b3bf93b80fbc82d6c9a6928f712849",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-154/study-black-154-r4-20261129",
+      "run": {
+        "run_id": "study-black-154-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:52:56.733112+00:00",
+        "end_time": "2026-11-29T11:53:37.302725+00:00"
+      },
+      "case": {
+        "case_id": "black-154",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "52fda8b0e9e52e94aae6cb3170c9b1b492a2d8b4",
+        "buggy_commit": "29e97d1d4a7717f1bd0ca35cacf2f2ce6d815b0c",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:62a4cc1109ea1b6f5b61759eabf6921375625c28b68eeaea3140f902fc796cd8",
+        "reverse_patch_applies": true,
+        "stable_count": 40,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "6d73dce85c59fd3fd8fd9d33d85fefac63bd411cf2e677e394ea85b00dddf0f9",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-183/study-black-183-r3-20261129",
+      "run": {
+        "run_id": "study-black-183-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:13.837673+00:00",
+        "end_time": "2026-11-29T11:49:15.841551+00:00"
+      },
+      "case": {
+        "case_id": "black-183",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "cfb003f51c89802b5bca29018fde62c4501a8940",
+        "buggy_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:d572f640670dbdc9e7f61bf6abc3939efb5bd51d25c132f49ccd3a0c2b272416",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "0186461033cd69d40f8a6cf0a74d084e37e5ec98e06c25fd7d63ef2ecf5e66a4",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-183/study-black-183-r4-20261129",
+      "run": {
+        "run_id": "study-black-183-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:53:37.513945+00:00",
+        "end_time": "2026-11-29T11:54:19.351879+00:00"
+      },
+      "case": {
+        "case_id": "black-183",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "cfb003f51c89802b5bca29018fde62c4501a8940",
+        "buggy_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:62a4cc1109ea1b6f5b61759eabf6921375625c28b68eeaea3140f902fc796cd8",
+        "reverse_patch_applies": true,
+        "stable_count": 44,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 39,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "84bfbbb6ccb1c32965b931788acc0875e21b1c5b586f0d4090859035b9926a4b",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-185/study-black-185-r3-20261129",
+      "run": {
+        "run_id": "study-black-185-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:15.973605+00:00",
+        "end_time": "2026-11-29T11:49:17.948402+00:00"
+      },
+      "case": {
+        "case_id": "black-185",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+        "buggy_commit": "c6a6cfd3a293a69c29f93beca1c64bd857371e14",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:d572f640670dbdc9e7f61bf6abc3939efb5bd51d25c132f49ccd3a0c2b272416",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "ba6f79a5e53bc2c5aa9bae06bda23c1a49c25e9c1da111a07f4126b7efe618ea",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-185/study-black-185-r4-20261129",
+      "run": {
+        "run_id": "study-black-185-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:54:19.578421+00:00",
+        "end_time": "2026-11-29T11:55:02.856202+00:00"
+      },
+      "case": {
+        "case_id": "black-185",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+        "buggy_commit": "c6a6cfd3a293a69c29f93beca1c64bd857371e14",
+        "python_version": "3.7.17",
+        "lockfile_hash": "78d382d26a55bad644688a072e6bb22fa0f0481c3afa29dad5c9ae6caffe42be",
+        "image_digest": "sha256:62a4cc1109ea1b6f5b61759eabf6921375625c28b68eeaea3140f902fc796cd8",
+        "reverse_patch_applies": true,
+        "stable_count": 44,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 43,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "3711950c612b061c93aff6d839273b6c898f6e4e48b54c1e7d18a6f7af454e74",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-193/study-black-193-r3-20261129",
+      "run": {
+        "run_id": "study-black-193-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:18.090239+00:00",
+        "end_time": "2026-11-29T11:49:20.020103+00:00"
+      },
+      "case": {
+        "case_id": "black-193",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "5a47fd13cc4c9f43270dd12c37577244c1eabfcc",
+        "buggy_commit": "8b64e916f65f2c1023f9abd6243a904bfbcd8fe9",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:68e46a604873aac60c3c211b79f340f1e2bc8822b2502f3b9230189afa937ffc",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "1b912bd3141e1382029671b57cba81446854c5cec8f4fc1820ae1e02f2dc77b3",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-193/study-black-193-r4-20261129",
+      "run": {
+        "run_id": "study-black-193-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:55:03.151718+00:00",
+        "end_time": "2026-11-29T11:55:47.527454+00:00"
+      },
+      "case": {
+        "case_id": "black-193",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "5a47fd13cc4c9f43270dd12c37577244c1eabfcc",
+        "buggy_commit": "8b64e916f65f2c1023f9abd6243a904bfbcd8fe9",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 50,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 42,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "977506a98f20eda60995a587bcd5f7e274e816bc55f5d01376dfd188c22094e6",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-215/study-black-215-r3-20261129",
+      "run": {
+        "run_id": "study-black-215-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:20.152455+00:00",
+        "end_time": "2026-11-29T11:49:22.066812+00:00"
+      },
+      "case": {
+        "case_id": "black-215",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "3ad0f5855c46410652b27b5e09c6f22314241757",
+        "buggy_commit": "665ed8a2403161a987c49e1818f2376840723b96",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:68e46a604873aac60c3c211b79f340f1e2bc8822b2502f3b9230189afa937ffc",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "1e5941ccbf9d625cdb33f283030aed7eb62e2f6683a593a4079aaf9db2d05a6f",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-215/study-black-215-r4-20261129",
+      "run": {
+        "run_id": "study-black-215-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:55:47.763844+00:00",
+        "end_time": "2026-11-29T11:56:34.216353+00:00"
+      },
+      "case": {
+        "case_id": "black-215",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "3ad0f5855c46410652b27b5e09c6f22314241757",
+        "buggy_commit": "665ed8a2403161a987c49e1818f2376840723b96",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 50,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 49,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "11c01204a467fd4c8d07a107232ec27941ff08476098b04cd15194f05769d48f",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-224/study-black-224-r3-20261129",
+      "run": {
+        "run_id": "study-black-224-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:49:22.204803+00:00",
+        "end_time": "2026-11-29T11:49:24.177098+00:00"
+      },
+      "case": {
+        "case_id": "black-224",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "808754af18f1cea2444c6facf63f3a86952c5d44",
+        "buggy_commit": "86e1c3650741ce9641a14a89db6162f30786f093",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:68e46a604873aac60c3c211b79f340f1e2bc8822b2502f3b9230189afa937ffc",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "085f4849a79bd7ac234f44a17561d12f03aab08b71e6c2ec4b134a79d0d3c45a",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'black'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-224/study-black-224-r4-20261129",
+      "run": {
+        "run_id": "study-black-224-r4-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:56:34.456079+00:00",
+        "end_time": "2026-11-29T11:57:19.972902+00:00"
+      },
+      "case": {
+        "case_id": "black-224",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "808754af18f1cea2444c6facf63f3a86952c5d44",
+        "buggy_commit": "86e1c3650741ce9641a14a89db6162f30786f093",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 50,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 49,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "b41423d8bd93b60194ae2fb55d971d0fd17bd103e3dea2e2b57e9553872d5474",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-232/study-black-232-r4-20261129",
+      "run": {
+        "run_id": "study-black-232-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:59:17.742659+00:00",
+        "end_time": "2026-11-29T12:00:09.765870+00:00"
+      },
+      "case": {
+        "case_id": "black-232",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "d638d56e0e383caeeff048e76b02b50b29367c3d",
+        "buggy_commit": "23a00f051576d2e7edd18b6af382902cc34ea4a2",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 66,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 65,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "47c1f32ae435e47dc5a6a410b9d84032a83496ce7ed529b1f38a05ddabb3731e",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-234/study-black-234-r4-20261129",
+      "run": {
+        "run_id": "study-black-234-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:00:10.071863+00:00",
+        "end_time": "2026-11-29T12:00:52.705468+00:00"
+      },
+      "case": {
+        "case_id": "black-234",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9",
+        "buggy_commit": "808754af18f1cea2444c6facf63f3a86952c5d44",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 50,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 48,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "8d4dcf1365d6de12eef123f30d4adbd9d0af301df4d967e54780e29a49f9f0a5",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-237/study-black-237-r4-20261129",
+      "run": {
+        "run_id": "study-black-237-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:00:53.006000+00:00",
+        "end_time": "2026-11-29T12:01:39.213221+00:00"
+      },
+      "case": {
+        "case_id": "black-237",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "91de9ea6e3a83fe29c165814271a9bffdd5e6097",
+        "buggy_commit": "f1f12284e0e9424890b2616b198e69ed7e147116",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 50,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 48,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "9db1f937af0970f145fcaa8dc122e95932a47c2b1cfa34c113389f7452f359c4",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-238/study-black-238-r4-20261129",
+      "run": {
+        "run_id": "study-black-238-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:01:39.515277+00:00",
+        "end_time": "2026-11-29T12:02:31.437423+00:00"
+      },
+      "case": {
+        "case_id": "black-238",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "658eb7161d8d0c23bafe4881e70518c33a74a4c1",
+        "buggy_commit": "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 50,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 45,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "9076b9996951f9a2c167e479b35d27b78ef9c2d64449f1b676906894dbe8ce5c",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-273/study-black-273-r4-20261129",
+      "run": {
+        "run_id": "study-black-273-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:02:31.745671+00:00",
+        "end_time": "2026-11-29T12:03:25.452949+00:00"
+      },
+      "case": {
+        "case_id": "black-273",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "23a00f051576d2e7edd18b6af382902cc34ea4a2",
+        "buggy_commit": "7fc6ce990669464f5172b63fafa3724f5f308be3",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 66,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 65,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "378c4b35580aa72b7cfebcde6d8a938daaa25d7a294cb07079da9093f70fcdd7",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-297/study-black-297-r4-20261129",
+      "run": {
+        "run_id": "study-black-297-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:03:25.742344+00:00",
+        "end_time": "2026-11-29T12:04:20.904892+00:00"
+      },
+      "case": {
+        "case_id": "black-297",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+        "buggy_commit": "728e5a2f1ed16e2cfe0ca5586edac6c10da436c5",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": true,
+        "stable_count": 64,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 59,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "01071dcc2e7c3cd149f3ef0eee489f45aa159d63cf8a3b6c3f322a01992735c4",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-329/study-black-329-r4-20261129",
+      "run": {
+        "run_id": "study-black-329-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:04:21.630555+00:00",
+        "end_time": "2026-11-29T12:04:24.424683+00:00"
+      },
+      "case": {
+        "case_id": "black-329",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+        "buggy_commit": "013cb2b374cc6d649d25bc35ba592a8f88f484df",
+        "python_version": "3.7.17",
+        "lockfile_hash": "4a8d393c4e1e3dbbc98e3d5a64d501f12d80c20d258be48e491828260a61f673",
+        "image_digest": "sha256:659a7dd3ebb7214cb78ea4906e4eb730c890c42f61acea92eeb6e1b4e9fbde65",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "7bc9541baa013bbdb80f934d7ad91c277f2e07c5758bae06b8a873b1a084d7ae",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'toml'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-329/study-black-329-r5-20261129",
+      "run": {
+        "run_id": "study-black-329-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:08:38.285672+00:00",
+        "end_time": "2026-11-29T12:09:46.872181+00:00"
+      },
+      "case": {
+        "case_id": "black-329",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+        "buggy_commit": "013cb2b374cc6d649d25bc35ba592a8f88f484df",
+        "python_version": "3.7.17",
+        "lockfile_hash": "dd26b034d96c4a1960a8e5a520daf7185a2f43481c70b29754943edea6ef79de",
+        "image_digest": "sha256:0810d17ee04cb00fa20bfd9922851247274b4ede266e8efc39012dcbcf090f41",
+        "reverse_patch_applies": true,
+        "stable_count": 68,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 67,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "1748547af1459a78b0881b782f2e6f035d8dc85175acc7346c0c5f1e78906d4f",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-334/study-black-334-r5-20261129",
+      "run": {
+        "run_id": "study-black-334-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:09:47.930704+00:00",
+        "end_time": "2026-11-29T12:10:50.097110+00:00"
+      },
+      "case": {
+        "case_id": "black-334",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "e1ef57a29e03fb49688d27ed72c58ce80809f50f",
+        "buggy_commit": "df2ae3bbe6c45298aabb6c04e85cb353205626f1",
+        "python_version": "3.7.17",
+        "lockfile_hash": "dd26b034d96c4a1960a8e5a520daf7185a2f43481c70b29754943edea6ef79de",
+        "image_digest": "sha256:0810d17ee04cb00fa20bfd9922851247274b4ede266e8efc39012dcbcf090f41",
+        "reverse_patch_applies": true,
+        "stable_count": 69,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 67,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "c3352bd2ac5ebe169cd6d149b746ccc452d975ae659ef6f2747ba37057d87057",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/black-335/study-black-335-r5-20261129",
+      "run": {
+        "run_id": "study-black-335-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:10:50.860908+00:00",
+        "end_time": "2026-11-29T12:11:55.209806+00:00"
+      },
+      "case": {
+        "case_id": "black-335",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "df2ae3bbe6c45298aabb6c04e85cb353205626f1",
+        "buggy_commit": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+        "python_version": "3.7.17",
+        "lockfile_hash": "dd26b034d96c4a1960a8e5a520daf7185a2f43481c70b29754943edea6ef79de",
+        "image_digest": "sha256:0810d17ee04cb00fa20bfd9922851247274b4ede266e8efc39012dcbcf090f41",
+        "reverse_patch_applies": true,
+        "stable_count": 69,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "22bff9f79d5ea15cc787fe593ad98f51a1566d538d5a7da903fba8b84937f7ba",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-13509/study-pandas-13509-r2-20261129",
+      "run": {
+        "run_id": "study-pandas-13509-r2-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:55:06.474278+00:00",
+        "end_time": "2026-11-29T11:55:06.512705+00:00"
+      },
+      "case": {
+        "case_id": "pandas-13509",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+        "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:2849edc5ba81f84b9275fe9fba1f8e3be1aa12c696780f7ea57d8c9de6d6ab6b",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "268a85e51d399d49a857f989800e6cfc982c19e8a9feb2359111dad2083f65a2",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "could not verify case inputs: Snapshot entry differs from the pinned revision: 'pandas/_version.py'"
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-13509/study-pandas-13509-r3-20261129",
+      "run": {
+        "run_id": "study-pandas-13509-r3-20261129",
+        "git_commit": "3760010cd10fd21cee5c9f07364543e43523a74d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:56:04.738812+00:00",
+        "end_time": "2026-11-29T11:56:15.724999+00:00"
+      },
+      "case": {
+        "case_id": "pandas-13509",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+        "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:2849edc5ba81f84b9275fe9fba1f8e3be1aa12c696780f7ea57d8c9de6d6ab6b",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "ef157970f900d588f2ec0b2847fcc353ae7b2f3170c50c1fbefefadcf7133aaa",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "sandbox command exited 2",
+        "pytest_diagnostics": [
+          "E   ModuleNotFoundError: No module named 'numpydoc'",
+          "E   ModuleNotFoundError: No module named 'matplotlib'",
+          "E   ModuleNotFoundError: No module named 'vbench'"
+        ]
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-13509/study-pandas-13509-r4-20261129",
+      "run": {
+        "run_id": "study-pandas-13509-r4-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:58:21.001989+00:00",
+        "end_time": "2026-11-29T11:58:41.058947+00:00"
+      },
+      "case": {
+        "case_id": "pandas-13509",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+        "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:2849edc5ba81f84b9275fe9fba1f8e3be1aa12c696780f7ea57d8c9de6d6ab6b",
+        "reverse_patch_applies": true,
+        "stable_count": 13,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "evidence_sha256": "8ef75884757fa7b982065a939ccc098700a76e80ecd01479b6bb593dd88ad2e5",
+      "exclusion": {
+        "reason": "suite unstable",
+        "details": "could not analyze fixed Python sources: Missing parentheses in call to 'print'. Did you mean print(...)? (vbench_to_asv.py, line 117)"
+      },
+      "usage": "superseded environment attempt"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-13509/study-pandas-13509-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-13509-r5-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:59:19.201742+00:00",
+        "end_time": "2026-11-29T11:59:47.932915+00:00"
+      },
+      "case": {
+        "case_id": "pandas-13509",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+        "buggy_commit": "042b6f00ad691345812e61bb7e86e52476805602",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:2849edc5ba81f84b9275fe9fba1f8e3be1aa12c696780f7ea57d8c9de6d6ab6b",
+        "reverse_patch_applies": true,
+        "stable_count": 13,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "ea71a2e64f9180e5a7c7de2ce110560024760d6fcf9f7fa89c9bb3531d973780",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-13598/study-pandas-13598-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-13598-r5-20261129",
+        "git_commit": "cdd4d89087130caf18650b8220b085a630771ec1",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:03:09.409646+00:00",
+        "end_time": "2026-11-29T12:03:40.263517+00:00"
+      },
+      "case": {
+        "case_id": "pandas-13598",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "5a521713f3892539b648bc2735d3cc502feb2b48",
+        "buggy_commit": "694fe61f931e1c0f034f93f3e0f1084a8974a1f3",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:39cd63ed7e07e15ef31415033880dd7df5905680da2e86a2246d8ed269c840e4",
+        "reverse_patch_applies": true,
+        "stable_count": 92,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "4134c80b0b9a06413702cf59a0f9e2a8a6ac9d96897b0c7b1915e8a65c683c6b",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-13695/study-pandas-13695-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-13695-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:06:48.254165+00:00",
+        "end_time": "2026-11-29T12:07:20.238235+00:00"
+      },
+      "case": {
+        "case_id": "pandas-13695",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "b05453631270d4b78f79dc272222d5f3fe499ad7",
+        "buggy_commit": "9f635cd74316d26110809bf1bb2a5525ac4d23fe",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:213bb9a2acf11ba73b7b57e3af334c682a788619caae81f521d108fc9082736c",
+        "reverse_patch_applies": true,
+        "stable_count": 17,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "785c0bbf99a1e17bb45380dab21dd70bac956c5803bd71179cb20b5c6796dd0a",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-14390/study-pandas-14390-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-14390-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:09:10.120538+00:00",
+        "end_time": "2026-11-29T12:09:49.260331+00:00"
+      },
+      "case": {
+        "case_id": "pandas-14390",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "286b9b94d97fb2256d228a8970e92eee2ac3078a",
+        "buggy_commit": "7d40f18718ba80e8b8d706eaed2fc4c098686e71",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:366a6823279ca2648a5cff9a2008ed80d17912b5a1c863f308b5ede061a576cd",
+        "reverse_patch_applies": true,
+        "stable_count": 42,
+        "flaky_count": 0,
+        "baseline_failing_count": 3,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "4654d17dabb2b9c8e73753bc44d4f88583994c10943e0b54cc93aec1f15c49d2",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-14416/study-pandas-14416-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-14416-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:11:51.332545+00:00",
+        "end_time": "2026-11-29T12:12:24.461968+00:00"
+      },
+      "case": {
+        "case_id": "pandas-14416",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "fd3be00bc46b416437e8cfafcf5661ec57385e2f",
+        "buggy_commit": "750b6aebf5fb4eef0be7aca67d7ceb97ef503e32",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:952d46ee381d6314703f0fd0da54108ec4287f83eb36419e7d4b81426ea49e3b",
+        "reverse_patch_applies": true,
+        "stable_count": 23,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "42f69588992071e187e4eb2d92ab93dedfba585cef261a4ebea4d5ef56f90b91",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-14466/study-pandas-14466-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-14466-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:10:53.657507+00:00",
+        "end_time": "2026-11-29T12:16:12.543255+00:00"
+      },
+      "case": {
+        "case_id": "pandas-14466",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "f99f050aaf29e4b7e9190488904c12bb719f8210",
+        "buggy_commit": "48520083ae27eefb9a918b430523151df9166704",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:51305a74590a7b5ddf08a5b9df59d4f5195d807ea84f89291bbcbf8538693258",
+        "reverse_patch_applies": true,
+        "stable_count": 284,
+        "flaky_count": 0,
+        "baseline_failing_count": 14,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "5f952515928c4ab04a3a5a90a56a258fa02bdde4a0e80d3f722c1d1bb4e904c1",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/pandas-14580/study-pandas-14580-r5-20261129",
+      "run": {
+        "run_id": "study-pandas-14580-r5-20261129",
+        "git_commit": "ee80422e6bea5079250c4fa7f3f5ed074946d1dd",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T12:15:46.285812+00:00",
+        "end_time": "2026-11-29T12:16:52.792480+00:00"
+      },
+      "case": {
+        "case_id": "pandas-14580",
+        "source": "PyBugHive",
+        "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+        "project": "pandas",
+        "fixed_commit": "7dd451d881964d958acbd078e8dba505906b01bf",
+        "buggy_commit": "caab85b8520d530c8c67a9e363c8f87905a456e8",
+        "python_version": "3.7.17",
+        "lockfile_hash": "9d32bb80fc48b4a92a0b0023f41c5c64e0bb1ed5a3b495957ca05b5eed98e817",
+        "image_digest": "sha256:ccfbb1c99c249f10048edd74b9ab90190f8f4ba5c5e2af97fe610da94278a353",
+        "reverse_patch_applies": true,
+        "stable_count": 142,
+        "flaky_count": 0,
+        "baseline_failing_count": 1,
+        "preexisting_count": 0,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "de0bfd8d11c6b94385c401399fa6aca9680bbe7735c345e332f79225411fb48c",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/poetry-3224/study-poetry-3224-20261129",
+      "run": {
+        "run_id": "study-poetry-3224-20261129",
+        "git_commit": "453a45b140b5de046a8a851f4749d3bd53200f1d",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:31:15.401272+00:00",
+        "end_time": "2026-11-29T11:37:48.002785+00:00"
+      },
+      "case": {
+        "case_id": "poetry-3224",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "89e1d7c11c7566e5735173e17a041a4894f870a4",
+        "buggy_commit": "68f2cc7032d738981a4af52fdff159df95e55a12",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 478,
+        "flaky_count": 0,
+        "baseline_failing_count": 159,
+        "preexisting_count": 583,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "ee8429ec053a8bc6c3956e24a62a1cfa93e18484ac47ddc9b06077c6d89fbb8c",
+      "usage": "engineering attempt before tie-break correction"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/poetry-3224/study-poetry-3224-r2-20261129",
+      "run": {
+        "run_id": "study-poetry-3224-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:35:22.558275+00:00",
+        "end_time": "2026-11-29T11:41:48.901348+00:00"
+      },
+      "case": {
+        "case_id": "poetry-3224",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "89e1d7c11c7566e5735173e17a041a4894f870a4",
+        "buggy_commit": "68f2cc7032d738981a4af52fdff159df95e55a12",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 478,
+        "flaky_count": 0,
+        "baseline_failing_count": 159,
+        "preexisting_count": 583,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "92b345d1868ab8665cbfdedaea2a96455c53d06fc1fa2661d02969e6de370fed",
+      "usage": "checkpoint"
+    },
+    {
+      "archive": ".pytest_cache/post-gate-2026-11-29/poetry-3263/study-poetry-3263-r2-20261129",
+      "run": {
+        "run_id": "study-poetry-3263-r2-20261129",
+        "git_commit": "2d871c181063cb343da689780e340b34bf321394",
+        "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+        "seeds": {
+          "random": 417,
+          "bootstrap": 953
+        },
+        "start_time": "2026-11-29T11:41:49.928990+00:00",
+        "end_time": "2026-11-29T11:47:56.972481+00:00"
+      },
+      "case": {
+        "case_id": "poetry-3263",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "7c728f0aacb0abf1084c7cc189f2ed24e43386b3",
+        "buggy_commit": "3067fd4af68addc13aad37048637617a0c68e322",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 481,
+        "flaky_count": 0,
+        "baseline_failing_count": 161,
+        "preexisting_count": 609,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "evidence_sha256": "a977c496beaca0ba1d34d44c6ae2b316f30e0ef5d1f00716abd64fcb880de361",
+      "usage": "checkpoint"
+    }
+  ]
+}

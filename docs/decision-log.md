@@ -74,6 +74,9 @@
 - Evidence — Black #130, #133 and #141 failed collection in the older
   Black image because it lacked appdirs. Later pinned cases also change
   attrs from 17.4.0 to 18.1.0.
+- Black #329 and adjacent pins add `toml==0.9.4`. Acquire the sdist from
+  the same PyPI hosts, verify the exact SHA-256 in the upstream lock,
+  then build its wheel in the offline source sandbox.
 - Alternatives — Keep the earlier image for cases whose own pins match
   it, and keep each failed attempt and its receipt for diagnosis.
 - What would change it — A different case lock or pytest collection
@@ -98,6 +101,24 @@
   lock needs its own receipt.
 - What would change it — A viable wheel is missing or has a hash
   mismatch against the pinned source.
+- Owner confirmation or override — Pending.
+
+## AGENT-DECIDED P6 analysis dependencies
+
+- Date — 29 November 2026 IST.
+- Decision — Pin scikit-learn 1.5.2, NumPy 2.1.3, SciPy 1.14.1,
+  joblib 1.4.2 and threadpoolctl 3.5.0 for the Linux CPython 3.12
+  research environment. Download wheels only from the PyPI JSON API
+  and its artifact host during an acquisition build. Keep the study
+  closure separate from the prototype's lock.
+- Evidence — These versions support the research interpreter. The
+  candidate uses standardized features and balanced logistic
+  regression under the frozen project-and-time split.
+  [Estimator documentation](https://scikit-learn.org/1.5/modules/generated/sklearn.linear_model.LogisticRegression.html)
+- Alternatives — A later version or source build would require a new
+  exact wheel closure and a recorded version decision.
+- What would change it — An unavailable compatible wheel or a
+  failed offline validation.
 - Owner confirmation or override — Pending.
 
 ## AGENT-DECIDED Early freeze and ADJUST gate verdict

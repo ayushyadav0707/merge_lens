@@ -1,0 +1,16 @@
+Checkpoint evidence for 29 November 2026 at 17:47 IST
+Source revision ee80422e6bea5079250c4fa7f3f5ed074946d1dd
+
+Offline clean WSL default pytest
+401 passed, 7 deselected in 31.09s
+
+Checkpoint replay from 30 local archives
+cmp returned 0 (byte-for-byte match)
+
+prototype-v0.1 4876990deef56cecac856a2d9e559cd4af1c2671
+MergeLens-submission-2026-11-30.zip: OK
+pandas-13509/SHA256SUMS: all 20 entries OK
+
+P6 isolated development checkout
+3 focused tests passed
+Offline smoke confirmed balanced standardized logistic fit, rank order and three contribution terms.

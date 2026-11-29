@@ -1,0 +1,925 @@
+{
+  "data": "REAL DATA",
+  "primary": "Setting B APFD",
+  "status": "descriptive baseline checkpoint",
+  "plan_hash": "7834ee1bf03067402f944e6825361e520dcb7875a694fc6d8a5307243b7be970",
+  "bootstrap_seed": 953,
+  "projects": {
+    "black": {
+      "runs": [
+        "study-black-111-r2-20261129",
+        "study-black-112-r2-20261129",
+        "study-black-130-r4-20261129",
+        "study-black-132-r2-20261129",
+        "study-black-133-r4-20261129",
+        "study-black-141-r4-20261129",
+        "study-black-154-r4-20261129",
+        "study-black-183-r4-20261129",
+        "study-black-185-r4-20261129",
+        "study-black-193-r4-20261129",
+        "study-black-215-r4-20261129",
+        "study-black-224-r4-20261129",
+        "study-black-232-r4-20261129",
+        "study-black-234-r4-20261129",
+        "study-black-237-r4-20261129",
+        "study-black-238-r4-20261129",
+        "study-black-273-r4-20261129",
+        "study-black-297-r4-20261129",
+        "study-black-329-r5-20261129",
+        "study-black-334-r5-20261129",
+        "study-black-335-r5-20261129"
+      ],
+      "accepted": 21,
+      "accepted_scope_counts": {
+        "publisher_modules": 0,
+        "checkout": 21
+      },
+      "excluded": [],
+      "settings": {
+        "A": {
+          "positive_cases": 0,
+          "observed_cases": 21,
+          "undefined_apfd": 21,
+          "rankers": {
+            "random": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            },
+            "changed-file": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            },
+            "coverage-based": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            }
+          },
+          "coverage_headroom": null,
+          "descriptive_apfd_vs_coverage": {}
+        },
+        "B": {
+          "positive_cases": 21,
+          "observed_cases": 21,
+          "undefined_apfd": 0,
+          "rankers": {
+            "random": {
+              "apfd": {
+                "mean": 0.6611173473069738,
+                "low": 0.5982310738999974,
+                "high": 0.7239140762448296,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.10451360544217686,
+                "low": 0.10137074829931973,
+                "high": 0.10777576530612244,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.18918367346938775,
+                "low": 0.18290973639455782,
+                "high": 0.19508860544217688,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 3.658477693126315,
+                "low": 2.817926223912125,
+                "high": 4.583955496650082,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.8954863945578231,
+                "low": 0.8922242346938776,
+                "high": 0.8986292517006802,
+                "cases": 21,
+                "resamples": 10000
+              }
+            },
+            "changed-file": {
+              "apfd": {
+                "mean": 0.6811233814764082,
+                "low": 0.6239582596467438,
+                "high": 0.738965967116732,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.09523809523809523,
+                "low": 0.0,
+                "high": 0.23809523809523808,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.0,
+                "low": 0.0,
+                "high": 0.0,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 4.624429430280413,
+                "low": 4.079886614708673,
+                "high": 5.236381927274523,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.9047619047619048,
+                "low": 0.7619047619047619,
+                "high": 1.0,
+                "cases": 21,
+                "resamples": 10000
+              }
+            },
+            "coverage-based": {
+              "apfd": {
+                "mean": 0.9381378468187678,
+                "low": 0.9017786541736126,
+                "high": 0.9687386988223684,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.6700680272108843,
+                "low": 0.4914965986394558,
+                "high": 0.8367346938775511,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.48299319727891155,
+                "low": 0.2857142857142857,
+                "high": 0.6853741496598639,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 1.7879000391278947,
+                "low": 0.9808458228905995,
+                "high": 2.618140123287836,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.3299319727891157,
+                "low": 0.163265306122449,
+                "high": 0.5085034013605443,
+                "cases": 21,
+                "resamples": 10000
+              }
+            }
+          },
+          "coverage_headroom": {
+            "mean": 0.06186215318123227,
+            "low": 0.031261301177631595,
+            "high": 0.09822134582638745,
+            "cases": 21,
+            "resamples": 10000
+          },
+          "descriptive_apfd_vs_coverage": {
+            "random": {
+              "difference": {
+                "mean": -0.277020499511794,
+                "low": -0.35137898108422827,
+                "high": -0.20253123192432468,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "wilcoxon": {
+                "statistic": 3.0,
+                "p_value": 4.76837158203125e-06,
+                "nonzero_pairs": 21,
+                "method": "exact conditional signs"
+              }
+            },
+            "changed-file": {
+              "difference": {
+                "mean": -0.2570144653423596,
+                "low": -0.32717872692455974,
+                "high": -0.18472666552810244,
+                "cases": 21,
+                "resamples": 10000
+              },
+              "wilcoxon": {
+                "statistic": 0.0,
+                "p_value": 7.62939453125e-06,
+                "nonzero_pairs": 18,
+                "method": "exact conditional signs"
+              }
+            }
+          }
+        }
+      },
+      "ranking_overhead": {
+        "mean": 0.029317571997710505,
+        "low": 0.0217097634059517,
+        "high": 0.0383837122114218,
+        "cases": 21,
+        "resamples": 10000
+      },
+      "under_ten_percent": 21,
+      "full_suite_elapsed_s": {
+        "mean": 7.553548651238262,
+        "low": 6.950600330208588,
+        "high": 8.216170950291984,
+        "cases": 21,
+        "resamples": 10000
+      }
+    },
+    "pandas": {
+      "runs": [
+        "study-pandas-13509-r5-20261129",
+        "study-pandas-13598-r5-20261129",
+        "study-pandas-13695-r5-20261129",
+        "study-pandas-14390-r5-20261129",
+        "study-pandas-14416-r5-20261129",
+        "study-pandas-14466-r5-20261129",
+        "study-pandas-14580-r5-20261129"
+      ],
+      "accepted": 7,
+      "accepted_scope_counts": {
+        "publisher_modules": 7,
+        "checkout": 0
+      },
+      "excluded": [],
+      "settings": {
+        "A": {
+          "positive_cases": 0,
+          "observed_cases": 7,
+          "undefined_apfd": 7,
+          "rankers": {
+            "random": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            },
+            "changed-file": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            },
+            "coverage-based": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            }
+          },
+          "coverage_headroom": null,
+          "descriptive_apfd_vs_coverage": {}
+        },
+        "B": {
+          "positive_cases": 7,
+          "observed_cases": 7,
+          "undefined_apfd": 0,
+          "rankers": {
+            "random": {
+              "apfd": {
+                "mean": 0.49889706813998863,
+                "low": 0.4956481772792965,
+                "high": 0.5017711795067078,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.1157142857142857,
+                "low": 0.10357142857142856,
+                "high": 0.13085714285714287,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.12471428571428571,
+                "low": 0.09585714285714286,
+                "high": 0.16471428571428573,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 5.364352517604828,
+                "low": 0.22563683509826662,
+                "high": 15.25354176061494,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.8842857142857143,
+                "low": 0.8691428571428571,
+                "high": 0.8964285714285715,
+                "cases": 7,
+                "resamples": 10000
+              }
+            },
+            "changed-file": {
+              "apfd": {
+                "mean": 0.5069906147960149,
+                "low": 0.27293106464876216,
+                "high": 0.7257620274545354,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.0,
+                "low": 0.0,
+                "high": 0.0,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.0,
+                "low": 0.0,
+                "high": 0.0,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 10.085806335721697,
+                "low": 0.1740202818598066,
+                "high": 29.585432291030884,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 1.0,
+                "low": 1.0,
+                "high": 1.0,
+                "cases": 7,
+                "resamples": 10000
+              }
+            },
+            "coverage-based": {
+              "apfd": {
+                "mean": 0.9411577292841863,
+                "low": 0.8845272222601415,
+                "high": 0.9875020438365181,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.7142857142857143,
+                "low": 0.42857142857142855,
+                "high": 1.0,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.7142857142857143,
+                "low": 0.42857142857142855,
+                "high": 1.0,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 0.0703564030783517,
+                "low": 0.019759110042027066,
+                "high": 0.1388812746320452,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.2857142857142857,
+                "low": 0.0,
+                "high": 0.5714285714285714,
+                "cases": 7,
+                "resamples": 10000
+              }
+            }
+          },
+          "coverage_headroom": {
+            "mean": 0.058842270715813765,
+            "low": 0.012497956163481927,
+            "high": 0.11547277773985849,
+            "cases": 7,
+            "resamples": 10000
+          },
+          "descriptive_apfd_vs_coverage": {
+            "random": {
+              "difference": {
+                "mean": -0.44226066114419765,
+                "low": -0.48932428525604976,
+                "high": -0.3855399728688876,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "wilcoxon": {
+                "statistic": 0.0,
+                "p_value": 0.015625,
+                "nonzero_pairs": 7,
+                "method": "exact conditional signs"
+              }
+            },
+            "changed-file": {
+              "difference": {
+                "mean": -0.43416711448817125,
+                "low": -0.7027787845082919,
+                "high": -0.16671457315320493,
+                "cases": 7,
+                "resamples": 10000
+              },
+              "wilcoxon": {
+                "statistic": 0.0,
+                "p_value": 0.0625,
+                "nonzero_pairs": 5,
+                "method": "exact conditional signs"
+              }
+            }
+          }
+        }
+      },
+      "ranking_overhead": {
+        "mean": 1.4880702607505736,
+        "low": 1.042655463202072,
+        "high": 1.8242171939622227,
+        "cases": 7,
+        "resamples": 10000
+      },
+      "under_ten_percent": 0,
+      "full_suite_elapsed_s": {
+        "mean": 10.31279635057165,
+        "low": 3.60080252500016,
+        "high": 22.50433628571409,
+        "cases": 7,
+        "resamples": 10000
+      }
+    },
+    "poetry": {
+      "runs": [
+        "study-poetry-3224-r2-20261129",
+        "study-poetry-3263-r2-20261129"
+      ],
+      "accepted": 2,
+      "accepted_scope_counts": {
+        "publisher_modules": 0,
+        "checkout": 2
+      },
+      "excluded": [],
+      "settings": {
+        "A": {
+          "positive_cases": 0,
+          "observed_cases": 2,
+          "undefined_apfd": 2,
+          "rankers": {
+            "random": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            },
+            "changed-file": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            },
+            "coverage-based": {
+              "apfd": null,
+              "recall_at_k": null,
+              "recall_at_budget": null,
+              "time_to_first_s": null,
+              "missed_failure_rate": null
+            }
+          },
+          "coverage_headroom": null,
+          "descriptive_apfd_vs_coverage": {}
+        },
+        "B": {
+          "positive_cases": 2,
+          "observed_cases": 2,
+          "undefined_apfd": 0,
+          "rankers": {
+            "random": {
+              "apfd": {
+                "mean": 0.6502660644229682,
+                "low": 0.5022141372141372,
+                "high": 0.7983179916317992,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.09075,
+                "low": 0.09,
+                "high": 0.0915,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.14575,
+                "low": 0.141,
+                "high": 0.1505,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 14.626579993605613,
+                "low": 8.210111622810365,
+                "high": 21.043048364400864,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.90925,
+                "low": 0.9085,
+                "high": 0.91,
+                "cases": 2,
+                "resamples": 10000
+              }
+            },
+            "changed-file": {
+              "apfd": {
+                "mean": 0.9916415852608321,
+                "low": 0.9864016736401674,
+                "high": 0.9968814968814969,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 0.625,
+                "low": 0.25,
+                "high": 1.0,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 0.625,
+                "low": 0.25,
+                "high": 1.0,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 0.08082890510559082,
+                "low": 0.027338027954101562,
+                "high": 0.13431978225708008,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.375,
+                "low": 0.0,
+                "high": 0.75,
+                "cases": 2,
+                "resamples": 10000
+              }
+            },
+            "coverage-based": {
+              "apfd": {
+                "mean": 0.9718649692499065,
+                "low": 0.9656964656964657,
+                "high": 0.9780334728033473,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "recall_at_k": {
+                "mean": 1.0,
+                "low": 1.0,
+                "high": 1.0,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "recall_at_budget": {
+                "mean": 1.0,
+                "low": 1.0,
+                "high": 1.0,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "time_to_first_s": {
+                "mean": 1.1869736909866333,
+                "low": 0.6707465648651123,
+                "high": 1.7032008171081543,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "missed_failure_rate": {
+                "mean": 0.0,
+                "low": 0.0,
+                "high": 0.0,
+                "cases": 2,
+                "resamples": 10000
+              }
+            }
+          },
+          "coverage_headroom": {
+            "mean": 0.028135030750093513,
+            "low": 0.021966527196652718,
+            "high": 0.034303534303534305,
+            "cases": 2,
+            "resamples": 10000
+          },
+          "descriptive_apfd_vs_coverage": {
+            "random": {
+              "difference": {
+                "mean": -0.3215989048269383,
+                "low": -0.4634823284823285,
+                "high": -0.17971548117154812,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "wilcoxon": {
+                "statistic": 0.0,
+                "p_value": 0.5,
+                "nonzero_pairs": 2,
+                "method": "exact conditional signs"
+              }
+            },
+            "changed-file": {
+              "difference": {
+                "mean": 0.019776616010925636,
+                "low": 0.008368200836820083,
+                "high": 0.031185031185031187,
+                "cases": 2,
+                "resamples": 10000
+              },
+              "wilcoxon": {
+                "statistic": 0.0,
+                "p_value": 0.5,
+                "nonzero_pairs": 2,
+                "method": "exact conditional signs"
+              }
+            }
+          }
+        }
+      },
+      "ranking_overhead": {
+        "mean": 0.011521671978850267,
+        "low": 0.011053286700786305,
+        "high": 0.01199005725691423,
+        "cases": 2,
+        "resamples": 10000
+      },
+      "under_ten_percent": 2,
+      "full_suite_elapsed_s": {
+        "mean": 78.96833507550036,
+        "low": 77.98128557399832,
+        "high": 79.9553845770024,
+        "cases": 2,
+        "resamples": 10000
+      }
+    }
+  },
+  "pooled": {
+    "runs": [
+      "study-black-111-r2-20261129",
+      "study-black-112-r2-20261129",
+      "study-black-130-r4-20261129",
+      "study-black-132-r2-20261129",
+      "study-black-133-r4-20261129",
+      "study-black-141-r4-20261129",
+      "study-black-154-r4-20261129",
+      "study-black-183-r4-20261129",
+      "study-black-185-r4-20261129",
+      "study-black-193-r4-20261129",
+      "study-black-215-r4-20261129",
+      "study-black-224-r4-20261129",
+      "study-black-232-r4-20261129",
+      "study-black-234-r4-20261129",
+      "study-black-237-r4-20261129",
+      "study-black-238-r4-20261129",
+      "study-black-273-r4-20261129",
+      "study-black-297-r4-20261129",
+      "study-black-329-r5-20261129",
+      "study-black-334-r5-20261129",
+      "study-black-335-r5-20261129",
+      "study-pandas-13509-r5-20261129",
+      "study-pandas-13598-r5-20261129",
+      "study-pandas-13695-r5-20261129",
+      "study-pandas-14390-r5-20261129",
+      "study-pandas-14416-r5-20261129",
+      "study-pandas-14466-r5-20261129",
+      "study-pandas-14580-r5-20261129",
+      "study-poetry-3224-r2-20261129",
+      "study-poetry-3263-r2-20261129"
+    ],
+    "accepted": 30,
+    "accepted_scope_counts": {
+      "publisher_modules": 7,
+      "checkout": 23
+    },
+    "excluded": [],
+    "settings": {
+      "A": {
+        "positive_cases": 0,
+        "observed_cases": 30,
+        "undefined_apfd": 30,
+        "rankers": {
+          "random": {
+            "apfd": null,
+            "recall_at_k": null,
+            "recall_at_budget": null,
+            "time_to_first_s": null,
+            "missed_failure_rate": null
+          },
+          "changed-file": {
+            "apfd": null,
+            "recall_at_k": null,
+            "recall_at_budget": null,
+            "time_to_first_s": null,
+            "missed_failure_rate": null
+          },
+          "coverage-based": {
+            "apfd": null,
+            "recall_at_k": null,
+            "recall_at_budget": null,
+            "time_to_first_s": null,
+            "missed_failure_rate": null
+          }
+        },
+        "coverage_headroom": null,
+        "descriptive_apfd_vs_coverage": {}
+      },
+      "B": {
+        "positive_cases": 30,
+        "observed_cases": 30,
+        "undefined_apfd": 0,
+        "rankers": {
+          "random": {
+            "apfd": {
+              "mean": 0.6225425299757436,
+              "low": 0.5721829436331874,
+              "high": 0.675437030327075,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "recall_at_k": {
+              "mean": 0.10620952380952381,
+              "low": 0.10203333333333334,
+              "high": 0.11114303571428573,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "recall_at_budget": {
+              "mean": 0.1712452380952381,
+              "low": 0.15701645833333333,
+              "high": 0.18400020833333333,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "time_to_first_s": {
+              "mean": 4.787721972203255,
+              "low": 2.7594528286504745,
+              "high": 7.58948373069485,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "missed_failure_rate": {
+              "mean": 0.8937904761904762,
+              "low": 0.8888569642857144,
+              "high": 0.8979666666666667,
+              "cases": 30,
+              "resamples": 10000
+            }
+          },
+          "changed-file": {
+            "apfd": {
+              "mean": 0.6611936161699447,
+              "low": 0.5799383784922065,
+              "high": 0.7360439258635233,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "recall_at_k": {
+              "mean": 0.10833333333333334,
+              "low": 0.008333333333333333,
+              "high": 0.23333333333333334,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "recall_at_budget": {
+              "mean": 0.041666666666666664,
+              "low": 0.0,
+              "high": 0.11666666666666667,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "time_to_first_s": {
+              "mean": 5.595844006538391,
+              "low": 2.832296165029208,
+              "high": 10.370270686546961,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "missed_failure_rate": {
+              "mean": 0.8916666666666667,
+              "low": 0.7666666666666667,
+              "high": 0.9916666666666667,
+              "cases": 30,
+              "resamples": 10000
+            }
+          },
+          "coverage-based": {
+            "apfd": {
+              "mean": 0.9410909608894413,
+              "low": 0.9123123952960286,
+              "high": 0.965584746101756,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "recall_at_k": {
+              "mean": 0.7023809523809524,
+              "low": 0.5464285714285714,
+              "high": 0.844047619047619,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "recall_at_budget": {
+              "mean": 0.5714285714285714,
+              "low": 0.3987797619047619,
+              "high": 0.738095238095238,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "time_to_first_s": {
+              "mean": 1.3470781008402506,
+              "low": 0.7389621063073477,
+              "high": 2.0040275319417318,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "missed_failure_rate": {
+              "mean": 0.2976190476190476,
+              "low": 0.15595238095238095,
+              "high": 0.45357142857142857,
+              "cases": 30,
+              "resamples": 10000
+            }
+          }
+        },
+        "coverage_headroom": {
+          "mean": 0.0589090391105587,
+          "low": 0.03441525389824389,
+          "high": 0.08768760470397137,
+          "cases": 30,
+          "resamples": 10000
+        },
+        "descriptive_apfd_vs_coverage": {
+          "random": {
+            "difference": {
+              "mean": -0.3185484309136978,
+              "low": -0.3781952343507701,
+              "high": -0.25586522966485137,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "wilcoxon": {
+              "statistic": 3.0,
+              "p_value": 9.313225746154785e-09,
+              "nonzero_pairs": 30,
+              "method": "exact conditional signs"
+            }
+          },
+          "changed-file": {
+            "difference": {
+              "mean": -0.2798973447194967,
+              "low": -0.37191512858261977,
+              "high": -0.19323863548525755,
+              "cases": 30,
+              "resamples": 10000
+            },
+            "wilcoxon": {
+              "statistic": 3.0,
+              "p_value": 2.384185791015625e-07,
+              "nonzero_pairs": 25,
+              "method": "exact conditional signs"
+            }
+          }
+        }
+      }
+    },
+    "ranking_overhead": {
+      "mean": 0.3685068060387879,
+      "low": 0.14705198337749928,
+      "high": 0.6250987525129205,
+      "cases": 30,
+      "resamples": 10000
+    },
+    "under_ten_percent": 23,
+    "full_suite_elapsed_s": {
+      "mean": 12.958358876033525,
+      "low": 6.9563110463227105,
+      "high": 20.536075093261935,
+      "cases": 30,
+      "resamples": 10000
+    }
+  }
+}

@@ -557,7 +557,10 @@
               ]
             }
           ],
-          "publisher_pytest_modules": [],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_analytics.py",
+            "pandas/tests/series/test_analytics.py"
+          ],
           "metadata_sha256": "ed4b00158635f055690f558a826c56ea9363ffeb73d6bf1ca45db3750553cbac"
         },
         {
@@ -720,7 +723,10 @@
               ]
             }
           ],
-          "publisher_pytest_modules": [],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_missing.py",
+            "pandas/tests/series/test_missing.py"
+          ],
           "metadata_sha256": "da14765c31d9cc95c3a0b7f48f2a050b3d9be8894af062c69ea455f64f472e38"
         },
         {
@@ -778,7 +784,10 @@
               ]
             }
           ],
-          "publisher_pytest_modules": [],
+          "publisher_pytest_modules": [
+            "pandas/tests/groupby/test_aggregate.py",
+            "pandas/tests/types/test_cast.py"
+          ],
           "metadata_sha256": "b01e48d39d50e67ce8774ec5c562877c4fdc22b5d07f33f0d138b161b0541edc"
         },
         {

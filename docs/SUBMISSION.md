@@ -1,5 +1,9 @@
 # MergeLens prototype and Black pilot
 
+This document records the prototype handoff. See the
+[later project progress report](PROJECT-PROGRESS-2026-11-29.md)
+for the completed gate and active research phases.
+
 MergeLens ranks Python tests using stored fixed-revision evidence, explains
 each ranking, and exports benchmark results. Rankings are advisory.
 [Offline setup and demo](../README.md)
