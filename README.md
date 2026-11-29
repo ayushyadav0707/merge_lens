@@ -96,3 +96,6 @@ and pandas under the frozen Setting B plan. The results report covers
 the baseline comparisons, the mutation-trained logistic ranker and
 the project-specific test scopes. The study package replays both
 analyses offline. [Study results](docs/RESULTS.md) · [Replay instructions](docs/study-replay.md)
+
+The optional offline advisory workflow explains the saved ranking and
+verifies explicitly selected tests through the sandbox. [Advisory workflow](docs/advisory.md)

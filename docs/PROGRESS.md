@@ -22,10 +22,15 @@
   The logistic ranker trailed the coverage baseline by 0.082 pooled
   APFD. The pandas fold was unscorable under the project and time split.
   [Results](RESULTS.md) · [Fixed ranking features](features.md)
-- **P8 Reproducibility — VERIFICATION IN PROGRESS.** The study archive
-  includes the finalized runs and hash-locked analysis wheels. The
-  clean-checkout replay is the release check. [Replay instructions](study-replay.md)
-- **P9 Advisory agents — PENDING P8.** [Master plan](../MASTER-FULL.md)
+- **P8 Reproducibility — DONE on 29 November 2026.** Local tag `study-v0.1`
+  points to `ceb392b9e6b5bd10aa47974cb35f0f7f167d126a`.
+  The baseline JSON matched byte for byte and the learned model scores
+  matched in a clean WSL clone and a fresh archive extraction.
+  [Replay instructions](study-replay.md)
+- **P9 Advisory agents — DONE on 29 November 2026.** The offline
+  LangGraph workflow passed six focused tests. A live check preserved
+  the 143-test Black ranking and passed one explicitly selected test
+  on the pinned head snapshot. [Advisory workflow](advisory.md)
 - **P7 Real CLI — DONE on 29 November 2026.** Both Black diffs ranked deterministically from one pinned coverage base. A clean-checkout replay matched both saved rankings. [Real CLI evidence](gate-preparation.md#real-black-cli-and-coverage-reuse)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live
