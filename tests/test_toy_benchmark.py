@@ -414,6 +414,19 @@ def test_staged_pilot_requires_the_regression_module_in_fixed_collection(tmp_pat
     assert manifest.status == "excluded" and manifest.reverse_patch_applies is None
 
 
+def test_staged_analysis_fixtures_must_be_tracked_and_unchanged(tmp_path):
+    from mergelens.bench.pilot import run_staged_pilot
+
+    source, case, lockfile = staged_fixture(tmp_path)
+    case = replace(case, analysis_fixtures=(f"{source.spec.module}.py",))
+    runner = ScriptedRunner(replace(source, directory=case.directory))
+    outcome = run_staged_pilot(runner, case, run_id="invalid-fixture",
+                               revision=REVISION, lockfile=lockfile)
+    assert outcome.exclusion == "suite unstable"
+    assert case.analysis_fixtures[0] in outcome.details
+    assert runner.calls == []
+
+
 @pytest.mark.parametrize("invalid, message", [
     ("image", "exact local image ID"),
     ("lock", "lockfile hash"),
