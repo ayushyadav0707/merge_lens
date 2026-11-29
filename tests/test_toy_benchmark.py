@@ -12,7 +12,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from mergelens.bench import toy
 from mergelens.bench.reproduce import git_environment, reproduce
 from mergelens.bench.toy import create_case, run_case, toy_cases
 from mergelens.report.toy import write_report
@@ -314,10 +313,12 @@ def test_zero_positive_case_keeps_undefined_rows_for_both_settings(tmp_path):
 
 @pytest.mark.parametrize("positive, reason", [(True, None), (False, "no failing test")])
 def test_case_evidence_measures_wall_time_and_saved_artifacts(tmp_path, monkeypatch, positive, reason):
+    from mergelens.bench import case as case_pipeline
+
     spec = next(case for case in toy_cases() if case.add_probe)
     case = create_case(spec, tmp_path / "case", REVISION, IMAGE_ID, LOCK_HASH)
     clock = iter(index * 0.25 for index in range(30))
-    monkeypatch.setattr(toy, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    monkeypatch.setattr(case_pipeline, "time", SimpleNamespace(monotonic=lambda: next(clock)))
 
     outcome = run_case(ScriptedRunner(case, positive=positive), case, "measured-case")
 
@@ -416,7 +417,11 @@ def test_staged_pilot_requires_the_regression_module_in_fixed_collection(tmp_pat
 @pytest.mark.parametrize("invalid, message", [
     ("image", "exact local image ID"),
     ("lock", "lockfile hash"),
+    ("lock-type", "regular file"),
+    ("patch-type", "regular file"),
+    ("identity", "project"),
     ("output", "disjoint"),
+    ("output-link", "fresh directory"),
 ])
 def test_staged_pilot_refuses_invalid_environment_or_output_before_running(tmp_path, invalid, message):
     from mergelens.bench.pilot import run_staged_pilot
@@ -426,6 +431,14 @@ def test_staged_pilot_refuses_invalid_environment_or_output_before_running(tmp_p
         case = replace(case, identity=replace(case.identity, image_digest="mergelens-base:py311"))
     elif invalid == "lock":
         lockfile.write_bytes(b"changed after pinning\n")
+    elif invalid == "lock-type":
+        lockfile = tmp_path
+    elif invalid == "patch-type":
+        case = replace(case, patch=source.directory)
+    elif invalid == "identity":
+        case = replace(case, identity=replace(case.identity, project=""))
+    elif invalid == "output-link":
+        case.directory.symlink_to(tmp_path / "unexpected-output")
     else:
         case = replace(case, directory=case.fixed / "results")
     runner = ScriptedRunner(source)
