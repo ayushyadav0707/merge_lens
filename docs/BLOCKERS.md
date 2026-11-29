@@ -4,11 +4,17 @@
 
 On 29 November 2026, MASTER-FULL.md authorized agent approval of the
 working brief and pinned inventory. P0 built and smoke-tested the
-Python 3.8.3 interpreter base. The legacy harness now passes its
-synthetic runtime check. P1 waits for applicable BugsInPy terms and a
-case dependency artifact lock. The pinned FastAPI and Starlette releases
-conflict, and the target platform lacks matching wheels for 11 requests.
-[Environment evidence](environments.md#fastapi-bug-4-dependency-availability) · [Owner actions](owner-actions.md)
+Python 3.8.3 interpreter base. The legacy harness passes its synthetic
+runtime check. The replacement pilot uses the MIT-licensed upstream
+Black #1493 commit pair. The source-only reverse patch and static
+analysis passed. Remaining prerequisites are a Black dependency artifact
+lock, a local case image, and verified pytest collection.
+[Replacement pilot](replacement-pilot.md)
+
+BugsInPy terms remain unresolved for any future use. The earlier FastAPI
+and Starlette pins also conflict, and the target platform lacks matching
+wheels for 11 requests.
+[Earlier FastAPI environment evidence](environments.md#fastapi-bug-4-dependency-availability) · [Owner actions](owner-actions.md)
 
 ## Real-case delivery outcome
 

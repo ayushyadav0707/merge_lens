@@ -2,6 +2,7 @@
 
 import ast
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
@@ -109,12 +110,14 @@ class _Symbols(ast.NodeVisitor):
     visit_AsyncFunctionDef = visit_FunctionDef
 
 
-def _python_trees(root: Path) -> dict[str, ast.Module]:
+def _python_trees(root: Path, ignored_fixtures: frozenset[str] = frozenset()) -> dict[str, ast.Module]:
     trees = {}
     for file in sorted(root.rglob("*.py")):
         path = file.relative_to(root)
-        if not any(part.startswith(".") or part == "__pycache__" for part in path.parts):
-            trees[path.as_posix()] = ast.parse(file.read_bytes(), filename=str(path))
+        name = path.as_posix()
+        if name in ignored_fixtures or any(part.startswith(".") or part == "__pycache__" for part in path.parts):
+            continue
+        trees[name] = ast.parse(file.read_bytes(), filename=name)
     return trees
 
 
@@ -155,8 +158,14 @@ def _import_links(trees: dict[str, ast.Module]) -> dict[str, frozenset[str]]:
     return links
 
 
-def describe_reverse_change(fixed: Path, fix_patch: str) -> Change:
-    return _describe_change(reverse_changed_lines(fix_patch), _python_trees(fixed))
+def describe_reverse_change(fixed: Path, fix_patch: str, *, ignored_fixtures: Iterable[str] = ()) -> Change:
+    """Parse the fixed tree with optional exclusions for named syntax fixtures."""
+    lines = reverse_changed_lines(fix_patch)
+    fixtures = frozenset(ignored_fixtures)
+    changed_fixtures = lines.keys() & fixtures
+    if changed_fixtures:
+        raise ValueError(f"Cannot ignore a changed file: {min(changed_fixtures)!r}")
+    return _describe_change(lines, _python_trees(fixed, fixtures))
 
 
 def _describe_change(lines: dict[str, frozenset[int]], trees: dict[str, ast.Module]) -> Change:

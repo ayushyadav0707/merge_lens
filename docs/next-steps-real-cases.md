@@ -2,8 +2,8 @@
 
 ## Before scheduling Day 1
 
-- [x] Adopt the substitute brief and pin the pilot, ordered case queues and replacement rule. The third project is a later gate decision. [Working brief](substitute-brief.md) · [Pinned inventory](case-inventory.md)
-- [ ] Record applicable BugsInPy terms for the local source, case artifacts and research outputs. [Owner actions](owner-actions.md)
+- [x] Adopt the substitute brief and pin the licensed replacement pilot. [Working brief](substitute-brief.md) · [Black #1493](replacement-pilot.md)
+- [ ] Before the broader gate, verify terms for the actual dataset material used and pin the ordered queues. The third project is a later gate decision. [Gate prospects](replacement-pilot.md#gate-potential)
 - [ ] Provide pinned Python, OS and dependency inputs, and a test invocation for each environment. Stage the approved case inputs locally before starting the pilot.
 - [ ] Run `bash scripts/preflight.sh` in WSL and record the verdict. Resolve any `NOT READY` reasons, then run `bash scripts/verify_all.sh`. A `READY` verdict covers host capacity and connectivity. The approvals above establish the research scope.
 - [ ] Identify any image build that needs the network. Approve its exact base-image registry, OS package sources, and dependency sources for the build window. Record the resulting image ID and lockfile hash. The preflight makes one TCP connection without transferring application data. Reproduction, tests, ranking, and reporting run offline.
@@ -38,15 +38,15 @@ receipt. The runner checks the lock's SHA-256 against the identity and
 uses Docker's local-only image policy. Use the provisioning receipt to
 establish that the image was built from that lock.
 
-Keep the full fixed pytest suite. For FastAPI bug 4, the inventory names
-`tests/test_param_in_path_and_dependency.py`. Supply the approved fixed
-test file as a `required_test_files` entry once its staging is verified.
-The pilot checks each fixed baseline and coverage collection for that
-file. The preserved fixed test modules for a source-only patch need
-their own explicit `preserve_test_files` entries. Required and preserved
-modules must be in the pinned fixed tree and collected by pytest.
-Identifying the expected regression node and checking its reversed
-outcome still require the approved case inputs.
+Keep the full fixed suite. For Black #1493, pass `tests/test_black.py` in
+both `required_test_files` and `preserve_test_files`. The pilot checks
+each fixed baseline and coverage collection for that file. Required and
+preserved modules must be in the pinned fixed tree and collected by
+pytest. Confirm that collection includes the expected regression node.
+Pass the four named raw formatter files as `analysis_fixtures`. MergeLens
+checks that they are unchanged at both pins and excludes them from AST
+analysis while preserving them in the test checkout.
+[Exact test ID and fixture paths](replacement-pilot.md#local-preparation-evidence)
 
 A completed attempt has a `cases.jsonl` row and a `run.jsonl` completion
 record in the output directory, as well as the applicable ranking,
@@ -61,7 +61,7 @@ interface on the pinned Python 3.8.3 harness. It verified nested
 parameterized tests, full-suite collection, source-only reversal,
 rankings before changed outcomes, and the attempt archive. Its local
 receipt and replay script are under `.pytest_cache/p1-staged-pilot/`.
-The FastAPI case adapter and case image remain pending.
+The Black case image and live collection remain pending.
 [Legacy harness receipt](environment-locks/python-3.8.3-legacy-harness.json)
 
 ## Revision verification

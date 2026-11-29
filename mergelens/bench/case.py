@@ -35,6 +35,7 @@ class StagedCase:
     patch: Path
     required_test_files: tuple[str, ...] = ()
     preserve_test_files: tuple[str, ...] = ()
+    analysis_fixtures: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -103,6 +104,7 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
     label_counts, metrics = {}, {}
     exclusion, details = None, ""
     expected_test_files = set(case.required_test_files) | set(case.preserve_test_files)
+    fixtures = frozenset(case.analysis_fixtures)
     try:
         try:
             fixed_files = revision_files(case.repository, case.identity.fixed_commit)
@@ -110,6 +112,9 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             missing = expected_test_files - fixed_files.keys()
             if missing:
                 raise RevisionError(f"Test file is absent from the pinned fixed tree: {min(missing)!r}")
+            for path in sorted(fixtures):
+                if not path.endswith(".py") or path not in fixed_files or fixed_files[path] != buggy_files.get(path):
+                    raise RevisionError(f"Analysis fixture must be tracked and unchanged at both revisions: {path!r}")
             verify_snapshot(case.fixed, fixed_files)
             verify_snapshot(case.buggy_reference, buggy_files)
             patch = case.patch.read_bytes()
@@ -121,9 +126,15 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
         ]
         collection = collect_fixed(timed, case.fixed, observations)
         for run in (*fixed_runs, collection.observations):
-            missing = expected_test_files - {test.partition("::")[0] for test in run}
+            collected_files = {test.partition("::")[0] for test in run}
+            missing = expected_test_files - collected_files
             if missing:
                 raise CollectionError("suite unstable", f"Fixed suite did not collect test file {min(missing)!r}")
+            collected_fixtures = collected_files & fixtures
+            if collected_fixtures:
+                raise CollectionError(
+                    "suite unstable", f"Cannot ignore a collected test file: {min(collected_fixtures)!r}",
+                )
         reversed_source = directory / "reversed"
         reproduced = reproduce(case.fixed, patch, reversed_source)
         applied = reproduced.applied
@@ -137,21 +148,27 @@ def run_case(runner: SandboxRunner, case: StagedCase, run_id: str) -> CaseOutcom
             raise CollectionError(
                 "patch did not apply", f"reverse patch did not reproduce the buggy commit: {error}",
             ) from error
-        _write_json(directory / "reproduction.json", {
+        reproduction = {
             "run_id": run_id,
             "case_id": case.identity.case_id,
             "fixed_commit": case.identity.fixed_commit,
             "buggy_commit": case.identity.buggy_commit,
             "patch_sha256": hashlib.sha256(patch).hexdigest(),
             "preserved_fixed_test_paths": preserved,
-        })
+        }
+        if fixtures:
+            reproduction["analysis_fixtures"] = sorted(fixtures)
+        _write_json(directory / "reproduction.json", reproduction)
         baseline = classify(case.identity.case_id, fixed_runs, case.fixed, case.buggy_reference)
         records = baseline.records
         if not baseline.stable:
             raise CollectionError("suite unstable", "the case has no stable tests")
         records = calibrate(baseline, collection.observations)
         save_benchmark_inputs(directory, case.identity.fixed_commit, records)
-        change = describe_reverse_change(case.fixed, patch.decode("utf-8"))
+        try:
+            change = describe_reverse_change(case.fixed, patch.decode("utf-8"), ignored_fixtures=fixtures)
+        except (SyntaxError, ValueError) as error:
+            raise CollectionError("suite unstable", f"could not analyze fixed Python sources: {error}") from error
         signals = {
             record.test_id: RankingTest(record, collection.lines[record.test_id])
             for record in records if record.stable

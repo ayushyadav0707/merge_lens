@@ -1,10 +1,13 @@
 # MergeLens owner actions
 
-## 1. Clarify the BugsInPy terms
+## 1. Clarify the BugsInPy terms for future use
 
-The P1 candidate is FastAPI bug 4 from BugsInPy commit
+The earlier P1 candidate was FastAPI bug 4 from BugsInPy commit
 `11c5f1eea954a42132cfd06bf257766a7963e0fd`. The pinned repository and public
-licence discussion leave the terms for the planned use unverified.
+licence discussion leave the terms for the planned use unverified. Black
+#1493 is the replacement, using its licensed upstream revisions.
+[Replacement pilot](replacement-pilot.md)
+
 Contact lead author Ratnadira Widyasari at `ratnadiraw@uvic.ca` or use the
 open upstream thread. No contact has been sent.
 [Author contact](https://ratnadiraw.github.io/) · [Upstream issue #94](https://github.com/soarsmu/BugsInPy/issues/94)
@@ -18,11 +21,9 @@ Suggested message for review
 > instructions. Please identify any separate terms for the metadata,
 > bundled patches, and bundled tests.
 
-Share the written terms or a stable link to the applicable grant. If the
-chosen pilot cannot proceed on those terms, confirm a revised pilot and
-dataset. PyBugHive is a possible fallback for supported projects. Its
-published case list does not contain the required FastAPI pilot, and the
-CC BY 4.0 terms observed in P0 apply to the named version 1 part 1 deposit.
+Share the written terms or a stable link to the applicable grant before
+BugsInPy is used. For any reuse of PyBugHive data, the verified CC BY 4.0
+grant applies to the named version 1 part 1 deposit.
 [Official case list](https://pybughive.github.io/details.html) · [Deposit terms](https://zenodo.org/records/8339477)
 
 ## 2. Confirm or overrule P0 decisions

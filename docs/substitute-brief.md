@@ -14,8 +14,12 @@ applicable dataset terms and the pinned case environment.
 - PyBugHive is a proposed fallback. Check dataset availability and licence
   terms, record the approved local source and artifact retention terms,
   and get separate approval before switching datasets.
-- MASTER-FULL.md designates BugsInPy project `fastapi`, bug ID `4`,
-  as the P1 pilot. The P2 queues retain their ascending-ID order.
+- For P1, Black #1493 uses the verified MIT-licensed upstream pins in
+  the replacement pilot record. This replaces the FastAPI bug 4 case
+  named in MASTER-FULL.md. The earlier BugsInPy queues are retained as
+  provenance. Before enrolling gate cases, establish the applicable
+  terms and pin the ordered queues for the projects actually used.
+  [Replacement pilot](replacement-pilot.md)
 
 ## Case selection and replacement
 

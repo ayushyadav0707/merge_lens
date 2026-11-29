@@ -3,7 +3,7 @@
 ## Current phase
 
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
-- **P1 FastAPI bug 4 — WAITING-OWNER.** The pinned BugsInPy materials lack a documented rights basis for the planned research use. The locked Python 3.8.3 test harness passed its synthetic smoke test. The case dependency snapshot has incompatible pins and needs a separate resolved artifact lock.
+- **P1 Black #1493 — IN-PROGRESS.** Both pinned upstream Git trees carry the MIT licence. The source-only reverse patch matched the buggy revision with the fixed test module preserved, and static analysis identified the changed symbol. The offline dependency lock and live collection are pending. [Replacement pilot and evidence](replacement-pilot.md)
 - **P2 through P9 — NOT-STARTED.** The gate clock starts with the first actual real case. [Master plan](../MASTER-FULL.md)
 - Independent P2 preparation verified Setting A eligibility on a
   source-only patch in the generated `source-only` fixture and live
@@ -73,9 +73,10 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
   delivery demo run was `37d113c77d0f441c82ee27dc1228b100`. P0 ran
   verification and an interpreter smoke test. It collected no new
   benchmark measurements. [Toy delivery evidence](STATUS.md#delivery-package)
-- The P1 candidate is `fastapi` bug `4` from BugsInPy commit
-  `11c5f1eea954a42132cfd06bf257766a7963e0fd`. The ordered queues and gate
-  criteria are preserved. [Working brief](substitute-brief.md) · [Candidate inventory](case-inventory.md)
+- Black #1493 replaces FastAPI bug 4 for P1. The pinned BugsInPy materials
+  and their unresolved terms remain recorded with the earlier candidate
+  inventory. Black and Poetry are prospects for a licensed gate queue.
+  [Replacement pilot](replacement-pilot.md) · [Working brief](substitute-brief.md) · [Earlier inventory](case-inventory.md)
 - The local Python 3.8.3 base passed a synthetic runner smoke test.
   The environment record contains the upstream digest, local image ID,
   and recipe hash. [Environment and dependency inputs](environments.md)
@@ -86,18 +87,15 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
 
 ## Open blockers and next three actions
 
-1. Obtain applicable written terms for the pinned BugsInPy dataset and
-   bundled case materials, or an owner-approved revised pilot with an
-   applicable rights basis. [Owner actions](owner-actions.md)
-2. Once the dataset condition is cleared, inspect FastAPI bug 4's package
-   metadata and resolve the snapshot conflict prospectively. Record
-   compatibility decisions, prepare the approved source wheels with
-   recorded build tools where needed, and assemble the case image from
-   the replayed lock.
-3. Stage the approved case inputs under the working brief's timeboxes.
-   Verify the expected regression node and explicit test paths, then use
-   the offline pilot entry point to archive the result and evidence.
-   Export the case report from the completed archive.
+1. Record approved artifact sources and compatible Black requirements
+   for Python 3.8.3. Prepare the offline lock and assemble a local case
+   image within the setup and dependency installation limits.
+2. Verify collection of the Black regression node and run the staged
+   case under the offline sandbox timebox. Archive the run and export
+   the case report from its saved evidence.
+3. Verify and pin the licensed Black and Poetry queues before enrolling
+   gate cases. Confirm the working brief's sample rules against the
+   licensed version's actual coverage. [Gate prospects](replacement-pilot.md#gate-potential)
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
@@ -106,5 +104,6 @@ source-only reverse patches, pinned snapshot and patch provenance,
 pilot cost measurement scope, offline pilot case inputs, offline
 dependency locks from local wheels, offline source wheel builds,
 the pinned toolchain for the generated native wheel, offline
-image assembly from a verified lock, and staged archive reporting.
-[Decision log](decision-log.md#agent-decided-replay-reports-from-completed-staged-archives)
+image assembly from a verified lock, staged archive reporting, and the
+licensed replacement and its explicit syntax fixture list.
+[Decision log](decision-log.md#agent-decided-black-replacement-pilot-source)

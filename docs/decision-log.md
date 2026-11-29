@@ -1,6 +1,49 @@
 
 # Decision log
 
+## AGENT-DECIDED Black replacement pilot source
+
+- Date — 29 November 2026
+- Decision — Select Black #1493 as the P1 replacement candidate and
+  pin the licensed upstream trees for source and tests. Limit this
+  preparation's downloads to `https://github.com/psf/black.git` for
+  PR #1518's fixed commit and first parent. Use PyBugHive as the
+  discovery reference. Defer dependency builds and the gate inventory
+  until the exact inputs are verified.
+- Evidence — Black's maintainers merged PR #1518 with a regression
+  test. The pinned trees carry identical MIT licences and identical
+  vendored parser notices. The source-only reverse patch matched
+  the buggy revision with the fixed regression module preserved.
+  PyBugHive cites the case and its versioned v1.0.0 offline deposit
+  states CC BY 4.0. [Upstream fix](https://github.com/psf/black/pull/1518) ·
+  [Licence and pins](replacement-pilot.md)
+- Alternatives considered — Wait for BugsInPy terms or acquire the
+  bundled PyBugHive environments. The upstream trees provide the
+  focused case inputs and an auditable parent-to-fix diff.
+- What would change this decision — A licence mismatch at the pinned
+  revisions or reproduction failure under the existing pilot protocol.
+- Owner confirmation or override — The request authorized finding
+  a licensed replacement. The owner may overrule the selected case.
+
+## AGENT-DECIDED Explicit syntax fixture paths for the Black pilot
+
+- Date — 29 November 2026
+- Decision — Exclude four named raw grammar fixtures from fixed-tree
+  AST analysis for Black #1493. Require identical tracked bytes and
+  modes across the pinned commits. Keep the fixtures in both snapshots
+  and preserve them during test execution.
+- Evidence — AST parsing stopped at `tests/data/async_as_identifier.py`.
+  With the four verified fixture paths supplied, static analysis
+  identified `find_project_root`. Both revisions passed tree verification.
+  [Static preparation evidence](replacement-pilot.md#local-preparation-evidence)
+- Alternatives considered — Parse every `.py` file or ignore all syntax
+  failures. Explicit paths preserve analysis coverage of production and
+  collected test modules.
+- What would change this decision — A fixture changes across the pins
+  or pytest collects it as a test module. MergeLens rejects those cases.
+- Owner confirmation or override — The owner may overrule the fixture
+  scope before the Black pilot.
+
 ## AGENT-DECIDED Replay reports from completed staged archives
 
 - Date — 29 November 2026
