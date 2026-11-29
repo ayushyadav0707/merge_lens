@@ -2,9 +2,10 @@
 
 MergeLens ranks Python tests for a Git change using stored fixed-revision
 data. It explains the ordering and exports Markdown and JSON benchmark
-reports. Rankings are advisory and the suite still runs in full. The
-verified prototype exercises the workflow on generated **TOY DATA**.
-Evaluation on real repositories is pending.
+reports. Rankings are advisory. The rank command reads stored data, and
+the benchmark runs the suite to collect outcomes. The verified prototype
+exercises that workflow on generated **TOY DATA**. Evaluation on real
+repositories is pending. [Submission summary](docs/SUBMISSION.md)
 
 ## 1. Check the prerequisites
 

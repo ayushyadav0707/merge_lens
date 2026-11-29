@@ -104,6 +104,36 @@ deselections and expected failures retain their usual meaning.
 
 ### Offline wheelhouse and latest WSL verification
 
+#### Delivery package
+
+On 29 November 2026, a local fresh clone of the delivery package at
+`78cb608` could not run `uv sync --offline --locked` until it received the
+ignored wheelhouse. Copying the wheelhouse and following the README
+checksum and install commands resolved the prerequisite. The clone ran
+`bash scripts/verify_all.sh` with these final suite counts.
+
+```text
+319 passed, 4 deselected in 18.36s
+4 passed, 319 deselected in 23.22s
+VERIFIED
+```
+
+The two additional default tests cover the delivery demo. The run caught
+all 103 existing mutations, with zero skips, no leftover containers, and
+a clean worktree. [Offline install](../README.md#2-install-offline-from-the-repository-root)
+
+`bash scripts/demo.sh` accepted all 12 **TOY DATA** cases. It wrote
+byte-identical rank outputs and Markdown and JSON reports. The demo
+run ID was `37d113c77d0f441c82ee27dc1228b100` and the export ID was
+`2b733585b5df4688aaf81f47a67276d0`. The fixtures favor direct coverage
+of the generated changes. Real ranking quality remains unmeasured.
+[Toy results](TOY-RESULTS.md) · [Submission summary](SUBMISSION.md)
+
+The proposed FastAPI case was skipped before setup. The substitute brief is
+a draft and BugsInPy licence evidence remains unverified. The local checkout
+excludes the external dataset via `.git/info/exclude`. The source clone is
+outside the tracked delivery. [Real-case blocker](BLOCKERS.md#real-case-delivery-outcome)
+
 #### Delivery freeze
 
 On 29 November 2026, `bash scripts/verify_all.sh` verified commit
