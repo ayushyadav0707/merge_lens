@@ -1,5 +1,15 @@
 # Prototype blockers
 
+## Real-case delivery outcome
+
+FastAPI bug 4 was skipped before setup on 29 November 2026. The substitute
+brief is marked **DRAFT** and the pinned BugsInPy inventory records the
+licence as **unverified**. Both are required by the delivery plan. No
+case was attempted, so there is no exclusion row, build timing, or real-case
+measurement. [Draft brief](substitute-brief.md) · [Licence evidence](case-inventory.md#licence-review)
+
+## Earlier environment blockers
+
 | Check | Observed result | Impact |
 | --- | --- | --- |
 | Docker on 27 November 2026 | `docker run --rm hello-world` was unavailable in PowerShell. The same command via Ubuntu returned `Wsl/E_ACCESSDENIED` before Docker started. | The live sandbox suite, image build, and Docker toy run are blocked from this session. |
