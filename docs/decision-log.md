@@ -1,6 +1,30 @@
 
 # Decision log
 
+## AGENT-DECIDED Legacy harness artifact sources
+
+- Date — 29 November 2026
+- Decision — Resolve the pinned Python 3.8.3 instrumentation stack using
+  the existing interpreter base and PyPI's public index and wheel host
+  (`pypi.org` and `files.pythonhosted.org`) during the image build step.
+  Verify the `pip==25.0.1` bootstrap wheel against PyPI's published
+  SHA-256. Export the resolved wheels, hash-lock the installation, and
+  test the harness on a synthetic fixture through SandboxRunner. Prepare
+  case dependency availability evidence from the pinned requests without
+  loading case source, patches, or tests.
+- Evidence — FastAPI bug 4's dependency metadata requests pytest 5.4.3,
+  pytest-cov 2.9.0, and coverage 5.1. PyPI documents Python 3.8 support for
+  the pinned resolver. At least one case pin, python-multipart 0.0.5,
+  has a source distribution on PyPI and no wheel on its release page.
+  [Resolver and wheel hash](https://pypi.org/project/pip/25.0.1/#files) ·
+  [Source-only case dependency](https://pypi.org/project/python-multipart/0.0.5/#files)
+- Alternatives considered — Reuse the toy harness versions, replace legacy
+  pins, or let the resolver build source distributions during downloads.
+- What would change this decision — A reviewed, reproducible offline
+  source-wheel procedure or a recorded deviation backed by compatibility
+  evidence.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Benchmark dataset terms
 
 - Date — 29 November 2026
