@@ -23,6 +23,56 @@
 - Owner confirmation or override — Pending. Selection follows the
   recorded post-gate criteria.
 
+## AGENT-DECIDED Publisher Git inventory fallback
+
+- Date — 29 November 2026 IST.
+- Decision — Acquire the PyBugHive publisher's Git inventory in an
+  acquisition-only Docker build. Record its Git revision and inventory
+  hash. Read the JSON as data.
+- Evidence — The pandas archive's final 65,558-byte range lacked a ZIP end
+  record in two bounded attempts. The publisher also hosts a JSON inventory
+  in its Git repository. Use it for exact case pins and record the source
+  revision per case. [Publisher repository](https://github.com/pybughive/pybughive)
+
+## AGENT-DECIDED pandas as third project
+
+- Date — 29 November 2026 IST.
+- Decision — Pin `pandas-dev/pandas` using the publisher's 43-issue
+  inventory at Git revision `b62d56c19395c31eda9b9071ed6ad79cbf07f990`.
+  Fetch pinned Git objects from `https://github.com/pandas-dev/pandas.git`
+  only in the acquisition build. Resolve the first runtime from
+  hash-checked PyPI wheels. Try the pinned CPython 3.7.17 base to retain
+  NumPy 1.16.0, which has a compatible Linux wheel for this interpreter.
+  Verify native build inputs and run pytest offline in the case sandbox.
+- Evidence — The pandas queue specifies pytest modules. The Black and
+  Poetry queues supply at most 34 new cases. The 11 spaCy entries would
+  bring that ceiling to 45. pandas leaves room for exclusions.
+  [Pinned publisher inventory](https://github.com/pybughive/pybughive/blob/b62d56c19395c31eda9b9071ed6ad79cbf07f990/dataset/pybughive_current.json) ·
+  [NumPy 1.16.0 wheels](https://pypi.org/project/numpy/1.16.0/#files)
+- What would change it — The first pinned builds and test runs establish
+  whether pandas can support reproducible enrollment within the case limits.
+- Alternatives — spaCy has an accessible archive but cannot support the
+  sample size on its own. A pandas scratch install exhausted the 64 MiB
+  mount. Retry with the existing offline, hash-checked image recipe.
+- Owner confirmation or override — Pending. Continue under the explicit
+  instruction to enroll pandas.
+
+## AGENT-DECIDED Black dependency correction
+
+- Date — 29 November 2026 IST.
+- Decision — Acquire `appdirs==1.4.3` and `attrs==18.1.0` from
+  `https://pypi.org/` and `https://files.pythonhosted.org/` during the
+  wheel-only build. Verify selected wheels against the case's
+  `Pipfile.lock` before constructing any missing runtime variant.
+- Evidence — Black #130, #133 and #141 failed collection in the older
+  Black image because it lacked appdirs. Later pinned cases also change
+  attrs from 17.4.0 to 18.1.0.
+- Alternatives — Keep the earlier image for cases whose own pins match
+  it, and keep each failed attempt and its receipt for diagnosis.
+- What would change it — A different case lock or pytest collection
+  evidence that the correction is insufficient.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED Early freeze and ADJUST gate verdict
 
 - Date — 29 November 2026 IST.
@@ -738,13 +788,3 @@ What would change this decision: a later step finds a schema hole
 - Evidence — The Workflow caps the gate at day 21. Ten capped installs would consume at most 2.5 hours of elapsed install time. The toy run took about 8.32 seconds per case with a prebuilt image and gives no install timing. The accepted manifest schema requires a successful reverse patch and observed counts for accepted cases.
 - Alternatives considered — Set one unlimited install window or create placeholder accepted rows before reproduction.
 - What would change this decision — Measured real-case install costs or an approved manifest schema for unattempted cases.
-# Publisher Git inventory fallback
-
-- Decision — Acquire the PyBugHive publisher's Git inventory from
-  `https://github.com/pybughive/pybughive.git` in an acquisition-only Docker
-  build. Record its Git revision and inventory hash. Read the JSON as data.
-- Evidence — The pandas archive's final 65,558-byte range lacked a ZIP end
-  record in two bounded attempts. The publisher also hosts a JSON inventory
-  in its Git repository. Use that inventory for exact case pins and record
-  the source revision per case.
-

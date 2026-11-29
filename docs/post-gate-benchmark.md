@@ -26,3 +26,34 @@ eligible fixed test population. Ranking elapsed time includes source
 analysis, feature construction, ranking and publication of the ranking
 artifacts. The denominator is the median of the three fixed suite
 commands. Coverage collection is outside the ranking interval.
+
+## Pinned case queues
+
+The post-gate queue contains 30 new Black entries, four Poetry entries
+and 43 pandas entries. Entries identify candidate issues and their source
+pins. Cases earn acceptance after sandbox verification and a qualifying
+Setting B failure. The publisher's Git inventory for pandas is pinned at
+`b62d56c19395c31eda9b9071ed6ad79cbf07f990` and SHA-256
+`8266560c32024418de52ac830e6d8a042951e5a6b15ed4f9c3cae060a69eeb08`.
+Black and Poetry reuse the versioned Zenodo metadata pins with gate
+attempts and the prior Black pilot removed.
+[Case queue](../reports/post-gate-2026-11-29/queue.json) ·
+[Project selection](decision-log.md#agent-decided-pandas-as-third-project)
+
+The first pandas entry is #13509. Its fixed commit is
+`e31f981d23c932c1679e7a893b01d7f6d936af5a`, with parent
+`042b6f00ad691345812e61bb7e86e52476805602`. The publisher's
+regression suite is `pandas/tests/indexing/test_floats.py`.
+
+## Replay a baseline checkpoint
+
+Use one finalized archive per case. Include exclusions. The command
+replays the frozen scoring rules and records the attempt IDs used in
+the per-project and pooled estimates. Comparisons among the three
+baselines are descriptive. The candidate comparisons require a
+completed leakage-checked evaluation.
+
+```bash
+.venv/bin/python -B -m mergelens.report.benchmark \
+  --output "$fresh_summary" "${case_archives[@]}"
+```

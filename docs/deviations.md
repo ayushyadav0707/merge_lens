@@ -19,10 +19,10 @@
   mean APFD was 0.970. Gate and pilot results remain descriptive.
   No confirmatory comparisons have been evaluated under the frozen plan.
 
-[Gate memo](gates/gate-memo.md) · [Frozen plan](analysis-plan.md)
-
 - **Coverage tie break.** The first post-gate executions used the historical
   duration tie break for equal coverage scores. Preserve these archives as
   engineering evidence under their original run IDs. Replay now checks the
   frozen test-ID rule. Retries reuse the same case definitions and publish
   under new run IDs. Preliminary results do not guide enrollment or analysis.
+
+[Gate memo](gates/gate-memo.md) · [Frozen plan](analysis-plan.md)

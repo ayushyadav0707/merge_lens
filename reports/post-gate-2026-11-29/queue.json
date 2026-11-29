@@ -1,0 +1,967 @@
+{
+  "projects": [
+    {
+      "project": "black",
+      "source_revision": "10.5281/zenodo.8339477",
+      "cases": [
+        {
+          "issue": 111,
+          "archive_path": "black/30/30.json",
+          "metadata_sha256": "493f5bbaf17a39228e6f8dabb8040a82c27e8c5b749e2a5884c194f712278fb4",
+          "fixed_commit": "19d69b34e5e90589e4be4185852aab7135d59303",
+          "fix_parents": [
+            "e41844feb74fe266f4cc44f0b5ee57c03e138c2c"
+          ]
+        },
+        {
+          "issue": 112,
+          "archive_path": "black/29/29.json",
+          "metadata_sha256": "3e76df486bdb2aa1228d4edc0ea8676929d90d262a6cc0b17bd7d15de05e24ec",
+          "fixed_commit": "9138a75b759ecb690d63924503f88bfbc82d4862",
+          "fix_parents": [
+            "1909d8cc6b6ef62ea285a69f6d8b25630d85f04a"
+          ]
+        },
+        {
+          "issue": 130,
+          "archive_path": "black/28/28.json",
+          "metadata_sha256": "aff94b3ba17be058d1c5d88cdf1886fbcc5de058b1c13e12ae3ab31f6f87d0d3",
+          "fixed_commit": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+          "fix_parents": [
+            "2e52a2b3ecc0fe025439c3db05a4457ab14f167b"
+          ]
+        },
+        {
+          "issue": 132,
+          "archive_path": "black/27/27.json",
+          "metadata_sha256": "002fb4c0cc0ee10d910033e998e8a0d4cf56472bb2565c6a2b80eb9bac0e0c7f",
+          "fixed_commit": "a764f1bb3b459ee6f2e752e3d67793b119a2144a",
+          "fix_parents": [
+            "f294cc272c3aa5b8d3cd35b9f9283721b7e458d8"
+          ]
+        },
+        {
+          "issue": 133,
+          "archive_path": "black/26/26.json",
+          "metadata_sha256": "54ed924c8d2a6d07c3f93a7d63783c1937619c5c91c6afa7830a4193b270c20a",
+          "fixed_commit": "d73166c42b7de83249d17125cae3c2594a25b2c3",
+          "fix_parents": [
+            "b5b658da0683c3e0806461946d8b492784e26d97"
+          ]
+        },
+        {
+          "issue": 141,
+          "archive_path": "black/25/25.json",
+          "metadata_sha256": "8acc2d92943d045b21f449bd6123c84a53b5757ed2393193b412eb45201bf159",
+          "fixed_commit": "9d671bdbe13ab68cea1bba15001c43e90cf2c1a6",
+          "fix_parents": [
+            "92957a41e3f909c7b813b448f65cd437cf0139f2"
+          ]
+        },
+        {
+          "issue": 154,
+          "archive_path": "black/24/24.json",
+          "metadata_sha256": "efca5445e49fc0cc0b5f3b224dcc57fed29db8af03f645490530e9242f871745",
+          "fixed_commit": "52fda8b0e9e52e94aae6cb3170c9b1b492a2d8b4",
+          "fix_parents": [
+            "29e97d1d4a7717f1bd0ca35cacf2f2ce6d815b0c"
+          ]
+        },
+        {
+          "issue": 183,
+          "archive_path": "black/23/23.json",
+          "metadata_sha256": "a58e02619c0c6abf0bbcf279da995eae768072bfa4e5bb4c1eab19c96d05ad22",
+          "fixed_commit": "cfb003f51c89802b5bca29018fde62c4501a8940",
+          "fix_parents": [
+            "dc0c14240e7423d9ada002835dcc195f8c6d8797"
+          ]
+        },
+        {
+          "issue": 185,
+          "archive_path": "black/22/22.json",
+          "metadata_sha256": "ba272791322317edf4a57c0fdcfd77411bd2419805f00a70921ca5c508826740",
+          "fixed_commit": "dc0c14240e7423d9ada002835dcc195f8c6d8797",
+          "fix_parents": [
+            "c6a6cfd3a293a69c29f93beca1c64bd857371e14"
+          ]
+        },
+        {
+          "issue": 193,
+          "archive_path": "black/21/21.json",
+          "metadata_sha256": "965fad605179bfdc91775d23846ec44002af7fe5f0365c756e9119081af5c38d",
+          "fixed_commit": "5a47fd13cc4c9f43270dd12c37577244c1eabfcc",
+          "fix_parents": [
+            "8b64e916f65f2c1023f9abd6243a904bfbcd8fe9"
+          ]
+        },
+        {
+          "issue": 215,
+          "archive_path": "black/20/20.json",
+          "metadata_sha256": "ed342dd5f93a9383e5628f2bfe2ad8ca3540147ab3807929514a6b4db7926192",
+          "fixed_commit": "3ad0f5855c46410652b27b5e09c6f22314241757",
+          "fix_parents": [
+            "665ed8a2403161a987c49e1818f2376840723b96"
+          ]
+        },
+        {
+          "issue": 224,
+          "archive_path": "black/19/19.json",
+          "metadata_sha256": "2e8cc6a5d9b7fff1608a0ff610609c6df40e6fe0fc96eb5032d2a42039738eac",
+          "fixed_commit": "808754af18f1cea2444c6facf63f3a86952c5d44",
+          "fix_parents": [
+            "86e1c3650741ce9641a14a89db6162f30786f093"
+          ]
+        },
+        {
+          "issue": 232,
+          "archive_path": "black/18/18.json",
+          "metadata_sha256": "df96db1d4e1d004e42d4a9d3f2e3ab77ff53764a19ac209c3225c5f9dede2c28",
+          "fixed_commit": "d638d56e0e383caeeff048e76b02b50b29367c3d",
+          "fix_parents": [
+            "23a00f051576d2e7edd18b6af382902cc34ea4a2"
+          ]
+        },
+        {
+          "issue": 234,
+          "archive_path": "black/17/17.json",
+          "metadata_sha256": "336ac2540aa56774f6bb48c58c155f96342c80730ab6cc7df15fc1c30cbc1c5a",
+          "fixed_commit": "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9",
+          "fix_parents": [
+            "808754af18f1cea2444c6facf63f3a86952c5d44"
+          ]
+        },
+        {
+          "issue": 237,
+          "archive_path": "black/16/16.json",
+          "metadata_sha256": "d091b5eb3793ff8b6aea4299aeda2c6d2e169ad6cff4b4f221b1649524902c92",
+          "fixed_commit": "91de9ea6e3a83fe29c165814271a9bffdd5e6097",
+          "fix_parents": [
+            "f1f12284e0e9424890b2616b198e69ed7e147116"
+          ]
+        },
+        {
+          "issue": 238,
+          "archive_path": "black/15/15.json",
+          "metadata_sha256": "61fcef309a54fc2d3b5d2c9f577cd3a2aaaf222f7ec2da7b15d1f71c026fb613",
+          "fixed_commit": "658eb7161d8d0c23bafe4881e70518c33a74a4c1",
+          "fix_parents": [
+            "9a6c88c7f4b4db14631f8dc9e8d44b3aed9d57c9"
+          ]
+        },
+        {
+          "issue": 273,
+          "archive_path": "black/14/14.json",
+          "metadata_sha256": "ba00bd4da80a9a8517d494fbb61b6f2640fde6cb9447703e70914d1338e8daf4",
+          "fixed_commit": "23a00f051576d2e7edd18b6af382902cc34ea4a2",
+          "fix_parents": [
+            "7fc6ce990669464f5172b63fafa3724f5f308be3"
+          ]
+        },
+        {
+          "issue": 297,
+          "archive_path": "black/13/13.json",
+          "metadata_sha256": "976408b86b3e3ec4693f6feb108f4be8f617bf72942980b2cf1c2fd18b3aaf90",
+          "fixed_commit": "bbc09a4f013f2a584f143f3f5e3f76f6082367d4",
+          "fix_parents": [
+            "728e5a2f1ed16e2cfe0ca5586edac6c10da436c5"
+          ]
+        },
+        {
+          "issue": 329,
+          "archive_path": "black/12/12.json",
+          "metadata_sha256": "23350acb8d9de4fbf9bb86cc953795ff9be760e544740d36e9f3fe72d282e2d2",
+          "fixed_commit": "8a8c58252cc023ae250d6febd24f50a8166450d4",
+          "fix_parents": [
+            "013cb2b374cc6d649d25bc35ba592a8f88f484df"
+          ]
+        },
+        {
+          "issue": 334,
+          "archive_path": "black/11/11.json",
+          "metadata_sha256": "e08638913f3447b84b8b4b05a1880e4dfcbaeac17453744b7303024f70199f4b",
+          "fixed_commit": "e1ef57a29e03fb49688d27ed72c58ce80809f50f",
+          "fix_parents": [
+            "df2ae3bbe6c45298aabb6c04e85cb353205626f1"
+          ]
+        },
+        {
+          "issue": 335,
+          "archive_path": "black/10/10.json",
+          "metadata_sha256": "af05de5caa02e4501452e46ef29896d65f133cba684466a056cd58688db5f043",
+          "fixed_commit": "df2ae3bbe6c45298aabb6c04e85cb353205626f1",
+          "fix_parents": [
+            "8a8c58252cc023ae250d6febd24f50a8166450d4"
+          ]
+        },
+        {
+          "issue": 371,
+          "archive_path": "black/9/9.json",
+          "metadata_sha256": "3c7244e06b718393556d835fe4bf9ea9f061693a54d2940f1f5df9a60bd11407",
+          "fixed_commit": "d93e72680625a100c7c5701280f1bcf83124ae40",
+          "fix_parents": [
+            "98b6c887da891eb1a4d9401a13ec12f9c5e7f7eb"
+          ]
+        },
+        {
+          "issue": 385,
+          "archive_path": "black/8/8.json",
+          "metadata_sha256": "8d2d966436544ed5a76f3597ffeaa130ab31553d9fe0a422f4f5c8c614a0270f",
+          "fixed_commit": "e94a41f92a568706700522aaad48ebd137fe1d8b",
+          "fix_parents": [
+            "df965b055808bbfbe32f4f20ac949b364dafc900"
+          ]
+        },
+        {
+          "issue": 389,
+          "archive_path": "black/7/7.json",
+          "metadata_sha256": "0b491491091a6d47e8b86506fa7ea341439ba1eb77ed3b71da2c4551bc025862",
+          "fixed_commit": "dd8bde6d2fbfe8a7a11093e761a0cb5837efa96a",
+          "fix_parents": [
+            "3bdd42389128bbbe8b64a8e050563f09bff99979"
+          ]
+        },
+        {
+          "issue": 569,
+          "archive_path": "black/6/6.json",
+          "metadata_sha256": "e5b7be922ded5c6a6b833dcf252aa2845b555c1db53b1f15a1b51f694fb9b2a1",
+          "fixed_commit": "55db05519ebfc502680aa55d289b7e47f6b2c6af",
+          "fix_parents": [
+            "bfc013ab93d0993a6e24235291dddd4c4ecd64ee"
+          ]
+        },
+        {
+          "issue": 593,
+          "archive_path": "black/5/5.json",
+          "metadata_sha256": "0b8a06fcee4db4898311b450c28c71176f908f7b88540e5bacd108408fa694c3",
+          "fixed_commit": "f8617f975d56e81cfb4070ce65584f7b29a77e7a",
+          "fix_parents": [
+            "8c8adedc2a74a494c24f93e405b6418ac32f54cd"
+          ]
+        },
+        {
+          "issue": 1596,
+          "archive_path": "black/3/3.json",
+          "metadata_sha256": "58a0a49042a4163daaff8c1eb0fd16b9e2cd6735a19844d724cb5ab83697811c",
+          "fixed_commit": "7bca930ca3d84bbd01e98937b6b8a493d0254c7c",
+          "fix_parents": [
+            "e3ccabb23c5dc5495bd8f96b5c90c1db6a350d6d"
+          ]
+        },
+        {
+          "issue": 1632,
+          "archive_path": "black/2/2.json",
+          "metadata_sha256": "b52bd3d4109964388b965fb2493e425346de2c02b650703bc15224e98fa945c0",
+          "fixed_commit": "20d8ccb54253f8a66321f6708d53e2a05a54079b",
+          "fix_parents": [
+            "62c2b167bcf22683fc11add2f24a132d36e8fd19"
+          ]
+        },
+        {
+          "issue": 1812,
+          "archive_path": "black/1/1.json",
+          "metadata_sha256": "1542d8c17d41119ccac3ee9b0b68b17ac2b22b6afbc10d120c6fd377d8fdfcf7",
+          "fixed_commit": "1fc3215e8c8856094b20d497e4e0e3e547ed38eb",
+          "fix_parents": [
+            "7b4ca4bd90c148d72548048f5109537a555aaf77"
+          ]
+        },
+        {
+          "issue": 2254,
+          "archive_path": "black/0/0.json",
+          "metadata_sha256": "2397550f6e9cf88991406436389666d08c3568fae3df4d204ad653400ad4e53d",
+          "fixed_commit": "40fae18134916b8499bd992d8bef4ae23bcd2986",
+          "fix_parents": [
+            "c1c2418368cfcaa4f49edd7ec599fa45cce2d47d"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "poetry",
+      "source_revision": "10.5281/zenodo.8339477",
+      "cases": [
+        {
+          "issue": 3224,
+          "archive_path": "poetry/3/3.json",
+          "metadata_sha256": "c984fadb88392c5d4aa5c193b1ccd9802c1689dca16224fa0bfaca5653944a6e",
+          "fixed_commit": "89e1d7c11c7566e5735173e17a041a4894f870a4",
+          "fix_parents": [
+            "68f2cc7032d738981a4af52fdff159df95e55a12"
+          ]
+        },
+        {
+          "issue": 3263,
+          "archive_path": "poetry/2/2.json",
+          "metadata_sha256": "ffef4a4222339658d8c786be4e22b62e8237823187f20e0c077bb990a60409b9",
+          "fixed_commit": "7c728f0aacb0abf1084c7cc189f2ed24e43386b3",
+          "fix_parents": [
+            "3067fd4af68addc13aad37048637617a0c68e322"
+          ]
+        },
+        {
+          "issue": 3303,
+          "archive_path": "poetry/1/1.json",
+          "metadata_sha256": "1e697ce2ff4207011c28453649b86a61ba2b5ebb6e0d515047c77718c86b2aa9",
+          "fixed_commit": "3c9ced2e12618f9a9946a76c0430b8c80c0d0374",
+          "fix_parents": [
+            "931cf120c80d1400cd5b9933db7cf078ab3718f4"
+          ]
+        },
+        {
+          "issue": 5141,
+          "archive_path": "poetry/0/0.json",
+          "metadata_sha256": "50cfcea805097456a4587d1bc225a9b454b3624ec98f6bb75fe84afb3be8e210",
+          "fixed_commit": "fb13b3a676f476177f7937ffa480ee5cff9a90a5",
+          "fix_parents": [
+            "eb27f816f643c905eb8e8086691454d4490e3dfe"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "pandas",
+      "repository": "https://github.com/pandas-dev/pandas.git",
+      "source_revision": "b62d56c19395c31eda9b9071ed6ad79cbf07f990",
+      "inventory_sha256": "8266560c32024418de52ac830e6d8a042951e5a6b15ed4f9c3cae060a69eeb08",
+      "cases": [
+        {
+          "issue": 13509,
+          "fixes": [
+            {
+              "fixed_commit": "e31f981d23c932c1679e7a893b01d7f6d936af5a",
+              "fix_parents": [
+                "042b6f00ad691345812e61bb7e86e52476805602"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/indexing/test_floats.py"
+          ],
+          "metadata_sha256": "7b640f9d2518d9f102c050fe58b9f3317f6336dd9a0aa7bcb2c6c4626d64c4f4"
+        },
+        {
+          "issue": 13598,
+          "fixes": [
+            {
+              "fixed_commit": "5a521713f3892539b648bc2735d3cc502feb2b48",
+              "fix_parents": [
+                "694fe61f931e1c0f034f93f3e0f1084a8974a1f3"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_strings.py"
+          ],
+          "metadata_sha256": "adf0ba033be0168cd7bc2ba4b0b785a5e99c041dbcd4dabcf813b2a8fb36195d"
+        },
+        {
+          "issue": 13695,
+          "fixes": [
+            {
+              "fixed_commit": "b05453631270d4b78f79dc272222d5f3fe499ad7",
+              "fix_parents": [
+                "9f635cd74316d26110809bf1bb2a5525ac4d23fe"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tools/tests/test_merge_asof.py"
+          ],
+          "metadata_sha256": "cfbcfffcc156e4cf28601d83d50e36f5938f270227cd3d7361fae13f29845e74"
+        },
+        {
+          "issue": 14390,
+          "fixes": [
+            {
+              "fixed_commit": "286b9b94d97fb2256d228a8970e92eee2ac3078a",
+              "fix_parents": [
+                "7d40f18718ba80e8b8d706eaed2fc4c098686e71"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/io/tests/json/test_pandas.py"
+          ],
+          "metadata_sha256": "e37a69c2f0561f632c65be2332595fdb96380c0172a823a918a8027e5f97f278"
+        },
+        {
+          "issue": 14416,
+          "fixes": [
+            {
+              "fixed_commit": "fd3be00bc46b416437e8cfafcf5661ec57385e2f",
+              "fix_parents": [
+                "750b6aebf5fb4eef0be7aca67d7ceb97ef503e32"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_combine_concat.py"
+          ],
+          "metadata_sha256": "aa5bb6cc609b03d3832dc66d6312f26f016fc3d48c91ba9336c4207bd23ff49b"
+        },
+        {
+          "issue": 14466,
+          "fixes": [
+            {
+              "fixed_commit": "f99f050aaf29e4b7e9190488904c12bb719f8210",
+              "fix_parents": [
+                "48520083ae27eefb9a918b430523151df9166704"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_groupby.py"
+          ],
+          "metadata_sha256": "2729643d0215ccbd91ab19f3e5e53b179518d0511e6f1eb21d5bac490c7b5cb8"
+        },
+        {
+          "issue": 14472,
+          "fixes": [
+            {
+              "fixed_commit": "6ff53c2b47b026f605e415d3cd5f3b0dda7e0774",
+              "fix_parents": [
+                "2e77536bdf90ef20fefd4eab751447918e07668f"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tools/tests/test_util.py"
+          ],
+          "metadata_sha256": "a5f3402819719b932cb809195aeae81e8d00ae8d39f60f1c48e5da29fb702f19"
+        },
+        {
+          "issue": 14481,
+          "fixes": [
+            {
+              "fixed_commit": "fe2ebc15d696f02dc3137c0d0c318c7bca6abb7c",
+              "fix_parents": [
+                "13088842a7218e8e4626ab68f0c4f204f25f0ba4"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/indexes/test_range.py"
+          ],
+          "metadata_sha256": "07f8ed90979298aa44091cef20415ac4ca562a01be44744899285012ad2af41c"
+        },
+        {
+          "issue": 14504,
+          "fixes": [
+            {
+              "fixed_commit": "b5864b0af00ef9406dca5f4988fd79ff8341bbc6",
+              "fix_parents": [
+                "7e6693797674611353c8e3ae6fe405114bb8140c"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tools/tests/test_util.py"
+          ],
+          "metadata_sha256": "381908badb28ebea0163ab985ef886d4403c71e60ef7f1ad72d082ef50222dbc"
+        },
+        {
+          "issue": 14522,
+          "fixes": [
+            {
+              "fixed_commit": "0252385a71f8b8738c3223dcc44af001baa79b10",
+              "fix_parents": [
+                "7dd451d881964d958acbd078e8dba505906b01bf"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_categorical.py"
+          ],
+          "metadata_sha256": "07e48f91e5b440f10e526572fad56b8d5c6fa3b8479e5c31c5d0fc0c0207b42f"
+        },
+        {
+          "issue": 14580,
+          "fixes": [
+            {
+              "fixed_commit": "7dd451d881964d958acbd078e8dba505906b01bf",
+              "fix_parents": [
+                "caab85b8520d530c8c67a9e363c8f87905a456e8"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_categorical.py"
+          ],
+          "metadata_sha256": "5632456204609b88f482935128b0a3535321727ecab1532a13f247a9bf41afb4"
+        },
+        {
+          "issue": 14617,
+          "fixes": [
+            {
+              "fixed_commit": "d0a281fd60a2099c932151280af88d5392ea9a84",
+              "fix_parents": [
+                "dd368eb574f7f62f8e8e8d667d68b5d06ae241de"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_analytics.py"
+          ],
+          "metadata_sha256": "ec2b98157f7282400e0abd65ba1e66535d280373ea78e3aa40bbf7779fb28f33"
+        },
+        {
+          "issue": 14621,
+          "fixes": [
+            {
+              "fixed_commit": "f8bd08e9c2fc6365980f41b846bbae4b40f08b83",
+              "fix_parents": [
+                "46000daf257c8e574ca943a57023deac74460edd"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [],
+          "metadata_sha256": "4b6ea3861e58d68de1a6604e8d84ccba91fbc066c96dce649e6ee17c692f53f0"
+        },
+        {
+          "issue": 14652,
+          "fixes": [
+            {
+              "fixed_commit": "2fc0c68ace1cb447f1fa6f016295575a2024db3d",
+              "fix_parents": [
+                "726efc7cd55744eb88636dd6f11293f18355a10a"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tools/tests/test_tile.py"
+          ],
+          "metadata_sha256": "b76740621991cf96c8d998133421f340a1a3a38786cf2d242536d2f7012b9442"
+        },
+        {
+          "issue": 14682,
+          "fixes": [
+            {
+              "fixed_commit": "9f2e45378cbce5532a8edf2484d62a802369634e",
+              "fix_parents": [
+                "f862b52e752e7f9003ca754179dec7503fccfffa"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tseries/tests/test_resample.py"
+          ],
+          "metadata_sha256": "3324141d7eb56092573eba8a921b744d3e02a317001dc8c43d2da1e792bc7d92"
+        },
+        {
+          "issue": 14707,
+          "fixes": [
+            {
+              "fixed_commit": "6e514dacc131f044deb74f0a562a51ef3b1201eb",
+              "fix_parents": [
+                "4378f82967f59097055eef17ede50aa515525551"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [],
+          "metadata_sha256": "ed4b00158635f055690f558a826c56ea9363ffeb73d6bf1ca45db3750553cbac"
+        },
+        {
+          "issue": 14721,
+          "fixes": [
+            {
+              "fixed_commit": "b35c68996d4dfcd565dfbd7e27b53b392efe14cf",
+              "fix_parents": [
+                "5faf32a62b52912bc0c4a26622bfc3d72b5121ff"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_algos.py"
+          ],
+          "metadata_sha256": "c77bb02f29e0ea6d01c3c9d1c56281d10e689c31131bb72546f81c96e31b85e6"
+        },
+        {
+          "issue": 14730,
+          "fixes": [
+            {
+              "fixed_commit": "6eb705f5350a0eeffd9e7663d7b4bf54acb4d6af",
+              "fix_parents": [
+                "b957f6fd54c32c962f228d1d19548509e1531968"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/indexing/test_indexing.py"
+          ],
+          "metadata_sha256": "017cc1ba329e810eced3afbcc70c40d20c5cdcccae938d1418b2569cf047fa53"
+        },
+        {
+          "issue": 14770,
+          "fixes": [
+            {
+              "fixed_commit": "c0e13d1bccd4a783486eba8cc769db48a7875de8",
+              "fix_parents": [
+                "f23010aa930e4301a6e70efce92ed1afc50dfaaa"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_groupby.py"
+          ],
+          "metadata_sha256": "51b4091e9215585599aa5b5fe76cff77af2ac31c50526b724c1b94bb7ef4c3ad"
+        },
+        {
+          "issue": 14776,
+          "fixes": [
+            {
+              "fixed_commit": "f23010aa930e4301a6e70efce92ed1afc50dfaaa",
+              "fix_parents": [
+                "27fcd811f5b5df89eeede049cd048d94a65e7ff4"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_groupby.py"
+          ],
+          "metadata_sha256": "850061db05d430ac3343564cc36d01dd54250ae5c043a1a52fbf57f9c4ed1981"
+        },
+        {
+          "issue": 14922,
+          "fixes": [
+            {
+              "fixed_commit": "6bea8275e504a594ac4fee71b5c941fb520c8b1a",
+              "fix_parents": [
+                "97b4295add096fb207faf4c8ac413a3244f5fffd"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_sorting.py"
+          ],
+          "metadata_sha256": "487f2dad61dea24f039257298b5de010c2a3be763ca63a7009703d73062af429"
+        },
+        {
+          "issue": 14973,
+          "fixes": [
+            {
+              "fixed_commit": "298b241be32365e3e2c8d53fbad098a05de044c9",
+              "fix_parents": [
+                "4a4635d5825a42b8a82483ec000abf4a63967a1e"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/indexes/test_numeric.py"
+          ],
+          "metadata_sha256": "ec6e86957792dd6bf3bc726c778bede4c16abe0752d329d50055ddfc33e1a82e"
+        },
+        {
+          "issue": 15021,
+          "fixes": [
+            {
+              "fixed_commit": "6d2293f7399390800ec00b2cf78afa3b9043bef9",
+              "fix_parents": [
+                "34cdfa48881118a6327fe0e599fb41467ef6ffcc"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tseries/tests/test_resample.py"
+          ],
+          "metadata_sha256": "ef4635ceda0ac63ae6ed17ef6d70e539d6418ac9f293645ae2eec2d5668d1221"
+        },
+        {
+          "issue": 15055,
+          "fixes": [
+            {
+              "fixed_commit": "be3f2aea4a8ad3f6bf4eb84e6ca3269abff5fcfb",
+              "fix_parents": [
+                "a1b6587153ebf81b02272fc8a717d2b6c9d0c4aa"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_strings.py"
+          ],
+          "metadata_sha256": "86db356c7a376b36eb86a5ba8024e8afe6c125449495366259a80c596468cbd6"
+        },
+        {
+          "issue": 15155,
+          "fixes": [
+            {
+              "fixed_commit": "4c65d5fc79ea435bc4e47d8af2914cba324117bd",
+              "fix_parents": [
+                "fd5471208244ae1cb9cb426d6aa02ab408cfacba"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/groupby/test_categorical.py"
+          ],
+          "metadata_sha256": "272f247b21ec441103e264e26a72b12f57fe7369324373f157e823aa4a2e098f"
+        },
+        {
+          "issue": 15262,
+          "fixes": [
+            {
+              "fixed_commit": "595580464a256fb883e8baa5b6e62f2013f0cf1a",
+              "fix_parents": [
+                "7e0a71b02d77a8efbadf2e8c804dbff59639061e"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_combine_concat.py"
+          ],
+          "metadata_sha256": "a29abbdf59f0c1d3ab0b2b77a98561e0d5753cf1632ae1714ed71225fec66375"
+        },
+        {
+          "issue": 15277,
+          "fixes": [
+            {
+              "fixed_commit": "f742a66a9b1c5c7756ecfefb5d38c5fca14700b2",
+              "fix_parents": [
+                "7d6afc4b22fde9ce32161917c2440947505bf4ad"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [],
+          "metadata_sha256": "da14765c31d9cc95c3a0b7f48f2a050b3d9be8894af062c69ea455f64f472e38"
+        },
+        {
+          "issue": 15348,
+          "fixes": [
+            {
+              "fixed_commit": "61deba5cfc43425e35c8fc61bcad1123c83a6a5a",
+              "fix_parents": [
+                "dcb4e47a0b6620f1efbe5e02ed493e6513fc8763"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_reshape.py"
+          ],
+          "metadata_sha256": "53dea88356773f966529a97e31e7677591fb921d50199797c9a252c7beb4d655"
+        },
+        {
+          "issue": 15420,
+          "fixes": [
+            {
+              "fixed_commit": "3fe85afef47e9e079a0fa24f826bb6faaa2341d5",
+              "fix_parents": [
+                "924c16667ee3db5d025c0963f99a778de8aad398"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/series/test_analytics.py"
+          ],
+          "metadata_sha256": "c47186165c865f7b5d23182c89a923927cfa4c1dd98c8fd68d310b0a6226b023"
+        },
+        {
+          "issue": 15424,
+          "fixes": [
+            {
+              "fixed_commit": "821be3991cca866a5cc9cf3407cd9f68c66c0306",
+              "fix_parents": [
+                "be4a63fe791e27c2f8a9ae4f3a419ccc255c1b5b"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/indexing/test_multiindex.py"
+          ],
+          "metadata_sha256": "34e820367f410260880d0257e1e6dd6cb3fad35e8d3fd05e1ba9a428c0d2178a"
+        },
+        {
+          "issue": 15426,
+          "fixes": [
+            {
+              "fixed_commit": "6c17f67aafd7de8af96032aa415fc798fa3b73ca",
+              "fix_parents": [
+                "fb7dc7dcbde1d81dea28b1b83e1c3bd171a7e73d"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [],
+          "metadata_sha256": "b01e48d39d50e67ce8774ec5c562877c4fdc22b5d07f33f0d138b161b0541edc"
+        },
+        {
+          "issue": 15428,
+          "fixes": [
+            {
+              "fixed_commit": "d32acaa7fbe95a96a7118a32324beea1e2e8ae32",
+              "fix_parents": [
+                "11c947997e0f7f91a4170ad7ddcc90124b7f5f2a"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/tools/test_tile.py"
+          ],
+          "metadata_sha256": "fba4624bd88c1f6c569ba330504123400da7fa3a9e3f896ec83b3f5053016d9f"
+        },
+        {
+          "issue": 15447,
+          "fixes": [
+            {
+              "fixed_commit": "c52ff68a536fafc0204c5afea57abb943a6c37ce",
+              "fix_parents": [
+                "a347ecb574f4e53f43400ad50b507c481ce12edb"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/sparse/test_indexing.py"
+          ],
+          "metadata_sha256": "b103862a56211209e38125790847127d69f8171940a6cff0c0fe6019a52ab208"
+        },
+        {
+          "issue": 15463,
+          "fixes": [
+            {
+              "fixed_commit": "b94186d4c58ee055656a84f55618be537db0095a",
+              "fix_parents": [
+                "03eca9dad6c911d7df12377839e8eb3bb6028d98"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_window.py"
+          ],
+          "metadata_sha256": "11cab6e93a5a9ea21cfe9057570500008245bd6bc7e1983832df538be628e39a"
+        },
+        {
+          "issue": 15488,
+          "fixes": [
+            {
+              "fixed_commit": "38a34be9108fc76b68e57860506f428d8d67e002",
+              "fix_parents": [
+                "fdee92214dedf87f351f1ae0613d9f25061359b0"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/sparse/test_format.py"
+          ],
+          "metadata_sha256": "15b1e8a0bb8b2dd226c87deb705ac52b70dd745211ee8c4609e86f59af55320b"
+        },
+        {
+          "issue": 15604,
+          "fixes": [
+            {
+              "fixed_commit": "c9d4e0b01f8b47e7c04fb132081dce607c05757c",
+              "fix_parents": [
+                "8daf677b04b6797e7db894b85da7f6e5a4d356c5"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/series/test_sorting.py"
+          ],
+          "metadata_sha256": "37daaf6063a8028cc8e3fed5dfeadb9da4b0923c11014d9f067eefae60f9b473"
+        },
+        {
+          "issue": 15676,
+          "fixes": [
+            {
+              "fixed_commit": "2621b31c7dbd68126867266d2b2e32d3e5e222d5",
+              "fix_parents": [
+                "c7c74ad7b2fc33f68e59a7a4f677ce48c2829b18"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/tools/test_merge_asof.py"
+          ],
+          "metadata_sha256": "fbebe9ff9c7aae5dde9a54703ec408f2cc6f4515e1a555a9bca72036fc6f4768"
+        },
+        {
+          "issue": 15822,
+          "fixes": [
+            {
+              "fixed_commit": "a9406057b5f48d579d9a9136a183a594c4b1f758",
+              "fix_parents": [
+                "1dab800b412be3613e8f666eb1be88458b631312"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/indexing/test_scalar.py"
+          ],
+          "metadata_sha256": "063b1c4dc8021170c1f8de61ed0e1e6aedc0b66bc1ee1d226be42ebb31a91647"
+        },
+        {
+          "issue": 15845,
+          "fixes": [
+            {
+              "fixed_commit": "dd5cef560b2fc30aaad04e74134b3f52b64425ce",
+              "fix_parents": [
+                "f114af045f68ed960cba02d234a959301ad97a79"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/test_multilevel.py"
+          ],
+          "metadata_sha256": "a52cecdacb378c22c18048b45befed033505c5536c920eed2d36306a141e72e4"
+        },
+        {
+          "issue": 15955,
+          "fixes": [
+            {
+              "fixed_commit": "9cb2c2db0dd763bb9e6586d3103a564875ed25d5",
+              "fix_parents": [
+                "b4701a6dcb432ba6c5c5b757f4956ae59d282781"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/tools/test_concat.py"
+          ],
+          "metadata_sha256": "e485797c6d7a742767b2cb0652efd40d341ae63b69070cd64d9acf054eaa9c11"
+        },
+        {
+          "issue": 16114,
+          "fixes": [
+            {
+              "fixed_commit": "4ca4fca839ced3483f37b3ae2434033e2721e1d5",
+              "fix_parents": [
+                "008e9ec4d2df01dc7325d626a196c0128f6976be"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/frame/test_constructors.py"
+          ],
+          "metadata_sha256": "967e4f85dffc9a1e724b7c06b3d354987b0d3b3c9a5cb668c1ceee2554506f37"
+        },
+        {
+          "issue": 16362,
+          "fixes": [
+            {
+              "fixed_commit": "05d0667169e4b770cfad94f4a19c1d6ae9a98536",
+              "fix_parents": [
+                "85080aaf332711dbaebf4b4b266df053ccc6b52c"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/dtypes/test_cast.py"
+          ],
+          "metadata_sha256": "3d295a63925a2386a3f5793cabe653647148763471de9e09363b6bf10a786ca3"
+        },
+        {
+          "issue": 16466,
+          "fixes": [
+            {
+              "fixed_commit": "d419be4333dcb8cf643bdd04c7c4e990feae49f9",
+              "fix_parents": [
+                "e3ee1869ce955df5d3daa59d59e08749471e5be5"
+              ]
+            }
+          ],
+          "publisher_pytest_modules": [
+            "pandas/tests/reshape/test_tile.py"
+          ],
+          "metadata_sha256": "6096d940b394997a5ec202a77bf06e44dcbedf8e669beb4cbb982f57412de5ec"
+        }
+      ]
+    }
+  ]
+}
