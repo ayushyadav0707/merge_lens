@@ -1,6 +1,35 @@
 
 # Decision log
 
+## AGENT-DECIDED Setting A with source-only reverse patches
+
+- Date — 29 November 2026
+- Decision — Determine Setting A eligibility by comparing each fixed test
+  module with the same path at the actual buggy revision. Include stable
+  tests from byte-identical modules. For Setting B, run all stable fixed
+  tests on the reversed source. Keep the buggy revision reference
+  separate from that execution tree. Before reporting a real source-only
+  result, record the applied patch's hash and scope and verify the
+  reversed production files against the pinned buggy revision.
+- Evidence — TDD section 6.1 defines Setting A against the buggy
+  revision. The synthetic `source-only` regression exposed a fixed-only
+  test incorrectly counted as a Setting A positive when the patch left
+  its module in the reversed tree. The focused suite passed after
+  isolating the revision reference. Evidence is in `source-only-red.log`
+  and `source-only-green.log` under `.pytest_cache/p1-legacy-5isb3xal/`.
+  The live toy smoke `source-only-docker-nyu00h0l` confirmed the result
+  with Docker. The generated full patch and both Git commits matched
+  the same case in the saved toy demo.
+  [Technical design](MergeLens%20Technical%20Design%20Document.md)
+- Alternatives considered — Infer test eligibility from patch contents or
+  compare individual functions within modified test modules. Module-level
+  byte equality also covers changes to imports and helpers in the module.
+- What would change this decision — A validated eligibility rule that
+  accounts for changes to shared test fixtures or detects unchanged
+  tests in edited modules. Record any revision before using it for
+  reported results.
+- Owner confirmation or override — Pending.
+
 ## AGENT-DECIDED P1 dependency snapshot handling
 
 - Date — 29 November 2026

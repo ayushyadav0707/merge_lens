@@ -5,6 +5,11 @@
 - **P0 Foundation — DONE on 29 November 2026.** The WSL verifier and preflight passed. The working brief and inventory are agent-approved, dataset terms were reviewed, and the pinned Python interpreter base was built and checked through the runner.
 - **P1 FastAPI bug 4 — WAITING-OWNER.** The pinned BugsInPy materials lack a documented rights basis for the planned research use. The locked Python 3.8.3 test harness passed its synthetic smoke test. The case dependency snapshot has incompatible pins and needs a separate resolved artifact lock.
 - **P2 through P9 — NOT-STARTED.** The gate clock starts with the first actual real case. [Master plan](../MASTER-FULL.md)
+- Independent P2 preparation verified Setting A eligibility on a
+  source-only patch in the generated `source-only` fixture and live
+  **TOY DATA** smoke `source-only-docker-nyu00h0l`. The live smoke
+  reproduced one positive in Setting A and two in Setting B. Its receipt
+  is under `.pytest_cache/p1-legacy-5isb3xal/`. [Setting A decision](decision-log.md#agent-decided-setting-a-with-source-only-reverse-patches)
 
 ## Last verification
 
@@ -48,10 +53,12 @@ succeeded. Logs are in `.pytest_cache/p0-e185bd3/` in the WSL checkout.
    compatibility decisions and build the case image from a
    platform-specific artifact lock.
 3. Run the P1 protocol for FastAPI bug 4 with the working brief's
-   timeboxes. Preserve either the accepted result or the exclusion and
-   its evidence.
+   timeboxes and verify both revision snapshots against their expected
+   commits. Preserve either the accepted result or the exclusion and its
+   evidence.
 
 Decisions awaiting owner confirmation or override cover dataset terms,
 the working brief and inventory, the interpreter base, legacy harness
-artifact sources, and P1 dependency snapshot handling.
-[Decision log](decision-log.md#agent-decided-p1-dependency-snapshot-handling)
+artifact sources, P1 dependency snapshot handling, and Setting A with
+source-only reverse patches.
+[Decision log](decision-log.md#agent-decided-setting-a-with-source-only-reverse-patches)

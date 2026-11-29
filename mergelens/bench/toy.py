@@ -3,6 +3,7 @@
 import hashlib
 import json
 import random
+import shutil
 import subprocess
 import time
 import uuid
@@ -78,6 +79,7 @@ class PreparedCase:
     identity: CaseIdentity
     directory: Path
     fixed: Path
+    buggy_reference: Path
     patch: Path
 
 
@@ -124,7 +126,8 @@ def create_case(
 ) -> PreparedCase:
     directory = directory.resolve()
     fixed = directory / "fixed"
-    fixed.mkdir(parents=True)
+    buggy_reference = directory / "buggy"
+    buggy_reference.mkdir(parents=True)
     metadata = directory / "git"
     env = git_environment() | {
         "GIT_AUTHOR_NAME": "MergeLens Toy", "GIT_AUTHOR_EMAIL": "toy@mergelens.invalid",
@@ -133,22 +136,24 @@ def create_case(
     }
     _git(["init", "--quiet", "--bare", "--object-format=sha1", "--template=", "--initial-branch=main",
           str(metadata)], directory, env)
-    scope = [f"--git-dir={metadata}", f"--work-tree={fixed}"]
+    scope = [f"--git-dir={metadata}"]
 
-    def commit(stage: str) -> str:
-        _git([*scope, "add", "--all"], fixed, env)
-        _git([*scope, "commit", "--quiet", "--no-gpg-sign", "--no-verify",
-              "-m", f"{spec.case_id} {stage}"], fixed, env)
-        return _git([*scope, "rev-parse", "HEAD"], fixed, env).decode("ascii").strip()
+    def commit(stage: str, checkout: Path) -> str:
+        worktree = [*scope, f"--work-tree={checkout}"]
+        _git([*worktree, "add", "--all"], checkout, env)
+        _git([*worktree, "commit", "--quiet", "--no-gpg-sign", "--no-verify",
+              "-m", f"{spec.case_id} {stage}"], checkout, env)
+        return _git([*worktree, "rev-parse", "HEAD"], checkout, env).decode("ascii").strip()
 
     for module in sorted({module for module, _ in _TARGETS}):
-        _write_text(fixed / f"{module}.py", _source(module, spec, buggy=True))
+        _write_text(buggy_reference / f"{module}.py", _source(module, spec, buggy=True))
         tests = [f"import {module}"]
         for slot in range(3):
             function = f"op{slot}"
             tests.append(f"def test_{function}():\n    assert {module}.{function}(7) == {7 + _offset(module, function)}")
-        _write_text(fixed / f"test_{module}.py", "\n\n\n".join(tests) + "\n")
-    buggy = commit("buggy")
+        _write_text(buggy_reference / f"test_{module}.py", "\n\n\n".join(tests) + "\n")
+    buggy_commit = commit("buggy", buggy_reference)
+    shutil.copytree(buggy_reference, fixed)
     (fixed / f"{spec.module}.py").write_text(_source(spec.module, spec, buggy=False), encoding="utf-8", newline="\n")
     if spec.add_probe:
         _write_text(
@@ -156,17 +161,17 @@ def create_case(
             f"from {spec.module} import {spec.function}\n\n\n"
             f"def test_probe():\n    assert {spec.function}(11) == {11 + _offset(spec.module, spec.function)}\n",
         )
-    fixed_commit = commit("fixed")
+    fixed_commit = commit("fixed", fixed)
     patch = directory / "fix.patch"
     with patch.open("xb") as output:
         output.write(_git(
             [*scope, "diff", "--no-ext-diff", "--no-textconv", "--no-renames",
-             "--src-prefix=a/", "--dst-prefix=b/", buggy, fixed_commit, "--"], fixed, env,
+             "--src-prefix=a/", "--dst-prefix=b/", buggy_commit, fixed_commit, "--"], fixed, env,
         ))
     identity = CaseIdentity(
-        spec.case_id, "toy", revision, "toy", fixed_commit, buggy, "3.11", lock_hash, image_id,
+        spec.case_id, "toy", revision, "toy", fixed_commit, buggy_commit, "3.11", lock_hash, image_id,
     )
-    return PreparedCase(spec, identity, directory, fixed, patch)
+    return PreparedCase(spec, identity, directory, fixed, buggy_reference, patch)
 
 
 class _CaseRunner:
@@ -205,12 +210,12 @@ def run_case(runner: SandboxRunner, case: PreparedCase, run_id: str) -> CaseOutc
             for index in range(1, 4)
         ]
         collection = collect_fixed(timed, case.fixed, observations)
-        buggy = directory / "reversed"
-        reproduced = reproduce(case.fixed, case.patch, buggy)
+        reversed_source = directory / "reversed"
+        reproduced = reproduce(case.fixed, case.patch, reversed_source)
         applied = reproduced.applied
         if not applied:
             raise CollectionError("patch did not apply", reproduced.details)
-        baseline = classify(case.identity.case_id, fixed_runs, case.fixed, buggy)
+        baseline = classify(case.identity.case_id, fixed_runs, case.fixed, case.buggy_reference)
         records = baseline.records
         if not baseline.stable:
             raise CollectionError("suite unstable", "the case has no stable tests")
@@ -227,7 +232,7 @@ def run_case(runner: SandboxRunner, case: PreparedCase, run_id: str) -> CaseOutc
         receipt = save_rankings(directory / "ordering", run_id, case.identity.case_id, change, settings,
                                 seed=RANK_SEED)
         label_tree = directory / "label-input"
-        stage_label_checkout(case.fixed, buggy, label_tree, baseline.stable)
+        stage_label_checkout(case.fixed, reversed_source, label_tree, baseline.stable)
         changed = reveal_after_rank(
             receipt, output=directory / "ordering", run_id=run_id, case_id=case.identity.case_id,
             collect=lambda: collect_observations(
