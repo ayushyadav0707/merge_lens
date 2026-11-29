@@ -1,0 +1,700 @@
+{
+  "case": {
+    "baseline_failing_count": 0,
+    "buggy_commit": "c9f8983936a3e4bf02ae4f71e9ccd0006baa5169",
+    "case_id": "black-59",
+    "exclusion_reason": null,
+    "fixed_commit": "a970a205bcea73672e85468836b477d3262ee75e",
+    "flaky_count": 0,
+    "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+    "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+    "preexisting_count": 13,
+    "project": "black",
+    "python_version": "3.7.17",
+    "reverse_patch_applies": true,
+    "source": "PyBugHive",
+    "source_revision": "10.5281/zenodo.8339477",
+    "stable_count": 15,
+    "status": "accepted"
+  },
+  "cost": {
+    "artifact_bytes": 2320032,
+    "case_elapsed_s": 37.549761417998525,
+    "case_id": "black-59",
+    "exclusion_reason": null,
+    "run_id": "gate-black-59-20261129",
+    "sandbox_elapsed_s": 37.36107272699883,
+    "status": "accepted"
+  },
+  "cutoffs": {
+    "budget_s": 0.01,
+    "k": 3,
+    "provisional": true
+  },
+  "data": "REAL DATA",
+  "exclusion_detail": null,
+  "input_sha256": {
+    "case-evidence.json": "7721ce9af7ee2c80d59dc0c815a18914b23d8431221944aa13a5a597a08ef6f9",
+    "cases.jsonl": "642642213f25050ac930474bf13f42c3aebb49e7e45ea4889fc076a14ed26a40",
+    "labels.json": "8f94e957a35340215f11afad770ece8f6aa0e202e52fedf81f5f39d3ac8360c0",
+    "ordering/A/random-orders.json": "0c7046f224cad5753f3823e1456938a2bde7309f214d03f33593e429b2725f6f",
+    "ordering/A/rankings.jsonl": "f9bd2dab5397a9893a7a555888c60a3acda7e611294d031c2052b479b73e7a7d",
+    "ordering/B/random-orders.json": "81c4af82816b4843d5891a3610b46b45f29f147891a70a12250af2a170037c54",
+    "ordering/B/rankings.jsonl": "97c2b13cbbae0ababc46847d0b140c8711278fb43f85254e8b3b21598ed2d6f6",
+    "rank-inputs.json": "c135895d2e5de67d68d672bcee1a67e37849ad35e234ada55a3875db30f6f92f",
+    "reproduction.json": "aa381f30cde128d30bf328065ddf0297554d9c9fa22defa79e1fd85ba0395a93",
+    "run.jsonl": "6ff443e05189027678b4ba3fe4ae8d4ad654599b58ba4f6f402b4feae768d0d4",
+    "tests.jsonl": "0fa9e33df3429d400ed36370ec40e99239e6dc3346dfe2701a2988667b0bf58f"
+  },
+  "reproduction": {
+    "analysis_fixtures": [
+      "tests/expression.py"
+    ],
+    "buggy_commit": "c9f8983936a3e4bf02ae4f71e9ccd0006baa5169",
+    "case_id": "black-59",
+    "fixed_commit": "a970a205bcea73672e85468836b477d3262ee75e",
+    "patch_sha256": "2c3f2dec768d20c2cbcb5176c2a09598056f787823b438c1702c932b7f9231a2",
+    "preserved_fixed_test_data": {
+      "tests/expression.py": [
+        "tests/test_black.py::BlackTestCase::test_expression",
+        "tests/test_black.py::BlackTestCase::test_is_python36"
+      ]
+    },
+    "preserved_fixed_test_paths": [],
+    "run_id": "gate-black-59-20261129"
+  },
+  "settings": {
+    "A": {
+      "labels": {
+        "tests/test_black.py::BlackTestCase::test_black": false,
+        "tests/test_black.py::BlackTestCase::test_cantfit": false,
+        "tests/test_black.py::BlackTestCase::test_comments": false,
+        "tests/test_black.py::BlackTestCase::test_comments2": false,
+        "tests/test_black.py::BlackTestCase::test_composition": false,
+        "tests/test_black.py::BlackTestCase::test_empty_lines": false,
+        "tests/test_black.py::BlackTestCase::test_fstring": false,
+        "tests/test_black.py::BlackTestCase::test_function": false,
+        "tests/test_black.py::BlackTestCase::test_import_spacing": false,
+        "tests/test_black.py::BlackTestCase::test_piping": false,
+        "tests/test_black.py::BlackTestCase::test_report": false,
+        "tests/test_black.py::BlackTestCase::test_self": false,
+        "tests/test_black.py::BlackTestCase::test_setup": false
+      },
+      "positives": 0,
+      "rankers": {
+        "changed-file": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "black-59",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_report",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_setup"
+            ],
+            "ranker": "changed-file",
+            "reasons": [
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ]
+            ],
+            "run_id": "gate-black-59-20261129",
+            "scores": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "sample_count": 1
+        },
+        "coverage-based": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "black-59",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_report",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_comments"
+            ],
+            "ranker": "coverage-based",
+            "reasons": [
+              [
+                "Fixed run covered 6 changed line(s)"
+              ],
+              [
+                "Fixed run covered 6 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 1 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ]
+            ],
+            "run_id": "gate-black-59-20261129",
+            "scores": [
+              6,
+              6,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "random": {
+          "apfd_exact": null,
+          "metrics": {
+            "apfd": null,
+            "missed_failure_rate": null,
+            "recall_at_budget": null,
+            "recall_at_k": null,
+            "time_to_first_s": null
+          },
+          "ranking": {
+            "case_id": "black-59",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_report",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackTestCase::test_cantfit"
+            ],
+            "ranker": "random",
+            "reasons": [
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ]
+            ],
+            "run_id": "gate-black-59-20261129",
+            "scores": [
+              13,
+              12,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "sample_count": 1000
+        }
+      }
+    },
+    "B": {
+      "labels": {
+        "tests/test_black.py::BlackTestCase::test_black": false,
+        "tests/test_black.py::BlackTestCase::test_cantfit": false,
+        "tests/test_black.py::BlackTestCase::test_comments": false,
+        "tests/test_black.py::BlackTestCase::test_comments2": false,
+        "tests/test_black.py::BlackTestCase::test_composition": false,
+        "tests/test_black.py::BlackTestCase::test_empty_lines": false,
+        "tests/test_black.py::BlackTestCase::test_expression": true,
+        "tests/test_black.py::BlackTestCase::test_fstring": false,
+        "tests/test_black.py::BlackTestCase::test_function": false,
+        "tests/test_black.py::BlackTestCase::test_import_spacing": false,
+        "tests/test_black.py::BlackTestCase::test_is_python36": false,
+        "tests/test_black.py::BlackTestCase::test_piping": false,
+        "tests/test_black.py::BlackTestCase::test_report": false,
+        "tests/test_black.py::BlackTestCase::test_self": false,
+        "tests/test_black.py::BlackTestCase::test_setup": false
+      },
+      "positives": 1,
+      "rankers": {
+        "changed-file": {
+          "apfd_exact": "17/30",
+          "metrics": {
+            "apfd": 0.5666666666666667,
+            "missed_failure_rate": 1.0,
+            "recall_at_budget": 0.0,
+            "recall_at_k": 0.0,
+            "time_to_first_s": 2.6229054927825928
+          },
+          "ranking": {
+            "case_id": "black-59",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_expression",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_is_python36",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_report",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_setup"
+            ],
+            "ranker": "changed-file",
+            "reasons": [
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ],
+              [
+                "Test module name matches a changed source module",
+                "Static imports link this test to a changed file"
+              ]
+            ],
+            "run_id": "gate-black-59-20261129",
+            "scores": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "sample_count": 1
+        },
+        "coverage-based": {
+          "apfd_exact": "5/6",
+          "metrics": {
+            "apfd": 0.8333333333333334,
+            "missed_failure_rate": 0.0,
+            "recall_at_budget": 0.0,
+            "recall_at_k": 1.0,
+            "time_to_first_s": 0.39857649803161627
+          },
+          "ranking": {
+            "case_id": "black-59",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_expression",
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_black",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_report",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_is_python36"
+            ],
+            "ranker": "coverage-based",
+            "reasons": [
+              [
+                "Fixed run covered 6 changed line(s)"
+              ],
+              [
+                "Fixed run covered 6 changed line(s)"
+              ],
+              [
+                "Fixed run covered 6 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 2 changed line(s)"
+              ],
+              [
+                "Fixed run covered 1 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ],
+              [
+                "Fixed run covered 0 changed line(s)"
+              ]
+            ],
+            "run_id": "gate-black-59-20261129",
+            "scores": [
+              6,
+              6,
+              6,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "sample_count": 1
+        },
+        "random": {
+          "apfd_exact": "3767/7500",
+          "metrics": {
+            "apfd": 0.5022666666666666,
+            "missed_failure_rate": 0.791,
+            "recall_at_budget": 0.0,
+            "recall_at_k": 0.209,
+            "time_to_first_s": 2.7481197357177733
+          },
+          "ranking": {
+            "case_id": "black-59",
+            "ordered_test_ids": [
+              "tests/test_black.py::BlackTestCase::test_composition",
+              "tests/test_black.py::BlackTestCase::test_comments",
+              "tests/test_black.py::BlackTestCase::test_is_python36",
+              "tests/test_black.py::BlackTestCase::test_cantfit",
+              "tests/test_black.py::BlackTestCase::test_function",
+              "tests/test_black.py::BlackTestCase::test_self",
+              "tests/test_black.py::BlackTestCase::test_report",
+              "tests/test_black.py::BlackTestCase::test_comments2",
+              "tests/test_black.py::BlackTestCase::test_empty_lines",
+              "tests/test_black.py::BlackTestCase::test_piping",
+              "tests/test_black.py::BlackTestCase::test_import_spacing",
+              "tests/test_black.py::BlackTestCase::test_fstring",
+              "tests/test_black.py::BlackTestCase::test_expression",
+              "tests/test_black.py::BlackTestCase::test_setup",
+              "tests/test_black.py::BlackTestCase::test_black"
+            ],
+            "ranker": "random",
+            "reasons": [
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ],
+              [
+                "Fixed-seed random shuffle"
+              ]
+            ],
+            "run_id": "gate-black-59-20261129",
+            "scores": [
+              15,
+              14,
+              13,
+              12,
+              11,
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          },
+          "sample_count": 1000
+        }
+      }
+    }
+  },
+  "source_run": {
+    "end_time": "2026-11-29T10:24:08.543006+00:00",
+    "git_commit": "9a669f1851aaa8845ee3b1f113393140529823ed",
+    "plan_hash": null,
+    "run_id": "gate-black-59-20261129",
+    "seeds": {
+      "random": 417
+    },
+    "start_time": "2026-11-29T10:23:30.991272+00:00"
+  }
+}

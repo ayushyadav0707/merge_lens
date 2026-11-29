@@ -46,6 +46,7 @@ uv sync --offline --locked
 ## 3. Run the checks and demo
 
 ```bash
+mkdir -p .pytest_cache
 uv run --offline --locked python -B -m pytest -q --basetemp .pytest_cache/default-tests
 uv run --offline --locked python -B -m pytest -q -m sandbox --basetemp .pytest_cache/sandbox-tests
 bash scripts/verify_all.sh

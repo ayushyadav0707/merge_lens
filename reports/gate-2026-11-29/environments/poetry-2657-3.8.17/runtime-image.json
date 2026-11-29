@@ -1,0 +1,28 @@
+{
+  "base_image_id": "sha256:3096fd07a98ada581b2153d32ed3ab6da38252da70343cc1d895c50d44f63aa9",
+  "dockerfile_sha256": "14a2f144922f95ba85ff99b8f4859e5c2432b8158d71e72e4d99d7231833bb2c",
+  "image_id": "sha256:1c0be0fb50190ffb7e9d478d46d7a2d176639334db1709dfeba9884ca6ea47d1",
+  "lock_sha256": "f4ff5130096282aafd988601639de7806a290a54ab33e4b7a1d2deebcd7fa8ee",
+  "pytest_plugin_sha256": "651e446d580f083403710c441722f17e426c290a58554826a5863282f44784fc",
+  "replay_sha256": "439b0ffc083c4908ee8654c9c71c01e54029242a349279cb2133475bcbeb291d",
+  "tag": "mergelens-runtime:537a7cd15afb4c09a7ae44a9ab751076",
+  "target": {
+    "image_id": "sha256:3096fd07a98ada581b2153d32ed3ab6da38252da70343cc1d895c50d44f63aa9",
+    "markers": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.8.17",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+      "platform_system": "Linux",
+      "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "python_full_version": "3.8.17",
+      "python_version": "3.8",
+      "sys_platform": "linux"
+    },
+    "pip_version": "23.0.1"
+  },
+  "wheel_count": 54,
+  "wheel_lock_sha256": "76a335d9c4249194cd6c87c63db1739949504da4630efc7f54576bbe2a19c832"
+}

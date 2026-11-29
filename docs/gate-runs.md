@@ -1,0 +1,57 @@
+# Gate attempt evidence
+
+The registered Black and Poetry cases use the PyBugHive v1.0.0 archive
+pins. The machine-readable ledger links each attempt to its source
+commits, environment, coverage stages, label counts, and case report.
+[Gate inventory](gate-inventory.md) · [Attempt ledger](../reports/gate-2026-11-29/attempts.json)
+
+At the interim checkpoint on 29 November, Black #46, #55, #59, #60
+and #95 and Poetry #2657 were accepted. None had a positive label
+in Setting A. Poetry #3077 was excluded when the reversed checkout
+produced zero failures among stable tests. For #3079, the fixed
+regression test module imports `SitePackages`, which is absent in
+the reversed code. Pytest exited 4 during changed-state collection
+and the attempt was excluded as `suite unstable`.
+[Provisional aggregate](../reports/gate-2026-11-29/preliminary-summary.json)
+
+## Fixed-state evidence
+
+The Black #46 environment initially could not import the mounted source
+under pytest. The corrected environment uses a hash-locked wheel that
+adds `/repo` to the interpreter's search path. Both attempts are recorded
+with separate run IDs. Black #74 and reserve #80 stopped during input
+verification because their pinned documentation links were absolute.
+Reserve #95 runs with a declared list of unchanged relative documentation
+links. Each link remains subject to the snapshot and sandbox checks.
+
+Poetry #2657 used the exact Python 3.8.17 interpreter and a hash-locked
+environment. Two source-only dependencies were built offline with a
+locked backend. The full suite coverage database was saved even though
+the first attempt exceeded the JSON transfer limit. The retry exported
+the changed Python file's contexts. The per-run reproduction receipt
+identifies this scope. General-purpose ranking uses full base coverage.
+
+Keep accepted cases and excluded or aborted attempts with their
+individual run IDs. The complete local archives, acquisition logs,
+wheel builds, locks, source snapshots and staged run scripts are under
+`.pytest_cache/gate-2026-11-29/`. Export an independent report into a
+fresh directory from the case archive named in the attempt ledger.
+
+```bash
+cd /home/ayush_yadav/mergelens
+archive=.pytest_cache/gate-2026-11-29/black-46/gate-black-46-r2-20261129
+replay=$(mktemp -d "$PWD/.pytest_cache/gate-report-replay-XXXXXX")
+.venv/bin/python -B -m mergelens.report.case --archive "$archive" --output "$replay/report"
+cmp "$replay/report/REPORT.md" reports/gate-2026-11-29/attempts/gate-black-46-r2-20261129/REPORT.md
+cmp "$replay/report/report.json" reports/gate-2026-11-29/attempts/gate-black-46-r2-20261129/report.json
+```
+
+## Gate calendar
+
+The plan freeze is due on day 12, 10 December 2026 IST. The day-21
+decision is due on 19 December 2026 IST. The five accepted Black cases
+had no Setting A-positive cases. With five accepted slots per project,
+even a positive Setting A result in every Poetry slot would leave the
+two-project sample below the six-case GO threshold. The day-21 memo
+will apply the sample and yield criteria to the recorded outcomes.
+[Analysis plan draft](analysis-plan.md) · [Gate criteria](substitute-brief.md#day-21-gate)

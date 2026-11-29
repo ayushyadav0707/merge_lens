@@ -1,0 +1,675 @@
+{
+  "data": "REAL DATA",
+  "date_ist": "2026-11-29",
+  "accepted_by_project": {
+    "black": 5,
+    "poetry": 1
+  },
+  "setting_a_positive_case_count_by_project": {
+    "black": 0,
+    "poetry": 0
+  },
+  "attempts": [
+    {
+      "run_id": "gate-black-46-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-46",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "df7aacb43eb16f91adcb558905625d75ee804753",
+        "buggy_commit": "92b377556e24616d5980a9010cf558da7fa35d28",
+        "python_version": "3.7.17",
+        "lockfile_hash": "1dc6d2aead68e5b17af1e018ab5a1c85cb1a0427c227f677630403ffac8a00c0",
+        "image_digest": "sha256:34eda8ae4cc7e951c12cc7a64ce2e590acff954192f0600005050d741b87bcd5",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "labels": {},
+      "cost": {
+        "artifact_bytes": 985,
+        "case_elapsed_s": 2.6446597569993173,
+        "case_id": "black-46",
+        "exclusion_reason": "suite unstable",
+        "run_id": "gate-black-46-20261129",
+        "sandbox_elapsed_s": 2.6164950000020326,
+        "status": "excluded"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 2,
+          "elapsed_s": 2.6164950000020326
+        }
+      },
+      "report": "attempts/gate-black-46-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-46/gate-black-46-20261129"
+    },
+    {
+      "run_id": "gate-black-46-r2-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-46",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "df7aacb43eb16f91adcb558905625d75ee804753",
+        "buggy_commit": "92b377556e24616d5980a9010cf558da7fa35d28",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 15,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 13,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 13,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 15,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 2313776,
+        "case_elapsed_s": 30.017687827999907,
+        "case_id": "black-46",
+        "exclusion_reason": null,
+        "run_id": "gate-black-46-r2-20261129",
+        "sandbox_elapsed_s": 29.79672683899844,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 0,
+          "elapsed_s": 5.019030423001823
+        },
+        "baseline-2": {
+          "exit_code": 0,
+          "elapsed_s": 4.788483677999466
+        },
+        "baseline-3": {
+          "exit_code": 0,
+          "elapsed_s": 4.736581383000157
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 4.89303314299832
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.963904280000861
+        },
+        "fixed-tests": {
+          "exit_code": 0,
+          "elapsed_s": 7.395693931997812
+        }
+      },
+      "report": "attempts/gate-black-46-r2-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-46/gate-black-46-r2-20261129"
+    },
+    {
+      "run_id": "gate-black-55-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-55",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "92b377556e24616d5980a9010cf558da7fa35d28",
+        "buggy_commit": "c7c8c4f5018844d69edbc961c922b29f0d6ceeaf",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 15,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 13,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 13,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 15,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 2312841,
+        "case_elapsed_s": 32.63866688300186,
+        "case_id": "black-55",
+        "exclusion_reason": null,
+        "run_id": "gate-black-55-20261129",
+        "sandbox_elapsed_s": 32.46109345700461,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 0,
+          "elapsed_s": 5.146164833000512
+        },
+        "baseline-2": {
+          "exit_code": 0,
+          "elapsed_s": 5.045190322001872
+        },
+        "baseline-3": {
+          "exit_code": 0,
+          "elapsed_s": 5.782541956999921
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 5.34701387700261
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 3.0865873609982373
+        },
+        "fixed-tests": {
+          "exit_code": 0,
+          "elapsed_s": 8.053595107001456
+        }
+      },
+      "report": "attempts/gate-black-55-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-55/gate-black-55-20261129"
+    },
+    {
+      "run_id": "gate-black-59-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-59",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "a970a205bcea73672e85468836b477d3262ee75e",
+        "buggy_commit": "c9f8983936a3e4bf02ae4f71e9ccd0006baa5169",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 15,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 13,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 13,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 15,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 2320032,
+        "case_elapsed_s": 37.549761417998525,
+        "case_id": "black-59",
+        "exclusion_reason": null,
+        "run_id": "gate-black-59-20261129",
+        "sandbox_elapsed_s": 37.36107272699883,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 0,
+          "elapsed_s": 5.803722237997135
+        },
+        "baseline-2": {
+          "exit_code": 0,
+          "elapsed_s": 6.323920825001551
+        },
+        "baseline-3": {
+          "exit_code": 0,
+          "elapsed_s": 6.241868188000808
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 4.919262593000894
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 3.7013028699984716
+        },
+        "fixed-tests": {
+          "exit_code": 0,
+          "elapsed_s": 10.370996012999967
+        }
+      },
+      "report": "attempts/gate-black-59-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-59/gate-black-59-20261129"
+    },
+    {
+      "run_id": "gate-black-60-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-60",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "cf6f577928f5a1f4e98b02b8e723311cae830305",
+        "buggy_commit": "7bd6f3cb2ff11d385dbe433e2b03e9f7c94be33e",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 16,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 14,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 14,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 16,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 2371096,
+        "case_elapsed_s": 29.11574483000004,
+        "case_id": "black-60",
+        "exclusion_reason": null,
+        "run_id": "gate-black-60-20261129",
+        "sandbox_elapsed_s": 28.965511308000714,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 0,
+          "elapsed_s": 4.800665564001974
+        },
+        "baseline-2": {
+          "exit_code": 0,
+          "elapsed_s": 4.918931808999332
+        },
+        "baseline-3": {
+          "exit_code": 0,
+          "elapsed_s": 4.786506038002699
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 4.391590759998508
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.6112427309999475
+        },
+        "fixed-tests": {
+          "exit_code": 0,
+          "elapsed_s": 7.4565744059982535
+        }
+      },
+      "report": "attempts/gate-black-60-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-60/gate-black-60-20261129"
+    },
+    {
+      "run_id": "gate-black-74-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-74",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "e5f8251704c22b143b79474905c6c4b7e10ddb47",
+        "buggy_commit": "1f445a01c8c073058ccd6ca6ceba8f527e6cbf15",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "labels": {},
+      "cost": {
+        "artifact_bytes": 124,
+        "case_elapsed_s": 0.003615744000853738,
+        "case_id": "black-74",
+        "exclusion_reason": "suite unstable",
+        "run_id": "gate-black-74-20261129",
+        "sandbox_elapsed_s": 0.0,
+        "status": "excluded"
+      },
+      "stages": {},
+      "report": "attempts/gate-black-74-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-74/gate-black-74-20261129"
+    },
+    {
+      "run_id": "gate-black-80-preflight-20261129",
+      "revision": "9a669f1851aaa8845ee3b1f113393140529823ed",
+      "case": {
+        "case_id": "black-80",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "fc869039ebcc0c0ff922ea9b2713480c119e5341",
+        "buggy_commit": "611737f9cc186d3e6463ef774fdbda4f77055d4c",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": null,
+        "stable_count": null,
+        "flaky_count": null,
+        "baseline_failing_count": null,
+        "preexisting_count": null,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "labels": {},
+      "cost": {
+        "artifact_bytes": 124,
+        "case_elapsed_s": 0.004094543000974227,
+        "case_id": "black-80",
+        "exclusion_reason": "suite unstable",
+        "run_id": "gate-black-80-preflight-20261129",
+        "sandbox_elapsed_s": 0.0,
+        "status": "excluded"
+      },
+      "stages": {},
+      "report": "attempts/gate-black-80-preflight-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-80/gate-black-80-preflight-20261129"
+    },
+    {
+      "run_id": "gate-black-95-20261129",
+      "revision": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+      "case": {
+        "case_id": "black-95",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "black",
+        "fixed_commit": "2f260514f67f154d1c8f59bc9ea899406d8a2cfd",
+        "buggy_commit": "4787294622f9053525fb2373db207dd4a35520dc",
+        "python_version": "3.7.17",
+        "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+        "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+        "reverse_patch_applies": true,
+        "stable_count": 27,
+        "flaky_count": 0,
+        "baseline_failing_count": 0,
+        "preexisting_count": 26,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 26,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 27,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 3739280,
+        "case_elapsed_s": 37.357659780001995,
+        "case_id": "black-95",
+        "exclusion_reason": null,
+        "run_id": "gate-black-95-20261129",
+        "sandbox_elapsed_s": 36.98986922099721,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 0,
+          "elapsed_s": 5.658642175996647
+        },
+        "baseline-2": {
+          "exit_code": 0,
+          "elapsed_s": 5.179894253000384
+        },
+        "baseline-3": {
+          "exit_code": 0,
+          "elapsed_s": 5.215255290000641
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 6.5870454180003435
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 3.8951818069981528
+        },
+        "fixed-tests": {
+          "exit_code": 0,
+          "elapsed_s": 10.453850277001038
+        }
+      },
+      "report": "attempts/gate-black-95-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/black-95/gate-black-95-20261129"
+    },
+    {
+      "run_id": "gate-poetry-2657-r2-20261129",
+      "revision": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+      "case": {
+        "case_id": "poetry-2657",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "c264bc0ffd26cfcf9a4610dc7cd5f07e1f7a0401",
+        "buggy_commit": "d5a99f004cc3f6b2e82f9b40949f4d24ca4eb3e3",
+        "python_version": "3.8.17",
+        "lockfile_hash": "f4ff5130096282aafd988601639de7806a290a54ab33e4b7a1d2deebcd7fa8ee",
+        "image_digest": "sha256:1c0be0fb50190ffb7e9d478d46d7a2d176639334db1709dfeba9884ca6ea47d1",
+        "reverse_patch_applies": true,
+        "stable_count": 398,
+        "flaky_count": 0,
+        "baseline_failing_count": 143,
+        "preexisting_count": 538,
+        "status": "accepted",
+        "exclusion_reason": null
+      },
+      "labels": {
+        "A": {
+          "eligible": 396,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 398,
+          "positive": 1
+        }
+      },
+      "cost": {
+        "artifact_bytes": 73872163,
+        "case_elapsed_s": 223.9207121870022,
+        "case_id": "poetry-2657",
+        "exclusion_reason": null,
+        "run_id": "gate-poetry-2657-r2-20261129",
+        "sandbox_elapsed_s": 221.1647102939969,
+        "status": "accepted"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 39.36295057099778
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 36.42039499300154
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 52.34690199399847
+        },
+        "changed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 21.19516605899844
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 3.7179472720017657
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 68.12134940499891
+        }
+      },
+      "report": "attempts/gate-poetry-2657-r2-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-2657/gate-poetry-2657-r2-20261129"
+    },
+    {
+      "run_id": "gate-poetry-3077-20261129",
+      "revision": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+      "case": {
+        "case_id": "poetry-3077",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "68f2cc7032d738981a4af52fdff159df95e55a12",
+        "buggy_commit": "5d0c7965a9c1afacd96faeacf722ae361983af36",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 475,
+        "flaky_count": 0,
+        "baseline_failing_count": 159,
+        "preexisting_count": 625,
+        "status": "excluded",
+        "exclusion_reason": "no failing test"
+      },
+      "labels": {
+        "A": {
+          "eligible": 475,
+          "positive": 0
+        },
+        "B": {
+          "eligible": 475,
+          "positive": 0
+        }
+      },
+      "cost": {
+        "artifact_bytes": 90220401,
+        "case_elapsed_s": 391.6918391429972,
+        "case_id": "poetry-3077",
+        "exclusion_reason": "no failing test",
+        "run_id": "gate-poetry-3077-20261129",
+        "sandbox_elapsed_s": 389.5268147560055,
+        "status": "excluded"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 78.49002157699942
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 78.66224853200038
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 91.00596048800071
+        },
+        "changed-tests": {
+          "exit_code": 0,
+          "elapsed_s": 34.215178805003234
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.4025465110025834
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 104.75085884299915
+        }
+      },
+      "report": "attempts/gate-poetry-3077-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3077/gate-poetry-3077-20261129"
+    },
+    {
+      "run_id": "gate-poetry-3079-20261129",
+      "revision": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+      "case": {
+        "case_id": "poetry-3079",
+        "source": "PyBugHive",
+        "source_revision": "10.5281/zenodo.8339477",
+        "project": "poetry",
+        "fixed_commit": "4c81bcc60c99963fc67cea41883913a3d3a4cc65",
+        "buggy_commit": "a9387815dbb6297c8caf51a37b4a466269029e49",
+        "python_version": "3.8.17",
+        "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+        "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+        "reverse_patch_applies": true,
+        "stable_count": 474,
+        "flaky_count": 0,
+        "baseline_failing_count": 159,
+        "preexisting_count": 585,
+        "status": "excluded",
+        "exclusion_reason": "suite unstable"
+      },
+      "labels": {},
+      "cost": {
+        "artifact_bytes": 88161229,
+        "case_elapsed_s": 348.4249730390002,
+        "case_id": "poetry-3079",
+        "exclusion_reason": "suite unstable",
+        "run_id": "gate-poetry-3079-20261129",
+        "sandbox_elapsed_s": 345.7347019170011,
+        "status": "excluded"
+      },
+      "stages": {
+        "baseline-1": {
+          "exit_code": 1,
+          "elapsed_s": 77.87257178000073
+        },
+        "baseline-2": {
+          "exit_code": 1,
+          "elapsed_s": 77.61328979700193
+        },
+        "baseline-3": {
+          "exit_code": 1,
+          "elapsed_s": 81.03004613299709
+        },
+        "changed-tests": {
+          "exit_code": 4,
+          "elapsed_s": 4.049089759999333
+        },
+        "coverage": {
+          "exit_code": 0,
+          "elapsed_s": 2.679713547000574
+        },
+        "fixed-tests": {
+          "exit_code": 1,
+          "elapsed_s": 102.48999090000143
+        }
+      },
+      "report": "attempts/gate-poetry-3079-20261129/REPORT.md",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-3079/gate-poetry-3079-20261129"
+    }
+  ],
+  "aborted_without_case_record": [
+    {
+      "run_id": "gate-poetry-2657-20261129",
+      "case_id": "poetry-2657",
+      "detail": "could not export artifact 'coverage.json': artifact exceeds remaining export budget",
+      "raw_archive": ".pytest_cache/gate-2026-11-29/poetry-2657/gate-poetry-2657-20261129"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "data": "REAL DATA",
+  "provisional": true,
+  "bootstrap_seed": 953,
+  "bootstrap_resamples": 10000,
+  "projects": {
+    "black": {
+      "run_ids": [
+        "gate-black-46-r2-20261129",
+        "gate-black-55-20261129",
+        "gate-black-59-20261129",
+        "gate-black-60-20261129",
+        "gate-black-95-20261129"
+      ],
+      "cases": 5,
+      "median_wall_s": 32.63866688300186,
+      "median_coverage_collection_s": 8.053595107001456,
+      "median_context_export_s": 3.0865873609982373,
+      "settings": {
+        "A": {
+          "positive_cases": 0,
+          "apfd": {
+            "random": {
+              "mean": null,
+              "low": null,
+              "high": null
+            },
+            "changed-file": {
+              "mean": null,
+              "low": null,
+              "high": null
+            },
+            "coverage-based": {
+              "mean": null,
+              "low": null,
+              "high": null
+            }
+          }
+        },
+        "B": {
+          "positive_cases": 5,
+          "apfd": {
+            "random": {
+              "mean": 0.4987278703703704,
+              "low": 0.4863777777777778,
+              "high": 0.507915
+            },
+            "changed-file": {
+              "mean": 0.5263425925925926,
+              "low": 0.48486111111111113,
+              "high": 0.5666666666666667
+            },
+            "coverage-based": {
+              "mean": 0.9433796296296297,
+              "low": 0.8870833333333333,
+              "high": 0.9755555555555556
+            }
+          }
+        }
+      }
+    },
+    "poetry": {
+      "run_ids": [
+        "gate-poetry-2657-r2-20261129"
+      ],
+      "cases": 1,
+      "median_wall_s": 223.9207121870022,
+      "median_coverage_collection_s": 68.12134940499891,
+      "median_context_export_s": 3.7179472720017657,
+      "settings": {
+        "A": {
+          "positive_cases": 0,
+          "apfd": {
+            "random": {
+              "mean": null,
+              "low": null,
+              "high": null
+            },
+            "changed-file": {
+              "mean": null,
+              "low": null,
+              "high": null
+            },
+            "coverage-based": {
+              "mean": null,
+              "low": null,
+              "high": null
+            }
+          }
+        },
+        "B": {
+          "positive_cases": 1,
+          "apfd": {
+            "random": {
+              "mean": 0.5089673366834171,
+              "low": null,
+              "high": null
+            },
+            "changed-file": {
+              "mean": 0.664572864321608,
+              "low": null,
+              "high": null
+            },
+            "coverage-based": {
+              "mean": 0.9962311557788944,
+              "low": null,
+              "high": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "run_ids": [
+      "gate-black-46-r2-20261129",
+      "gate-black-55-20261129",
+      "gate-black-59-20261129",
+      "gate-black-60-20261129",
+      "gate-black-95-20261129",
+      "gate-poetry-2657-r2-20261129"
+    ],
+    "cases": 6,
+    "median_wall_s": 34.99816333150193,
+    "median_coverage_collection_s": 9.212295560000712,
+    "median_context_export_s": 3.3939451154983544,
+    "settings": {
+      "A": {
+        "positive_cases": 0,
+        "apfd": {
+          "random": {
+            "mean": null,
+            "low": null,
+            "high": null
+          },
+          "changed-file": {
+            "mean": null,
+            "low": null,
+            "high": null
+          },
+          "coverage-based": {
+            "mean": null,
+            "low": null,
+            "high": null
+          }
+        }
+      },
+      "B": {
+        "positive_cases": 6,
+        "apfd": {
+          "random": {
+            "mean": 0.5004344480892114,
+            "low": 0.48921273148148153,
+            "high": 0.5083105283361251
+          },
+          "changed-file": {
+            "mean": 0.5493809712140951,
+            "low": 0.49849537037037034,
+            "high": 0.5993020658849805
+          },
+          "coverage-based": {
+            "mean": 0.9521882173211739,
+            "low": 0.9028163580246914,
+            "high": 0.9839180470252497
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "case": {
+    "baseline_failing_count": null,
+    "buggy_commit": "1f445a01c8c073058ccd6ca6ceba8f527e6cbf15",
+    "case_id": "black-74",
+    "exclusion_reason": "suite unstable",
+    "fixed_commit": "e5f8251704c22b143b79474905c6c4b7e10ddb47",
+    "flaky_count": null,
+    "image_digest": "sha256:cd8216af3466ab2b983af31500230a6f8c487d4122267e53e5da7b15c2bfd18a",
+    "lockfile_hash": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+    "preexisting_count": null,
+    "project": "black",
+    "python_version": "3.7.17",
+    "reverse_patch_applies": null,
+    "source": "PyBugHive",
+    "source_revision": "10.5281/zenodo.8339477",
+    "stable_count": null,
+    "status": "excluded"
+  },
+  "cost": {
+    "artifact_bytes": 124,
+    "case_elapsed_s": 0.003615744000853738,
+    "case_id": "black-74",
+    "exclusion_reason": "suite unstable",
+    "run_id": "gate-black-74-20261129",
+    "sandbox_elapsed_s": 0.0,
+    "status": "excluded"
+  },
+  "cutoffs": {
+    "budget_s": 0.01,
+    "k": 3,
+    "provisional": true
+  },
+  "data": "REAL DATA",
+  "exclusion_detail": "could not verify case inputs: Unsupported Git tree entry 'docs/authors.md'",
+  "input_sha256": {
+    "case-evidence.json": "240a6ec4c5a2ddc751b04da89a5d9bd133b1bdda82e35cfc1549eeecba108060",
+    "cases.jsonl": "97508cd2ee1459d4652ca16fa89cdd8bbd32dc03f32b2419987e047d16c63601",
+    "exclusion.json": "81780ddc3a6aadf16c846ee2ffb7a718ace5bdcb5f44b574490d28e553368974",
+    "run.jsonl": "216570e034c342453c2662830841adaff62ef260986cfb635b9e4089d818e53c"
+  },
+  "reproduction": null,
+  "settings": {},
+  "source_run": {
+    "end_time": "2026-11-29T10:24:37.731400+00:00",
+    "git_commit": "9a669f1851aaa8845ee3b1f113393140529823ed",
+    "plan_hash": null,
+    "run_id": "gate-black-74-20261129",
+    "seeds": {
+      "random": 417
+    },
+    "start_time": "2026-11-29T10:24:37.726739+00:00"
+  }
+}

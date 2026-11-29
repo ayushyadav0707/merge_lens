@@ -1,0 +1,73 @@
+{
+  "case": {
+    "baseline_failing_count": 159,
+    "buggy_commit": "a9387815dbb6297c8caf51a37b4a466269029e49",
+    "case_id": "poetry-3079",
+    "exclusion_reason": "suite unstable",
+    "fixed_commit": "4c81bcc60c99963fc67cea41883913a3d3a4cc65",
+    "flaky_count": 0,
+    "image_digest": "sha256:d18af7aae4ca8607a049805504c2bca219cf0c810c3996c9669eaac0f2a1a04a",
+    "lockfile_hash": "74c6c1b5a310402c31d7c4a55382d576e47393f6e5c35c7410b5abd9364d4cbe",
+    "preexisting_count": 585,
+    "project": "poetry",
+    "python_version": "3.8.17",
+    "reverse_patch_applies": true,
+    "source": "PyBugHive",
+    "source_revision": "10.5281/zenodo.8339477",
+    "stable_count": 474,
+    "status": "excluded"
+  },
+  "cost": {
+    "artifact_bytes": 88161229,
+    "case_elapsed_s": 348.4249730390002,
+    "case_id": "poetry-3079",
+    "exclusion_reason": "suite unstable",
+    "run_id": "gate-poetry-3079-20261129",
+    "sandbox_elapsed_s": 345.7347019170011,
+    "status": "excluded"
+  },
+  "cutoffs": {
+    "budget_s": 0.01,
+    "k": 3,
+    "provisional": true
+  },
+  "data": "REAL DATA",
+  "exclusion_detail": "sandbox command exited 4",
+  "input_sha256": {
+    "case-evidence.json": "2b362aeb990b140b479feaf72feb3575486d2c392758100a3d876ce06d14f155",
+    "cases.jsonl": "d6cac58313eea264aaf9f03720caafca55820d9a0371ea1140f68898b7d8e591",
+    "exclusion.json": "3f64ec85e241ec5262b9c3c472e7f839e1af5f0c15353e641aab269c0d9cfa06",
+    "reproduction.json": "570d8cccbdd826852082be32098c93ba62e863d94d6f7e05fd6807eb8bfed8de",
+    "run.jsonl": "1a11237173d737be19d07709086d404ca2c730de5701fd466433c6969775aff0"
+  },
+  "reproduction": {
+    "buggy_commit": "a9387815dbb6297c8caf51a37b4a466269029e49",
+    "case_id": "poetry-3079",
+    "coverage_scope": [
+      "poetry/installation/pip_installer.py",
+      "poetry/masonry/builders/editable.py",
+      "poetry/utils/env.py",
+      "poetry/utils/helpers.py"
+    ],
+    "fixed_commit": "4c81bcc60c99963fc67cea41883913a3d3a4cc65",
+    "patch_sha256": "aa78fd79efced13536b256b71e507bc4298beaf0413eb90414bd645d8c285608",
+    "preserved_fixed_test_paths": [
+      "tests/installation/test_pip_installer.py",
+      "tests/masonry/builders/test_editable_builder.py",
+      "tests/utils/test_env.py",
+      "tests/utils/test_env_site.py"
+    ],
+    "run_id": "gate-poetry-3079-20261129"
+  },
+  "settings": {},
+  "source_run": {
+    "end_time": "2026-11-29T10:51:23.318720+00:00",
+    "git_commit": "b91f777f2fe584deef99c9a4f03ca47bccea4332",
+    "plan_hash": null,
+    "run_id": "gate-poetry-3079-20261129",
+    "seeds": {
+      "random": 417
+    },
+    "start_time": "2026-11-29T10:45:34.883934+00:00"
+  }
+}

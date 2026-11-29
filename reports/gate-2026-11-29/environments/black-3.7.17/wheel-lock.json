@@ -1,0 +1,120 @@
+{
+  "lock_sha256": "2aa75f5ce2add8305cfe3bc53855ebf2682b960f5489371789de9cc4fd853660",
+  "requests_sha256": "6fe86946d48507738cec2be52c91d9aecfbb4f5fcfbfd9f13e6b0f3d87a3f691",
+  "target": {
+    "image_id": "sha256:9a509856f8b17b08dd6c62eecd477a59823cbd3bd2e13eb2981285156595cfbd",
+    "markers": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.7.17",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+      "platform_system": "Linux",
+      "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "python_full_version": "3.7.17",
+      "python_version": "3.7",
+      "sys_platform": "linux"
+    },
+    "pip_version": "23.0.1"
+  },
+  "version": 1,
+  "wheels": [
+    {
+      "filename": "attrs-17.4.0-py2.py3-none-any.whl",
+      "name": "attrs",
+      "sha256": "a17a9573a6f475c99b551c0e0a812707ddda1ec9653bed04c13841404ed6f450",
+      "version": "17.4.0"
+    },
+    {
+      "filename": "click-6.7-py2.py3-none-any.whl",
+      "name": "click",
+      "sha256": "29f99fc6125fbc931b758dc053b3114e55c77a6e4c6c3a2674a2dc986016381d",
+      "version": "6.7"
+    },
+    {
+      "filename": "coverage-5.1-cp37-cp37m-manylinux1_x86_64.whl",
+      "name": "coverage",
+      "sha256": "adeb4c5b608574a3d647011af36f7586811a2c1197c861aedb548dd2453b41cd",
+      "version": "5.1"
+    },
+    {
+      "filename": "importlib_metadata-1.7.0-py2.py3-none-any.whl",
+      "name": "importlib-metadata",
+      "sha256": "dc15b2969b4ce36305c51eebe62d418ac7791e9a157911d58bfb1f9ccd8e2070",
+      "version": "1.7.0"
+    },
+    {
+      "filename": "mergelens_case_checkout-1.0-py3-none-any.whl",
+      "name": "mergelens-case-checkout",
+      "sha256": "595ac50628e91a0ec89c6d28949308c76f22527100ddf212a139fc6e43a57628",
+      "version": "1.0"
+    },
+    {
+      "filename": "more_itertools-8.3.0-py3-none-any.whl",
+      "name": "more-itertools",
+      "sha256": "7818f596b1e87be009031c7653d01acc46ed422e6656b394b0f765ce66ed4982",
+      "version": "8.3.0"
+    },
+    {
+      "filename": "packaging-20.4-py2.py3-none-any.whl",
+      "name": "packaging",
+      "sha256": "998416ba6962ae7fbd6596850b80e17859a5753ba17c32284f67bfff33784181",
+      "version": "20.4"
+    },
+    {
+      "filename": "pluggy-0.13.1-py2.py3-none-any.whl",
+      "name": "pluggy",
+      "sha256": "966c145cd83c96502c3c3868f50408687b38434af77734af1e9ca461a4081d2d",
+      "version": "0.13.1"
+    },
+    {
+      "filename": "py-1.8.1-py2.py3-none-any.whl",
+      "name": "py",
+      "sha256": "c20fdd83a5dbc0af9efd622bee9a5564e278f6380fffcacc43ba6f43db2813b0",
+      "version": "1.8.1"
+    },
+    {
+      "filename": "pyparsing-2.4.7-py2.py3-none-any.whl",
+      "name": "pyparsing",
+      "sha256": "ef9d7589ef3c200abe66653d3f1ab1033c3c419ae9b9bdb1240a85b024efc88b",
+      "version": "2.4.7"
+    },
+    {
+      "filename": "pytest-5.4.3-py3-none-any.whl",
+      "name": "pytest",
+      "sha256": "5c0db86b698e8f170ba4582a492248919255fcd4c79b1ee64ace34301fb589a1",
+      "version": "5.4.3"
+    },
+    {
+      "filename": "pytest_cov-2.9.0-py2.py3-none-any.whl",
+      "name": "pytest-cov",
+      "sha256": "c87dfd8465d865655a8213859f1b4749b43448b5fae465cb981e16d52a811424",
+      "version": "2.9.0"
+    },
+    {
+      "filename": "setuptools-68.0.0-py3-none-any.whl",
+      "name": "setuptools",
+      "sha256": "11e52c67415a381d10d6b462ced9cfb97066179f0e871399e006c4ab101fc85f",
+      "version": "68.0.0"
+    },
+    {
+      "filename": "six-1.15.0-py2.py3-none-any.whl",
+      "name": "six",
+      "sha256": "8b74bedcbbbaca38ff6d7491d76f2b06b3592611af620f8426e82dddb04a5ced",
+      "version": "1.15.0"
+    },
+    {
+      "filename": "wcwidth-0.2.4-py2.py3-none-any.whl",
+      "name": "wcwidth",
+      "sha256": "79375666b9954d4a1a10739315816324c3e73110af9d0e102d906fdb0aec009f",
+      "version": "0.2.4"
+    },
+    {
+      "filename": "zipp-3.15.0-py3-none-any.whl",
+      "name": "zipp",
+      "sha256": "48904fc76a60e542af151aded95726c1a5c34ed43ab4134b597665c86d7ad556",
+      "version": "3.15.0"
+    }
+  ]
+}

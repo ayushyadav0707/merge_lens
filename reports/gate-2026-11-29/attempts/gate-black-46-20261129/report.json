@@ -1,0 +1,54 @@
+{
+  "case": {
+    "baseline_failing_count": null,
+    "buggy_commit": "92b377556e24616d5980a9010cf558da7fa35d28",
+    "case_id": "black-46",
+    "exclusion_reason": "suite unstable",
+    "fixed_commit": "df7aacb43eb16f91adcb558905625d75ee804753",
+    "flaky_count": null,
+    "image_digest": "sha256:34eda8ae4cc7e951c12cc7a64ce2e590acff954192f0600005050d741b87bcd5",
+    "lockfile_hash": "1dc6d2aead68e5b17af1e018ab5a1c85cb1a0427c227f677630403ffac8a00c0",
+    "preexisting_count": null,
+    "project": "black",
+    "python_version": "3.7.17",
+    "reverse_patch_applies": null,
+    "source": "PyBugHive",
+    "source_revision": "10.5281/zenodo.8339477",
+    "stable_count": null,
+    "status": "excluded"
+  },
+  "cost": {
+    "artifact_bytes": 985,
+    "case_elapsed_s": 2.6446597569993173,
+    "case_id": "black-46",
+    "exclusion_reason": "suite unstable",
+    "run_id": "gate-black-46-20261129",
+    "sandbox_elapsed_s": 2.6164950000020326,
+    "status": "excluded"
+  },
+  "cutoffs": {
+    "budget_s": 0.01,
+    "k": 3,
+    "provisional": true
+  },
+  "data": "REAL DATA",
+  "exclusion_detail": "sandbox command exited 2",
+  "input_sha256": {
+    "case-evidence.json": "67d45fd4aa735baa569f5b966cf4f98f077da83ddd3a390f581afbc3f4ed4def",
+    "cases.jsonl": "dbd90722a056e2a2eba73212810ebd0263f5d71e993bd8ae295be91cc28008e3",
+    "exclusion.json": "48855b58cb6f9b66e9f8f6390d0e4a7013c649b8a5fd208ea7e2ed47f193260b",
+    "run.jsonl": "bc396e8ec94aa600bbc41d64c988cc5cd2f1e3bda130d677a7a6699786871576"
+  },
+  "reproduction": null,
+  "settings": {},
+  "source_run": {
+    "end_time": "2026-11-29T10:18:39.782056+00:00",
+    "git_commit": "9a669f1851aaa8845ee3b1f113393140529823ed",
+    "plan_hash": null,
+    "run_id": "gate-black-46-20261129",
+    "seeds": {
+      "random": 417
+    },
+    "start_time": "2026-11-29T10:18:37.135893+00:00"
+  }
+}

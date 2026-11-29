@@ -1,0 +1,348 @@
+{
+  "lock_sha256": "f4ff5130096282aafd988601639de7806a290a54ab33e4b7a1d2deebcd7fa8ee",
+  "requests_sha256": "8142282b800de347b3b4844fbf2db362fa329f32a7429510b5e64a51c87ed008",
+  "target": {
+    "image_id": "sha256:3096fd07a98ada581b2153d32ed3ab6da38252da70343cc1d895c50d44f63aa9",
+    "markers": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.8.17",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+      "platform_system": "Linux",
+      "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+      "python_full_version": "3.8.17",
+      "python_version": "3.8",
+      "sys_platform": "linux"
+    },
+    "pip_version": "23.0.1"
+  },
+  "version": 1,
+  "wheels": [
+    {
+      "filename": "appdirs-1.4.4-py2.py3-none-any.whl",
+      "name": "appdirs",
+      "sha256": "a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128",
+      "version": "1.4.4"
+    },
+    {
+      "filename": "attrs-19.3.0-py2.py3-none-any.whl",
+      "name": "attrs",
+      "sha256": "08a96c641c3a74e44eb59afb61a24f2cb9f4d7188748e76ba4bb5edfa3cb7d1c",
+      "version": "19.3.0"
+    },
+    {
+      "filename": "CacheControl-0.12.6-py2.py3-none-any.whl",
+      "name": "cachecontrol",
+      "sha256": "10d056fa27f8563a271b345207402a6dcce8efab7e5b377e270329c62471b10d",
+      "version": "0.12.6"
+    },
+    {
+      "filename": "cachy-0.3.0-py2.py3-none-any.whl",
+      "name": "cachy",
+      "sha256": "338ca09c8860e76b275aff52374330efedc4d5a5e45dc1c5b539c1ead0786fe7",
+      "version": "0.3.0"
+    },
+    {
+      "filename": "certifi-2020.6.20-py2.py3-none-any.whl",
+      "name": "certifi",
+      "sha256": "8fc0819f1f30ba15bdb34cceffb9ef04d99f420f68eb75d901e9560b8749fc41",
+      "version": "2020.6.20"
+    },
+    {
+      "filename": "cffi-1.14.0-cp38-cp38-manylinux1_x86_64.whl",
+      "name": "cffi",
+      "sha256": "3d311bcc4a41408cf5854f06ef2c5cab88f9fded37a3b95936c9879c1640d4c2",
+      "version": "1.14.0"
+    },
+    {
+      "filename": "chardet-3.0.4-py2.py3-none-any.whl",
+      "name": "chardet",
+      "sha256": "fc323ffcaeaed0e0a02bf4d117757b98aed530d9ed4531e3e15460124c106691",
+      "version": "3.0.4"
+    },
+    {
+      "filename": "cleo-0.8.1-py2.py3-none-any.whl",
+      "name": "cleo",
+      "sha256": "141cda6dc94a92343be626bb87a0b6c86ae291dfc732a57bf04310d4b4201753",
+      "version": "0.8.1"
+    },
+    {
+      "filename": "clikit-0.6.2-py2.py3-none-any.whl",
+      "name": "clikit",
+      "sha256": "71268e074e68082306e23d7369a7b99f824a0ef926e55ba2665e911f7208489e",
+      "version": "0.6.2"
+    },
+    {
+      "filename": "coverage-5.2-cp38-cp38-manylinux1_x86_64.whl",
+      "name": "coverage",
+      "sha256": "8a3decd12e7934d0254939e2bf434bf04a5890c5bf91a982685021786a08087e",
+      "version": "5.2"
+    },
+    {
+      "filename": "crashtest-0.3.0-py3-none-any.whl",
+      "name": "crashtest",
+      "sha256": "06069a9267c54be31c42b03574b72407bf780e13c82cb0238f24ea69cf25b6dd",
+      "version": "0.3.0"
+    },
+    {
+      "filename": "cryptography-2.9.2-cp35-abi3-manylinux2010_x86_64.whl",
+      "name": "cryptography",
+      "sha256": "88c881dd5a147e08d1bdcf2315c04972381d026cdb803325c03fe2b4a8ed858b",
+      "version": "2.9.2"
+    },
+    {
+      "filename": "distlib-0.3.1-py2.py3-none-any.whl",
+      "name": "distlib",
+      "sha256": "8c09de2c67b3e7deef7184574fc060ab8a793e7adbb183d942c389c8b13c52fb",
+      "version": "0.3.1"
+    },
+    {
+      "filename": "filelock-3.0.12-py3-none-any.whl",
+      "name": "filelock",
+      "sha256": "929b7d63ec5b7d6b71b0fa5ac14e030b3f70b75747cef1b10da9b879fef15836",
+      "version": "3.0.12"
+    },
+    {
+      "filename": "html5lib-1.1-py2.py3-none-any.whl",
+      "name": "html5lib",
+      "sha256": "0d78f8fde1c230e99fe37986a60526d7049ed4bf8a9fadbad5f00e22e58e041d",
+      "version": "1.1"
+    },
+    {
+      "filename": "httpretty-0.9.7-py3-none-any.whl",
+      "name": "httpretty",
+      "sha256": "637b5f3bfca422a494ac259bee425aa9e4249f6287efe6d36f8d304b2e7c212e",
+      "version": "0.9.7"
+    },
+    {
+      "filename": "idna-2.10-py2.py3-none-any.whl",
+      "name": "idna",
+      "sha256": "b97d804b1e9b523befed77c48dacec60e6dcb0b5391d57af6a65a312a90648c0",
+      "version": "2.10"
+    },
+    {
+      "filename": "importlib_metadata-1.7.0-py2.py3-none-any.whl",
+      "name": "importlib-metadata",
+      "sha256": "dc15b2969b4ce36305c51eebe62d418ac7791e9a157911d58bfb1f9ccd8e2070",
+      "version": "1.7.0"
+    },
+    {
+      "filename": "importlib_resources-3.0.0-py2.py3-none-any.whl",
+      "name": "importlib-resources",
+      "sha256": "d028f66b66c0d5732dae86ba4276999855e162a749c92620a38c1d779ed138a7",
+      "version": "3.0.0"
+    },
+    {
+      "filename": "iniconfig-1.0.0-py3-none-any.whl",
+      "name": "iniconfig",
+      "sha256": "cfb6302fdad39eb627e6c1019d3431ff7c44d02264907ce4480e063adb379860",
+      "version": "1.0.0"
+    },
+    {
+      "filename": "jeepney-0.4.3-py3-none-any.whl",
+      "name": "jeepney",
+      "sha256": "d6c6b49683446d2407d2fe3acb7a368a77ff063f9182fe427da15d622adc24cf",
+      "version": "0.4.3"
+    },
+    {
+      "filename": "keyring-21.2.1-py3-none-any.whl",
+      "name": "keyring",
+      "sha256": "3401234209015144a5d75701e71cb47239e552b0882313e9f51e8976f9e27843",
+      "version": "21.2.1"
+    },
+    {
+      "filename": "lockfile-0.12.2-py2.py3-none-any.whl",
+      "name": "lockfile",
+      "sha256": "6c3cb24f344923d30b2785d5ad75182c8ea7ac1b6171b08657258ec7429d50fa",
+      "version": "0.12.2"
+    },
+    {
+      "filename": "mergelens_case_checkout-1.0-py3-none-any.whl",
+      "name": "mergelens-case-checkout",
+      "sha256": "595ac50628e91a0ec89c6d28949308c76f22527100ddf212a139fc6e43a57628",
+      "version": "1.0"
+    },
+    {
+      "filename": "more_itertools-8.4.0-py3-none-any.whl",
+      "name": "more-itertools",
+      "sha256": "b78134b2063dd214000685165d81c154522c3ee0a1c0d4d113c80361c234c5a2",
+      "version": "8.4.0"
+    },
+    {
+      "filename": "msgpack-1.0.0-cp38-cp38-manylinux1_x86_64.whl",
+      "name": "msgpack",
+      "sha256": "7a22c965588baeb07242cb561b63f309db27a07382825fc98aecaf0827c1538e",
+      "version": "1.0.0"
+    },
+    {
+      "filename": "packaging-20.4-py2.py3-none-any.whl",
+      "name": "packaging",
+      "sha256": "998416ba6962ae7fbd6596850b80e17859a5753ba17c32284f67bfff33784181",
+      "version": "20.4"
+    },
+    {
+      "filename": "pastel-0.2.0-py2.py3-none-any.whl",
+      "name": "pastel",
+      "sha256": "18b559dc3ad4ba9b8bd5baebe6503f25f36d21460f021cf27a8d889cb5d17840",
+      "version": "0.2.0"
+    },
+    {
+      "filename": "pexpect-4.8.0-py2.py3-none-any.whl",
+      "name": "pexpect",
+      "sha256": "0b48a55dcb3c05f3329815901ea4fc1537514d6ba867a152b581d69ae3710937",
+      "version": "4.8.0"
+    },
+    {
+      "filename": "pkginfo-1.5.0.1-py2.py3-none-any.whl",
+      "name": "pkginfo",
+      "sha256": "a6d9e40ca61ad3ebd0b72fbadd4fba16e4c0e4df0428c041e01e06eb6ee71f32",
+      "version": "1.5.0.1"
+    },
+    {
+      "filename": "pluggy-0.13.1-py2.py3-none-any.whl",
+      "name": "pluggy",
+      "sha256": "966c145cd83c96502c3c3868f50408687b38434af77734af1e9ca461a4081d2d",
+      "version": "0.13.1"
+    },
+    {
+      "filename": "poetry_core-1.0.0a8-py2.py3-none-any.whl",
+      "name": "poetry-core",
+      "sha256": "d7d9e702fbae06c05abb1ada63678e940d746b2696f4601b951b27ac7c2c5337",
+      "version": "1.0.0a8"
+    },
+    {
+      "filename": "ptyprocess-0.6.0-py2.py3-none-any.whl",
+      "name": "ptyprocess",
+      "sha256": "d7cc528d76e76342423ca640335bd3633420dc1366f258cb31d05e865ef5ca1f",
+      "version": "0.6.0"
+    },
+    {
+      "filename": "py-1.9.0-py2.py3-none-any.whl",
+      "name": "py",
+      "sha256": "366389d1db726cd2fcfc79732e75410e5fe4d31db13692115529d34069a043c2",
+      "version": "1.9.0"
+    },
+    {
+      "filename": "pycparser-2.20-py2.py3-none-any.whl",
+      "name": "pycparser",
+      "sha256": "7582ad22678f0fcd81102833f60ef8d0e57288b6b5fb00323d101be910e35705",
+      "version": "2.20"
+    },
+    {
+      "filename": "pylev-1.3.0-py2.py3-none-any.whl",
+      "name": "pylev",
+      "sha256": "1d29a87beb45ebe1e821e7a3b10da2b6b2f4c79b43f482c2df1a1f748a6e114e",
+      "version": "1.3.0"
+    },
+    {
+      "filename": "pyparsing-2.4.7-py2.py3-none-any.whl",
+      "name": "pyparsing",
+      "sha256": "ef9d7589ef3c200abe66653d3f1ab1033c3c419ae9b9bdb1240a85b024efc88b",
+      "version": "2.4.7"
+    },
+    {
+      "filename": "pytest-5.4.3-py3-none-any.whl",
+      "name": "pytest",
+      "sha256": "5c0db86b698e8f170ba4582a492248919255fcd4c79b1ee64ace34301fb589a1",
+      "version": "5.4.3"
+    },
+    {
+      "filename": "pytest_cov-2.10.0-py2.py3-none-any.whl",
+      "name": "pytest-cov",
+      "sha256": "6e6d18092dce6fad667cd7020deed816f858ad3b49d5b5e2b1cc1c97a4dba65c",
+      "version": "2.10.0"
+    },
+    {
+      "filename": "pytest_mock-1.13.0-py2.py3-none-any.whl",
+      "name": "pytest-mock",
+      "sha256": "67e414b3caef7bff6fc6bd83b22b5bc39147e4493f483c2679bc9d4dc485a94d",
+      "version": "1.13.0"
+    },
+    {
+      "filename": "requests-2.24.0-py2.py3-none-any.whl",
+      "name": "requests",
+      "sha256": "fe75cc94a9443b9246fc7049224f75604b113c36acb93f87b80ed42c44cbb898",
+      "version": "2.24.0"
+    },
+    {
+      "filename": "requests_toolbelt-0.8.0-py2.py3-none-any.whl",
+      "name": "requests-toolbelt",
+      "sha256": "42c9c170abc2cacb78b8ab23ac957945c7716249206f90874651971a4acff237",
+      "version": "0.8.0"
+    },
+    {
+      "filename": "SecretStorage-3.1.2-py3-none-any.whl",
+      "name": "secretstorage",
+      "sha256": "b5ec909dde94d4ae2fa26af7c089036997030f0cf0a5cb372b4cccabd81c143b",
+      "version": "3.1.2"
+    },
+    {
+      "filename": "setuptools-68.0.0-py3-none-any.whl",
+      "name": "setuptools",
+      "sha256": "11e52c67415a381d10d6b462ced9cfb97066179f0e871399e006c4ab101fc85f",
+      "version": "68.0.0"
+    },
+    {
+      "filename": "shellingham-1.3.2-py2.py3-none-any.whl",
+      "name": "shellingham",
+      "sha256": "7f6206ae169dc1a03af8a138681b3f962ae61cc93ade84d0585cca3aaf770044",
+      "version": "1.3.2"
+    },
+    {
+      "filename": "six-1.15.0-py2.py3-none-any.whl",
+      "name": "six",
+      "sha256": "8b74bedcbbbaca38ff6d7491d76f2b06b3592611af620f8426e82dddb04a5ced",
+      "version": "1.15.0"
+    },
+    {
+      "filename": "tomlkit-0.5.11-py2.py3-none-any.whl",
+      "name": "tomlkit",
+      "sha256": "4e1bd6c9197d984528f9ff0cc9db667c317d8881288db50db20eeeb0f6b0380b",
+      "version": "0.5.11"
+    },
+    {
+      "filename": "typing_extensions-3.7.4.2-py3-none-any.whl",
+      "name": "typing-extensions",
+      "sha256": "6e95524d8a547a91e08f404ae485bbb71962de46967e1b71a0cb89af24e761c5",
+      "version": "3.7.4.2"
+    },
+    {
+      "filename": "urllib3-1.25.9-py2.py3-none-any.whl",
+      "name": "urllib3",
+      "sha256": "88206b0eb87e6d677d424843ac5209e3fb9d0190d0ee169599165ec25e9d9115",
+      "version": "1.25.9"
+    },
+    {
+      "filename": "virtualenv-20.0.26-py2.py3-none-any.whl",
+      "name": "virtualenv",
+      "sha256": "c11a475400e98450403c0364eb3a2d25d42f71cf1493da64390487b666de4324",
+      "version": "20.0.26"
+    },
+    {
+      "filename": "wcwidth-0.2.5-py2.py3-none-any.whl",
+      "name": "wcwidth",
+      "sha256": "beb4802a9cebb9144e99086eff703a642a13d6a0052920003a230f3294bbe784",
+      "version": "0.2.5"
+    },
+    {
+      "filename": "webencodings-0.5.1-py2.py3-none-any.whl",
+      "name": "webencodings",
+      "sha256": "a0af1213f3c2226497a97e2b3aa01a7e4bee4f403f95be16fc9acd2947514a78",
+      "version": "0.5.1"
+    },
+    {
+      "filename": "wheel-0.40.0-py3-none-any.whl",
+      "name": "wheel",
+      "sha256": "d236b20e7cb522daf2390fa84c55eea81c5c30190f90f29ae2ca1ad8355bf247",
+      "version": "0.40.0"
+    },
+    {
+      "filename": "zipp-1.2.0-py2.py3-none-any.whl",
+      "name": "zipp",
+      "sha256": "e0d9e63797e483a30d27e09fffd308c59a700d365ec34e93cc100844168bf921",
+      "version": "1.2.0"
+    }
+  ]
+}
